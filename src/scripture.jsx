@@ -1,3 +1,4 @@
+import {copyVerseText,verseCopyWords} from "./verse-copy.js";
 import {RecordingPlayer} from "./recording-player.jsx";
 import {verseAudio} from "./recordings.js";
 import React, { useEffect, useState } from "react";
@@ -11,6 +12,8 @@ import { patristicSources } from "./patristic-sources.js";
 import { localHomilies } from "./patristic-translations.js";
 import {
   BookOpen,
+  Copy,
+  Check,
   ChevronDown,
   Search,
   X,
@@ -216,6 +219,10 @@ export function BibleReader({ t, language }) {
   const [studyMode, setStudyMode] = useState(true);
   const [readerMenu,setReaderMenu]=useState(false);
   const [markedVerse,setMarkedVerse]=useState(null);
+  const [copyStatus,setCopyStatus]=useState(null);
+  const copyWords=verseCopyWords[language]||verseCopyWords.en;
+  function toggleVerseMenu(verse){setOpenVerse(null);setCopyStatus(null);setMarkedVerse(current=>current===verse?null:verse);}
+  async function copyVerse(verse,text){const value=`${text}\n${bookName} ${reading.chapter}:${verse}`;const key=highlightKey(verse);const copied=await copyVerseText(value);setCopyStatus({key,copied,value});}
   const [highlights,setHighlights]=useState(readHighlights);
   const hw=highlightWords[language]||highlightWords.en;
   const highlightKey=verse=>[reading.translation,reading.book,reading.chapter,verse].join(":");
@@ -231,7 +238,7 @@ export function BibleReader({ t, language }) {
   const videoWords=({ru:["Перед чтением","Читайте вместе со святыми отцами.","Красные номера стихов с точкой обозначают наличие святоотеческого текста. Нажмите на стих, чтобы прочитать толкование.","Настройки чтения","Выделить стих"],en:["Before you read","Read with the Fathers.","Red verse numbers with a dot indicate available patristic texts. Tap a verse to read its commentary.","Reader options","Highlight verse"],ckb:["پێش خوێندنەوە","لەگەڵ باوکانی کڵێسا بخوێنەوە.","ژمارە سوورەکانی ئایەتەکان کە خاڵێکیان لە تەنیشتە، دەقی باوکانی کڵێسایان بۆ بەردەستە. دەست لە ئایەتەکە بدە بۆ خوێندنەوەی ڕوونکردنەوەکە.","هەڵبژاردەکانی خوێندنەوە","دیاریکردنی ئایەت"],ka:["კითხვის წინ","წაიკითხეთ ეკლესიის მამებთან ერთად.","წითელი მუხლის ნომერი წერტილით მიუთითებს ხელმისაწვდომ პატრისტიკულ ტექსტზე. შეეხეთ მუხლს კომენტარის წასაკითხად.","კითხვის პარამეტრები","მუხლის მონიშვნა"]})[language]||["Before you read","Read with the Fathers.","Red verse numbers with a dot indicate available patristic texts. Tap a verse to read its commentary.","Reader options","Highlight verse"];
   const labels = ({ru:["Выбрать отрывок","Поиск книг","Чтение","Изучение","Закрыть","Выбрать главу"],en:["Choose passage","Search books","Reading","Study","Close","Select chapter"],ckb:["بەشێک هەڵبژێرە","گەڕان بەدوای کتێبەکان","خوێندنەوە","لێکۆڵینەوە","داخستن","بەش هەڵبژێرە"],ka:["აირჩიეთ მონაკვეთი","წიგნების ძიება","კითხვა","შესწავლა","დახურვა","აირჩიეთ თავი"],kmr:["Beşê hilbijêre","Li pirtûkan bigere","Xwendin","Lêkolîn","Bigire","Beşê hilbijêre"]})[language] || ["Choose passage","Search books","Reading","Study","Close","Select chapter"];
   const studyWords = ({ru:{kicker:"СВЯЩЕННОЕ ПИСАНИЕ · ПРАВОСЛАВНОЕ ПРЕДАНИЕ",editions:"Издания Библии",change:"Сменить издание",choose:"Выберите издание Библии",read:"Священное Писание",comment:"Читайте Священное Писание вместе со святыми отцами.",end:"Конец главы"},en:{kicker:"SCRIPTURE · THE ORTHODOX TRADITION",editions:"Bible editions",change:"Change edition",choose:"Choose a Bible edition",read:"Sacred Scripture",comment:"Read the Scriptures with the Church Fathers.",end:"End of chapter"},ckb:{kicker:"نووسراوە پیرۆزەکان · نەریتی ئۆرتۆدۆکس",editions:"وەشانەکانی کتێبی پیرۆز",change:"گۆڕینی وەشان",choose:"وەشانێک هەڵبژێرە",read:"کتێبی پیرۆز",comment:"کتێبی پیرۆز لەگەڵ باوکانی کڵێسا بخوێنەوە.",end:"کۆتایی بەش"},ka:{kicker:"წმინდა წერილი · მართლმადიდებლური ტრადიცია",editions:"ბიბლიის გამოცემები",change:"გამოცემის შეცვლა",choose:"აირჩიეთ ბიბლიის გამოცემა",read:"წმინდა წერილი",comment:"წაიკითხეთ წმინდა წერილი ეკლესიის მამებთან ერთად.",end:"თავის დასასრული"}})[language] || {kicker:"SCRIPTURE · THE ORTHODOX TRADITION",editions:"Bible editions",change:"Change edition",choose:"Choose a Bible edition",read:"Sacred Scripture",comment:"Read the Scriptures with the Church Fathers.",end:"End of chapter"};
-  useEffect(() => {setOpenVerse(null);setMarkedVerse(null);}, [reading.translation, reading.book, reading.chapter]);
+  useEffect(() => {setOpenVerse(null);setMarkedVerse(null);setCopyStatus(null);}, [reading.translation, reading.book, reading.chapter]);
   const edition = editionFor(reading.translation);
   const book = edition.books.find((b) => b.id === reading.book);
   const bookName = cms.text(
@@ -430,15 +437,16 @@ export function BibleReader({ t, language }) {
                       id={`scripture-verse-${row.number}`}
                       className={`scripture-verse${studyMode&&hasText?" has-patristic":""}${color?" video-marked":""}${markedVerse===row.number?" verse-action-selected":""}`} style={color?{"--verse-color":color}:undefined}
                     >
-                      <button className="scripture-verse-trigger" type="button" aria-expanded={markedVerse === row.number} aria-controls={`verse-palette-${row.number}`} onClick={() => { setOpenVerse(null); setMarkedVerse(current=>current===row.number?null:row.number); }}>
-                        <sup>{row.number}{studyMode&&hasText&&<i aria-hidden="true"/>}</sup>
-                        <span>{override ? override.text : row.text || (edition.language === "ka" ? t.sourceVerseMissing : "")}</span>
-                      </button>
+                      <div className="scripture-verse-trigger" onClick={() => { if (window.getSelection()?.toString()) return; toggleVerseMenu(row.number); }}>
+                        <button className="scripture-verse-number" type="button" aria-label={`${hw[0]} · ${row.number}`} aria-expanded={markedVerse === row.number} aria-controls={markedVerse===row.number?`verse-palette-${row.number}`:undefined} onClick={event=>{event.stopPropagation();toggleVerseMenu(row.number);}}><sup>{row.number}{studyMode&&hasText&&<i aria-hidden="true"/>}</sup></button>
+                        <span className="scripture-verse-text">{override ? override.text : row.text || (edition.language === "ka" ? t.sourceVerseMissing : "")}</span>
+                      </div>
                       {markedVerse===row.number && <div className="verse-palette" id={`verse-palette-${row.number}`} role="group" aria-label={hw[0]} lang={language} dir={language==="ckb"?"rtl":"ltr"}>
                         <div className="verse-palette-heading"><strong>{hw[0]} · <bdi>{reading.chapter}:{row.number}</bdi></strong><button type="button" className="verse-palette-close" aria-label={hw[3]} onClick={()=>setMarkedVerse(null)}><X size={18}/></button></div>
                         <div className="verse-swatches">{highlightColors.map((shade,i)=><button type="button" key={shade} title={hw[i+4]} aria-label={hw[i+4]} aria-pressed={color===shade} style={{"--swatch":shade}} onClick={()=>colorVerse(row.number,shade)}><span aria-hidden="true">{color===shade?"✓":""}</span></button>)}</div>
                         <RecordingPlayer key={`${reading.translation}:${reading.book}:${reading.chapter}:${row.number}`} src={verseAudio(reading.translation,reading.book,reading.chapter,row.number)} language={language}/>
-                        <div className="verse-palette-actions"><button type="button" disabled={!color} onClick={()=>colorVerse(row.number,null)}>{hw[1]}</button>{studyMode&&<button type="button" onClick={()=>{setMarkedVerse(null);setOpenVerse(row.number)}}><BookOpen size={16}/>{hw[2]}</button>}</div>
+                        <div className="verse-palette-actions"><button type="button" disabled={!(override?override.text:row.text)} onClick={()=>copyVerse(row.number,override?override.text:row.text)}>{copyStatus?.key===highlightKey(row.number)&&copyStatus.copied?<Check size={16}/>:<Copy size={16}/>}<span>{copyStatus?.key===highlightKey(row.number)&&copyStatus.copied?copyWords.copied:copyWords.copy}</span></button><button type="button" disabled={!color} onClick={()=>colorVerse(row.number,null)}>{hw[1]}</button>{studyMode&&<button type="button" onClick={()=>{setMarkedVerse(null);setOpenVerse(row.number)}}><BookOpen size={16}/>{hw[2]}</button>}</div>
+                        {copyStatus?.key===highlightKey(row.number)&&<div className="verse-copy-status" role="status">{copyStatus.copied?copyWords.copied:<><label htmlFor={`verse-copy-${row.number}`}>{copyWords.manual}</label><textarea id={`verse-copy-${row.number}`} dir={edition.direction} lang={edition.language} readOnly value={copyStatus.value} onFocus={e=>e.target.select()} rows={3}/></>}</div>}
                       </div>}
                     </div>
                     {override && (

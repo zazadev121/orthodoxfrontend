@@ -226,3 +226,11 @@ html[lang=en] #root .study-masthead h1{font-family:Georgia,"Times New Roman",ser
 #root .home-bible-front a:hover{filter:brightness(1.07)}
 @media(max-width:560px){#root .verse-swatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#root .verse-swatches button span{width:32px;height:32px}#root .video-chapter-header{padding:19px 10px 16px}#root .reading-chapter-grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}#root .video-reader .scripture-verse-trigger{padding-inline:3px}}
 @media(prefers-reduced-motion:no-preference){#root .verse-palette,#root .video-chapter-header .study-edition-options:not([hidden]),#root .video-chapter-header .reading-passage-panel:not([hidden]){animation:readerReveal .16s ease-out}@keyframes readerReveal{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}}
+
+/* Verse text remains ordinary selectable text on touch and desktop. */
+#root .bible-reader-page .scripture-verse-trigger {cursor:text;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#root .bible-reader-page .scripture-verse-trigger .scripture-verse-text {-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:text}
+#root .bible-reader-page .scripture-verse-number{display:inline;vertical-align:baseline;margin:0;padding:0 3px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-width:0;min-height:0}
+#root .bible-reader-page .scripture-verse-number:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+#root .verse-copy-status{margin-top:8px;font-size:.85rem;color:var(--muted)}
+#root .verse-copy-status textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;user-select:text;-webkit-user-select:text}
