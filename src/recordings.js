@@ -1,5 +1,6 @@
 // Only recordings supplied and approved by the site editor belong here.
 export const climacusAudio = "/audio/saints/john-climacus-ckb.mp3";
+export const damascusAudio = "/audio/saints/john-damascus-ckb.mp3";
 export const verseRecordings = Object.freeze({});
 export function verseAudio(edition,book,chapter,verse) {
  return verseRecordings[[edition,book,chapter,verse].join(":")] || null;

@@ -1,6 +1,6 @@
 import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
 import {RecordingPlayer} from "./recording-player.jsx";
-import {climacusAudio} from "./recordings.js";
+import {climacusAudio, damascusAudio} from "./recordings.js";
 import { isClimacus, withFullClimacusBiography, climacusBiographySources, climacusBiographyTitle } from "./climacus-full-life.js";
 import "./climacus-full-life.css";
 import { saintThumbnail } from "./localized-saint-names.js";
@@ -488,7 +488,8 @@ export function AuthorProfile({ language, route }) {
         <div className="profile-body saint-biography">
           {(isClimacus(a) || isDamascus(a)) ? <section className="climacus-life" lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
             <h2>{(isDamascus(a)?damascusTitle:climacusBiographyTitle)[language] || w.biography}</h2>
-            {isClimacus(a)&&<RecordingPlayer src={climacusAudio} language={language} kind="life" check/>}
+            {isClimacus(a)&&<RecordingPlayer key="climacus-recording" src={climacusAudio} language={language} kind="life" check/>}
+            {isDamascus(a)&&<RecordingPlayer key="damascus-recording" src={damascusAudio} language={language} kind="life" check/>}
             {(textFor(a, "biography", language)||w.missingTranslation).split(/\n\n+/).filter(Boolean).map((paragraph,index)=><p key={index} className="climacus-life-paragraph">{paragraph}</p>)}
           </section> : [
             [w.biography, "biography"],
