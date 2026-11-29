@@ -39,7 +39,6 @@ export function RecordingPlayer({src,language,kind="verse",check=false}) {
    <span>{playing?w.pause:w[kind]}</span>
   </button>
   {available!==true&&<small role="status">{available===null?w.checking:w.missing}</small>}
-  {kind==="life"&&available&&<small>{w.sorani}</small>}
   {available&&<div className={`recording-controls${opened?" is-open":""}`} inert={!opened}>
    <div><audio ref={audio} controls preload="none" src={src} onPlay={()=>{setPlaying(true);setOpened(true);window.dispatchEvent(new CustomEvent("orthodox-recording-play",{detail:audio.current}))}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true)}}/>
    <label>{w.speed}<select defaultValue="1" onChange={e=>{if(audio.current)audio.current.playbackRate=Number(e.target.value)}}>{[0.75,1,1.25,1.5,2].map(n=><option value={n} key={n}>{n}×</option>)}</select></label></div>
