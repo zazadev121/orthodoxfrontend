@@ -1,6 +1,8 @@
+import {damascusLocal,isDamascus} from "./damascus-life.js";
 // Editorial biographies, not direct quotations. Official church references are attached.
 // The library supplements public CMS records without overriding them.
 export const additionalSaints = [
+ damascusLocal,
   {
     "id": "library-2026-constantine-great",
     "slug": "constantine-great",
@@ -1056,7 +1058,7 @@ const key = s => (s || "").normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}
 export function mergeSaintLibrary(existing = []) {
  const slugs = new Set(existing.map(a=>a.slug));
  const names = new Set(existing.flatMap(a=>[a.name_en,a.name_ckb,...(a.aliases||[])].map(key)).filter(Boolean));
- return [...existing,...additionalSaints.filter(a=>!slugs.has(a.slug)&&!names.has(key(a.name_en))&&!names.has(key(a.name_ckb)))];
+ return [...existing,...additionalSaints.filter(a=>(!isDamascus(a)||!existing.some(isDamascus))&&!slugs.has(a.slug)&&!names.has(key(a.name_en))&&!names.has(key(a.name_ckb)))];
 }
 export function localSaintByIdentifier(identifier, existing = []) {
  return mergeSaintLibrary(existing).find(a=>a.local_library && (a.slug===identifier||a.id===identifier)) || null;

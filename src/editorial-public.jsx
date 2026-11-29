@@ -1,3 +1,4 @@
+import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
 import {RecordingPlayer} from "./recording-player.jsx";
 import {climacusAudio} from "./recordings.js";
 import { isClimacus, withFullClimacusBiography, climacusBiographySources, climacusBiographyTitle } from "./climacus-full-life.js";
@@ -341,7 +342,7 @@ export function AuthorProfile({ language, route }) {
   const resource = useEditorialResource(
       "/authors/" + encodeURIComponent(identifier), { enabled: !localAuthor },
     ),
-    a = withFullClimacusBiography(withVerifiedIcon(localAuthor || withRemainingBiography(withExpandedBiography(withClimacusContent(resource.data?.author)))));
+    a = withDamascusLife(withFullClimacusBiography(withVerifiedIcon(localAuthor || withRemainingBiography(withExpandedBiography(withClimacusContent(resource.data?.author))))));
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (!a) return;
@@ -485,10 +486,10 @@ export function AuthorProfile({ language, route }) {
         </div>
       ) : (
         <div className="profile-body saint-biography">
-          {isClimacus(a) ? <section className="climacus-life" lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
-            <h2>{climacusBiographyTitle[language] || w.biography}</h2>
-            <RecordingPlayer src={climacusAudio} language={language} kind="life" check/>
-            {textFor(a, "biography", language).split(/\n\n+/).filter(Boolean).map((paragraph,index)=><p key={index} className="climacus-life-paragraph">{paragraph}</p>)}
+          {(isClimacus(a) || isDamascus(a)) ? <section className="climacus-life" lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
+            <h2>{(isDamascus(a)?damascusTitle:climacusBiographyTitle)[language] || w.biography}</h2>
+            {isClimacus(a)&&<RecordingPlayer src={climacusAudio} language={language} kind="life" check/>}
+            {(textFor(a, "biography", language)||w.missingTranslation).split(/\n\n+/).filter(Boolean).map((paragraph,index)=><p key={index} className="climacus-life-paragraph">{paragraph}</p>)}
           </section> : [
             [w.biography, "biography"],
             [w.historyText, "history"],
@@ -519,10 +520,11 @@ export function AuthorProfile({ language, route }) {
           ))}
         </section>
       )}
-      {(a.source_reference || a.source_url || extraSaintSources(a).length > 0 || isClimacus(a)) && (
+      {(a.source_reference || a.source_url || extraSaintSources(a).length > 0 || isClimacus(a) || isDamascus(a)) && (
         <details className="profile-sources source-disclosure">
           <summary>{w.source}</summary>
           <p className="editorial-verbatim">{metadataFor(a, "source_reference", language)}</p>
+          {isDamascus(a) && damascusSources.map(([label,url])=><p key={url}><a className="text-link" href={url} target="_blank" rel="noreferrer">{label} ↗</a></p>)}
           {isClimacus(a) && climacusBiographySources.map(([label,url])=><p key={url}><a className="text-link" href={url} target="_blank" rel="noreferrer">{label} ↗</a></p>)}
           {extraSaintSources(a).map(url => <p key={url}><a className="text-link" href={url} target="_blank" rel="noreferrer">{new URL(url).hostname} ↗</a></p>)}
           {a.source_url && (
