@@ -1,0 +1,16 @@
+.recording-player{display:flex;flex-direction:column;gap:.55rem;align-items:flex-start;margin-block:.8rem;min-width:0}
+.recording-life{padding:1rem 1.1rem;border:1px solid var(--line,#c8b89d);border-radius:16px;margin-block:0 1.8rem}
+.recording-toggle{display:inline-flex;align-items:center;gap:.65rem;border:1px solid var(--line,#c8b89d);border-radius:999px;padding:.45rem .95rem .45rem .5rem;background:transparent;color:inherit;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.recording-toggle:not(:disabled):hover{background:rgba(170,135,69,.12)}
+.recording-toggle:not(:disabled):active{transform:scale(.98)}
+.recording-toggle:disabled{opacity:.64;cursor:default}
+.recording-symbol{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:rgba(170,135,69,.15);color:inherit}
+.recording-player small{font-size:.8em;opacity:.78}
+.recording-controls{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s ease,opacity .24s ease;width:100%}
+.recording-controls.is-open{grid-template-rows:1fr;opacity:1}
+.recording-controls>div{overflow:hidden;display:flex;flex-direction:column;gap:.45rem}
+.recording-controls audio{width:100%;min-width:0}
+.recording-controls label{display:flex;align-items:center;gap:.5rem;font-size:.85em}
+.recording-controls select{color:inherit;background:transparent;border:1px solid var(--line,#c8b89d);border-radius:6px;padding:.25rem}
+.recording-verse{margin-block:.65rem 0}
+@media(prefers-reduced-motion:reduce){.recording-toggle,.recording-controls{transition:none}}

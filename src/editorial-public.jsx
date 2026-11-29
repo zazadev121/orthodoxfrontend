@@ -1,3 +1,5 @@
+import {RecordingPlayer} from "./recording-player.jsx";
+import {climacusAudio} from "./recordings.js";
 import { isClimacus, withFullClimacusBiography, climacusBiographySources, climacusBiographyTitle } from "./climacus-full-life.js";
 import "./climacus-full-life.css";
 import { saintThumbnail } from "./localized-saint-names.js";
@@ -485,6 +487,7 @@ export function AuthorProfile({ language, route }) {
         <div className="profile-body saint-biography">
           {isClimacus(a) ? <section className="climacus-life" lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
             <h2>{climacusBiographyTitle[language] || w.biography}</h2>
+            <RecordingPlayer src={climacusAudio} language={language} kind="life" check/>
             {textFor(a, "biography", language).split(/\n\n+/).filter(Boolean).map((paragraph,index)=><p key={index} className="climacus-life-paragraph">{paragraph}</p>)}
           </section> : [
             [w.biography, "biography"],

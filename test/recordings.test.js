@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {verseAudio,climacusAudio,recordingWords} from "../src/recordings.js";
+test("unprovided verse recordings do not synthesize or guess audio",()=>{assert.equal(verseAudio("ckb_bib","GEN",1,1),null);assert.equal(climacusAudio,"/audio/saints/john-climacus-ckb.mp3");assert.deepEqual(Object.keys(recordingWords).sort(),["ckb","en","ka","ru"])});

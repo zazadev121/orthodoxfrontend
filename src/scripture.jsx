@@ -1,3 +1,5 @@
+import {RecordingPlayer} from "./recording-player.jsx";
+import {verseAudio} from "./recordings.js";
 import React, { useEffect, useState } from "react";
 import {
   useEditorial,
@@ -435,6 +437,7 @@ export function BibleReader({ t, language }) {
                       {markedVerse===row.number && <div className="verse-palette" id={`verse-palette-${row.number}`} role="group" aria-label={hw[0]} lang={language} dir={language==="ckb"?"rtl":"ltr"}>
                         <div className="verse-palette-heading"><strong>{hw[0]} · <bdi>{reading.chapter}:{row.number}</bdi></strong><button type="button" className="verse-palette-close" aria-label={hw[3]} onClick={()=>setMarkedVerse(null)}><X size={18}/></button></div>
                         <div className="verse-swatches">{highlightColors.map((shade,i)=><button type="button" key={shade} title={hw[i+4]} aria-label={hw[i+4]} aria-pressed={color===shade} style={{"--swatch":shade}} onClick={()=>colorVerse(row.number,shade)}><span aria-hidden="true">{color===shade?"✓":""}</span></button>)}</div>
+                        <RecordingPlayer key={`${reading.translation}:${reading.book}:${reading.chapter}:${row.number}`} src={verseAudio(reading.translation,reading.book,reading.chapter,row.number)} language={language}/>
                         <div className="verse-palette-actions"><button type="button" disabled={!color} onClick={()=>colorVerse(row.number,null)}>{hw[1]}</button>{studyMode&&<button type="button" onClick={()=>{setMarkedVerse(null);setOpenVerse(row.number)}}><BookOpen size={16}/>{hw[2]}</button>}</div>
                       </div>}
                     </div>
