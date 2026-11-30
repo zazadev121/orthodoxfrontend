@@ -1,3 +1,4 @@
+import { OrthodoxAI } from "./orthodox-ai.jsx";
 import { RussianPrayerBook } from "./russian-prayer-book.jsx";
 import { JourneyWelcome, journeyWords } from "./journey.jsx";
 import { JOURNEY_KEY, loadJourney, saveJourney } from "./journey-model.js";
@@ -223,6 +224,7 @@ function App() {
     ["doctrine", ew.doctrineTitle],
     ["prayers", t.prayers],
     ["ai", t.ai],
+    ["orthodox-ai", "ئۆرسۆدۆکس AI"],
     ...(account.allowed ? [["admin", t.adminPanel]] : []),
   ];
   return (
@@ -339,7 +341,7 @@ function App() {
       {journeyStorageError && <p className="journey-storage-alert" role="status">{journeyWords(language).storage}</p>}
       <main id="main" tabIndex={-1}>
         {cms.ready === null &&
-        !["admin", "appearance", "bible"].includes(page) ? (
+        !["admin", "appearance", "bible", "orthodox-ai"].includes(page) ? (
           <div className="page">
             <p role="status">{cms.error ? localizedError(cms.error, language) : t.loading}</p>
             {cms.error && (
@@ -417,6 +419,8 @@ function App() {
           ) : (
             <Prayers t={t} language={language} />
           )
+        ) : page === "orthodox-ai" ? (
+          <OrthodoxAI />
         ) : page === "ai" ? (
           <Chat key={language} t={t} language={language} />
         ) : page === "admin" ? (
