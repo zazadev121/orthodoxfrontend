@@ -829,6 +829,17 @@ function Chat({ t, language }) {
     [messages, setMessages] = useState([]),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const [day,setDay]=useState(Math.floor(Date.now()/86400000));
+  const [offset,setOffset]=useState(0);
+  const [copied,setCopied]=useState(-1);
+  const [copyError,setCopyError]=useState(false);
+  const [large,setLarge]=useState(false);
+  useEffect(()=>{const timer=setInterval(()=>setDay(Math.floor(Date.now()/86400000)),60000);return ()=>clearInterval(timer)},[]);
+  const ckb=language==="ckb";
+  const labels=({ckb:{daily:"پرسیارەکانی ئەمڕۆ",more:"پرسیاری تر",fresh:"گفتوگۆی نوێ",copy:"کۆپیکردن",copied:"کۆپی کرا",large:"دەقی گەورە",small:"دەقی ئاسایی",about:"باوەڕ، کتێبی پیرۆز و ژیانی ڕەوانی",notice:"زیرەکی دەستکردە، نەک قەشە. وەڵامەکان دەکرێت هەڵە بن."},en:{daily:"Daily questions",more:"More questions",fresh:"New conversation",copy:"Copy answer",copied:"Copied",large:"Larger text",small:"Normal text",about:"Faith, Scripture and spiritual life",notice:"AI is not a priest. Answers may contain mistakes."}})[language]||{daily:"✦",more:"↻",fresh:"+",copy:"Copy",copied:"✓",large:"A+",small:"A−",about:t.aiIntro,notice:t.aiNotice};
+  const pool=ckb?["سێیەکی پیرۆز چییە؟","بۆچی مەریەم بە دایکی خودا ناودەبەین؟","بۆچی ڕێز لە ئایکۆنەکان دەگرین؟","چۆن دەست بە نوێژ بکەم؟","یەشوا مەسیح چۆن دوو سرووشتی هەیە؟","ڕەوانی پیرۆز لە کوێوە دەردەچێت؟","مانای گیانشۆرکردن چییە؟","چۆن لێبوردن فێر ببم؟","فێرکاریی باوکانی کڵێسا چییە؟","بۆچی ڕۆژوو دەگرین؟","چۆن کتێبی پیرۆز بخوێنمەوە؟","مانای هەستانەوەی یەشوا چییە؟","ئایا یەزدان هەمیشە باوکە؟","چۆن لە کاتی دڵتەنگیدا نوێژ بکەم؟","باوەڕنامەی نیکایە چییە؟","چۆن بەرامبەر هاوسەنگەکانم میهرەبان بم؟","مانای قوربانی پیرۆز چییە؟","پایەپیرۆز یۆحەنای دیمەشقی کێ بوو؟","چۆن ئامادەی نوێژ ببم؟","مانای تۆبە چییە؟","ئەنجوومەنە گەردوونییەکان چین؟","چۆن لە ژیانی ڕۆژانەدا شوێن یەشوا بکەوم؟","بۆچی کوڕ درووست نەکراوە؟","جیاوازی ناردن و دەرچوون چییە؟"]:language==="en"?["What is the Holy Trinity?","Why is Mary called Theotokos?","Why do Orthodox Christians venerate icons?","How can I begin praying?","What are Christ’s two natures?","What is the procession of the Holy Spirit?","What does baptism mean?","How can I learn to forgive?","Who are the Church Fathers?","Why do Christians fast?","How should I read Scripture?","What does the Resurrection mean?","What is the Nicene Creed?","What is repentance?","What are the ecumenical councils?","How can I follow Christ every day?"]:t.examples;
+  const daily=Array.from({length:Math.min(4,pool.length)},(_,i)=>pool[((day*3+offset*4+i)%pool.length+pool.length)%pool.length]);
+  async function copyAnswer(m,i){try{await navigator.clipboard.writeText(m.answer);setCopied(i);setCopyError(false)}catch{setCopyError(true)}}
   async function submit(e) {
     e.preventDefault();
     if (busy || question.trim().length < 3) return;
@@ -849,7 +860,8 @@ function Chat({ t, language }) {
     }
   }
   return (
-    <div className="page chat-page">
+    <div className={"page chat-page ai-sanctuary"+(large?" ai-large":"")}>
+      <style>{`#root .ai-sanctuary{--ai-gold:#e0c58d;--ai-ink:#f8f2e8;--ai-line:rgba(224,197,141,.28);color:var(--ai-ink);padding:clamp(16px,4vw,48px);border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#344b63 0%,#172b42 43%,#0d1b2c 100%);box-shadow:0 20px 60px #10213930;isolation:isolate}#root .ai-sanctuary .page-head,#root .ai-sanctuary .page-head p,#root .ai-sanctuary .page-head h1{color:var(--ai-ink)}#root .ai-sanctuary .chat-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);gap:20px}#root .ai-sanctuary .chat-panel,#root .ai-sanctuary .chat-sidebar{background:#ffffff09;color:var(--ai-ink);border:1px solid var(--ai-line);border-radius:20px;box-shadow:none}#root .ai-sanctuary .chat-top{color:var(--ai-gold);border-color:var(--ai-line)}#root .ai-sanctuary .chat-welcome{padding:36px 12px;text-align:center}#root .ai-sanctuary .ai-kurdish-cross{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 0 22px #e0c58d66);margin:0 auto 16px;display:block}#root .ai-sanctuary .chat-welcome h2,#root .ai-sanctuary .chat-sidebar h2,#root .ai-sanctuary .chat-welcome p,#root .ai-sanctuary .chat-sidebar p{color:var(--ai-ink)}#root .ai-sanctuary .ai-daily{color:var(--ai-gold);font-size:1.05rem;margin:24px 0 12px}#root .ai-sanctuary .suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#root .ai-sanctuary .suggestions button,#root .ai-sanctuary .ai-action{background:#ffffff0b;border:1px solid var(--ai-line);border-radius:12px;color:var(--ai-ink);padding:12px;cursor:pointer;font:inherit;transition:background .18s,transform .18s}#root .ai-sanctuary .suggestions button:hover,#root .ai-sanctuary .ai-action:hover{background:#ffffff19;transform:translateY(-2px)}#root .ai-sanctuary .ai-tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center}#root .ai-sanctuary .chat-form{border-color:var(--ai-line)}#root .ai-sanctuary .chat-form textarea{background:#0b1828;color:var(--ai-ink);border:1px solid var(--ai-line);border-radius:12px}#root .ai-sanctuary .chat-form textarea::placeholder{color:#c3ccd4}#root .ai-sanctuary .chat-form .button{background:var(--ai-gold);color:#142436}#root .ai-sanctuary .user-message{background:#344a62;color:var(--ai-ink);border-radius:14px}#root .ai-sanctuary .answer-message{background:#ffffff09;color:var(--ai-ink);border:1px solid var(--ai-line);border-radius:14px}#root .ai-sanctuary .answer-message p{white-space:pre-wrap;line-height:1.85;color:var(--ai-ink)}#root .ai-sanctuary .answer-message strong,#root .ai-sanctuary .text-link,#root .ai-sanctuary .citations a{color:var(--ai-gold)}#root .ai-sanctuary .ai-answer-label,#root .ai-sanctuary .loading{color:var(--ai-gold)}#root .ai-sanctuary .ai-notice{font-size:.85rem;opacity:.85;padding:12px;text-align:center}#root .ai-sanctuary.ai-large .answer-message p{font-size:1.24rem}#root .ai-sanctuary .sidebar-rule{border-color:var(--ai-line)}@media(max-width:760px){#root .ai-sanctuary .chat-layout{grid-template-columns:1fr}#root .ai-sanctuary .suggestions{grid-template-columns:1fr}#root .ai-sanctuary{padding:12px;border-radius:16px}}@media(prefers-reduced-motion:reduce){#root .ai-sanctuary *{transition:none!important}}`}</style>
       <PageHead icon={MessageCircle} title={t.aiTitle} intro={t.aiIntro} />
       <div className="chat-layout">
         <section className="chat-panel">
@@ -858,14 +870,16 @@ function Chat({ t, language }) {
             {t.ai}
             <ShieldCheck size={17} />
           </div>
+          <div className="ai-tools"><button type="button" className="ai-action" disabled={busy} onClick={()=>{setMessages([]);setQuestion("");setError("");setCopied(-1);setCopyError(false)}}>{labels.fresh}</button><button type="button" className="ai-action" aria-pressed={large} onClick={()=>setLarge(v=>!v)}>{large?labels.small:labels.large}</button></div>
           <div className="messages" aria-live="polite">
             {!messages.length ? (
               <div className="chat-welcome">
-                <Cross />
+                <img className="ai-kurdish-cross" src="/kurdistan-cross-transparent.svg" alt="" />
                 <h2>{t.ask}</h2>
-                <p>{t.sourcePolicy}</p>
+                <p>{labels.about}</p>
+                <h3 className="ai-daily">{labels.daily}</h3>
                 <div className="suggestions">
-                  {t.examples.map((q) => (
+                  {daily.map((q) => (
                     <button
                       key={q}
                       onClick={() => {
@@ -878,6 +892,7 @@ function Chat({ t, language }) {
                     </button>
                   ))}
                 </div>
+                <button type="button" className="ai-action" style={{marginTop:16}} onClick={()=>setOffset(v=>v+1)}>{labels.more}</button>
               </div>
             ) : (
               messages.map((m, i) => (
@@ -895,7 +910,9 @@ function Chat({ t, language }) {
                       kmr: "Şîroveya AI · Ji bo vê bersivê çavkaniyeke piştrastkirî nehat dîtin.",
                     }[language]}</p>}
                     <p>{m.answer}</p>
-                    {m.citations.length > 0 && (
+                    <button className="ai-action" type="button" onClick={()=>copyAnswer(m,i)}>{copied===i?labels.copied:labels.copy}</button>
+                    {copyError&&<small role="status">{ckb?"دەقەکە بە دەست کۆپی بکە.":"Select the answer to copy it."}</small>}
+                    {(m.citations||[]).length > 0 && (
                       <div className="citations">
                         <span>{t.sources}</span>
                         {m.citations.map((s) => (
@@ -949,6 +966,7 @@ function Chat({ t, language }) {
               <Send size={21} />
             </button>
           </form>
+          <p className="ai-notice">{labels.notice}</p>
         </section>
         <aside className="chat-sidebar">
           <ShieldCheck size={26} />
