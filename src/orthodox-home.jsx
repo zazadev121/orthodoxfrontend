@@ -1,3 +1,4 @@
+import { LibraryFinder } from "./library-finder.jsx";
 import { saintThumbnail } from "./localized-saint-names.js";
 import { russianHeritage, russianIdentity } from "./russian-copy.js";
 import { JourneyDaily } from "./journey.jsx";
@@ -303,6 +304,7 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
           </div>
         </section>
       )}
+      {cms.visible("paths") && <LibraryFinder {...{cms,t,w,ew,language}} />}
       {cms.visible("paths") && <TodayReading language={language} />}
       {cms.visible("paths") && <HomeLibraryTools t={t} language={language} w={w} ew={ew} />}
       {cms.visible("daily") && <DailyVerse t={t} language={language} compact />}
