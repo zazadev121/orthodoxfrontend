@@ -526,6 +526,23 @@ const entries={
     }
   ]
 };
-export function saintScriptureQuotes(author){return (entries[author?.slug]||[]).map(q=>({...q,author,author_id:author.id}));}
+// Patristic excerpt for the saint's quotations tab, distinct from Scripture.
+export const chrysostomFaith = {
+  id: "chrysostom-john-31-1",
+  reference: "Homily 31 on the Gospel of John · §1 · PG 59, col. 176",
+  reference_ka: "იოანეს სახარების განმარტება · ჰომილია 31, §1 · PG 59, 176",
+  text_ckb: "تەنانەت ئەگەر کەسێک بەڕاستی بڕووای بە باوک و کوڕ و ڕەوانی پیرۆز هەبێت، بەڵام ژیانێکی ڕاستگۆیانە و ڕاستکارانە نەژی، باوەڕەکەی هیچ سوودێکی بۆ ڕزگاربوونی نابێت.",
+  text_en: "Even if someone believes rightly in the Father, the Son and the Holy Spirit, but does not live uprightly, that faith is of no benefit for salvation.",
+  text_ru: "Даже если человек правильно верует в Отца, Сына и Святого Духа, но не ведёт праведной жизни, вера не принесёт ему никакой пользы для спасения.",
+  text_ka: "თუნდაც ადამიანს სწორად სწამდეს მამა, ძე და სულიწმიდა, თუ მართალი ცხოვრებით არ ცხოვრობს, რწმენა მას ცხონებისთვის ვერაფერს არგებს.",
+  source_url: "https://www.newadvent.org/fathers/240131.htm",
+  kind: "writing"
+};
+export function saintScriptureQuotes(author) {
+  const slug = author?.slug || author?.id;
+  const quotes = ["chrysostom", "john-chrysostom", "saint-john-chrysostom", "st-john-chrysostom"].includes(slug)
+    ? [chrysostomFaith] : (entries[slug] || []);
+  return quotes.map(q => ({...q, author, author_id: author.id}));
+}
 export function mergeSaintQuotes(server,local){const seen=new Set();return [...(server||[]),...(local||[])].filter(q=>{const key=(q.text_en||q.text_ckb||q.id||"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");if(seen.has(key))return false;seen.add(key);return true;});}
 export function saintQuoteLabel(language){return language==="ckb"?"دەق لە کتێبی پیرۆز · وەرگێڕانی سۆرانیی دەستکاریکاران":language==="ka"?"ნაწყვეტები წმინდა წერილიდან · ინგლისური KJV":"Scripture excerpts · KJV / editorial Sorani";}
