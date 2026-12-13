@@ -1,3 +1,4 @@
+import { chrysostomFaith } from "./saint-scripture-quotes.js";
 import { authorName, matchesAuthor } from "./editorial.js";
 import { saintThumbnail } from "./localized-saint-names.js";
 import { additionalSaints } from "./additional-saints-2026.js";
@@ -35,7 +36,7 @@ export function Saints({ language }) {
 }
 export function SaintProfile({ language, route }) {
   const params = new URLSearchParams(route.split("?")[1]);
-  const saint = saintById(params.get("id"));
+  const saint = saintById(params.get("id") === "john-chrysostom" ? "chrysostom" : params.get("id"));
   const tab = params.get("tab") === "quotes" ? "quotes" : "bio";
   const [saved, setSaved] = useState(false);
   const w = saintWords(language);
@@ -60,6 +61,15 @@ export function SaintProfile({ language, route }) {
     </nav>
     {tab === "quotes" ? <section className="profile-body"><h2>{w.quotes}</h2><p className="editorial-note">{w.sourcePolicy}</p><blockquote className="verified-quote"><span className="eyebrow">{language === "ckb" ? "پارچەدەقێک لە سەرچاوە" : "SOURCED EXCERPT"}</span><p lang={language === "ckb" ? "ckb" : "en"} dir={language === "ckb" ? "rtl" : "ltr"}>{language === "ckb" ? saint.quote.ckb : saint.quote.en}</p><cite lang="en" dir="ltr">{saint.quote.work}<br />{saint.quote.locator}</cite><a className="text-link" href={saint.quote.url} target="_blank" rel="noreferrer">{w.sources} ↗</a></blockquote>
       {language === "ckb" && <><p className="editorial-note">{w.translation}</p><details><summary>{w.original}</summary><p lang="en" dir="ltr">{saint.quote.en}</p></details></>}
+      {saint.id === "chrysostom" && (
+        <blockquote className="verified-quote">
+          <p lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
+            {chrysostomFaith["text_" + language] || chrysostomFaith.text_en}
+          </p>
+          <cite lang="en" dir="ltr">{chrysostomFaith.reference}</cite>
+          <a className="text-link" href={chrysostomFaith.source_url} target="_blank" rel="noreferrer">{w.sources} ↗</a>
+        </blockquote>
+      )}
     </section> : <div className="profile-body saint-biography">{[[w.bio, saint.bio], [w.history, saint.history], [w.contribution, saint.contribution], [w.writings, saint.writings]].map(([title, body]) => <section key={title}><h2>{title}</h2><p>{localized(body, language)}</p></section>)}<p className="editorial-note">{w.calendar}</p><a className="button gold" href={`#saint?id=${saint.id}&tab=quotes`}>{w.quotes}<ArrowUpRight size={17} /></a></div>}
     <aside className="profile-sources"><h2>{w.sources}</h2><a href={saint.source} target="_blank" rel="noreferrer">{saint.id === "isaac" ? "Greek Orthodox Archdiocese · Biography" : "Orthodox Church in America · Synaxarion"} ↗</a>{saint.calendarSource && <a href={saint.calendarSource} target="_blank" rel="noreferrer">OCA · Feast calendar ↗</a>}<a href={saint.quote.url} target="_blank" rel="noreferrer">{saint.quote.work} · {saint.quote.locator} ↗</a><p className="icon-credit" lang="en" dir="ltr">Icon: {credit.artist} · {credit.license}. Resized for the web{saint.id === "paisios" ? "; photograph cropped to focus on the icon." : "."} <a href={credit.url} target="_blank" rel="noreferrer">{credit.title}</a>{credit.licenseUrl && <> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer">Licence</a></>}</p></aside>
   </article>;
