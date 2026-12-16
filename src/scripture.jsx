@@ -8,8 +8,7 @@ import {
   useEditorialWords,
 } from "./editorial-context.jsx";
 import { VerseExplanations, VerseFathers, BibleRevision } from "./bible-editorial.jsx";
-import { patristicSources } from "./patristic-sources.js";
-import { localHomilies } from "./patristic-translations.js";
+import { verseCommentarySources } from "./patristic-sources.js";
 import {
   BookOpen,
   Copy,
@@ -426,7 +425,7 @@ export function BibleReader({ t, language }) {
                   (item) => item.verse === row.number,
                 );
                 const editorialRows=(editorial.path===editorialPath?editorial.data?.explanations:null)||[];
-                const hasText=editorialRows.some(x=>x.verse_start<=row.number&&x.verse_end>=row.number&&[x.body_en,x.body_ckb,x.body_ka,x.body_kmr].some(Boolean))||patristicSources(reading.book,reading.chapter,row.number).some(s=>s.excerpt||localHomilies.includes(s.author+"-"+s.number));
+                const hasText=editorialRows.some(x=>x.verse_start<=row.number&&x.verse_end>=row.number&&[x.body_en,x.body_ckb,x.body_ka,x.body_kmr].some(Boolean))||verseCommentarySources(reading.book,reading.chapter,row.number).length>0;
                 const savedColor=highlights[highlightKey(row.number)];
                 const color=highlightColors.includes(savedColor)?savedColor:null;
                 return (

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import { useEditorial, useEditorialWords } from "./editorial-context.jsx";
-import { fathers, patristicSources } from "./patristic-sources.js";
+import { fathers, verseCommentarySources } from "./patristic-sources.js";
 import { HistoricalReading } from "./patristic-reading.jsx";
 import { authorName, textFor, profileHref, metadataFor } from "./editorial.js";
 export function VerseExplanations({
@@ -87,15 +87,27 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
     ru: { label: "Толкования отцов Церкви", more: "Читать далее", less: "Свернуть" },
     kmr: { label: "Şîroveya Bavên Dêrê", more: "Berdewam bike", less: "Kêmtir nîşan bide" },
   }[language] || { label: "Church Fathers’ commentary", more: "Continue reading", less: "Show less" };
-  const sources = open ? patristicSources(book, chapter, verse) : [];
-  const rows = open ? explanations.filter(item => item.verse_start <= verse && item.verse_end >= verse) : [];
-  const sourceWords = ({en:["Historical homilies & commentaries","Related passage; not necessarily a direct explanation of every verse.","Read full English source","Historical English excerpt"],ckb:["وتار و لێکدانەوە مێژووییەکان","ئەم سەرچاوەیە پەیوەندی بە بەشەکەوە هەیە؛ نەک بە ناچاری ڕوونکردنەوەی هەر ئایەتێک.","سەرچاوەی تەواو بە ئینگلیزی","دەقێکی مێژوویی بە ئینگلیزی"],ka:["ისტორიული ქადაგებები და კომენტარები","დაკავშირებული მონაკვეთი; არა აუცილებლად თითოეული მუხლის პირდაპირი განმარტება.","სრული ინგლისური წყარო","ისტორიული ინგლისური ამონარიდი"]})[language] || ["Historical homilies & commentaries","Related passage; not necessarily a direct explanation of every verse.","Read full English source","Historical English excerpt"];
+  const sources = verseCommentarySources(book, Number(chapter), Number(verse));
+  const rows = explanations.filter(item => item.verse_start <= verse && item.verse_end >= verse &&
+    [item.body_en, item.body_ckb, item.body_ka, item.body_kmr].some(body => body?.trim()));
+  const unavailable = {
+    ckb: "ڕوونکردنەوە بەردەست نییە.",
+    ka: "განმარტება მიუწვდომელია.",
+    ru: "Толкование недоступно.",
+    kmr: "Şîrove berdest nîne.",
+  }[language] || "Commentary is not available.";
+  const englishExcerpt = language === "ckb" ? "دەقی سەرچاوە بە ئینگلیزی" : "English source excerpt";
   const groups = new Map();
   for (const item of rows) {
     const key = item.author?.id || item.author_id || item.id;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
+  if (!rows.length && !sources.length && !loading && !error) {
+    return <p className="verse-fathers-unavailable" lang={language}>{unavailable}</p>;
+  }
+  if (!rows.length && !sources.length && loading) return null;
+
   return (
     <details className="verse-notes verse-fathers" open={open} onToggle={event => setOpen(event.currentTarget.open)} dir={language === "ckb" || language === "kmr-arab" ? "rtl" : "ltr"} lang={language}>
       <summary>{ui.label}</summary>
@@ -111,7 +123,6 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
             </div>
           ) : (
             <>
-            {!rows.length && !sources.length && <p className="verse-sheet-empty">{w.noExplanation}</p>}
             {[...groups.entries()].map(([key, entries]) => {
               const author = entries[0].author;
               return <div className="study-father-group" key={key}>
@@ -151,7 +162,6 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
             </>
           )}
           {!!sources.length && <section className="study-historical-sources">
-            <h3>{sourceWords[0]}</h3><p className="study-source-reference">{sourceWords[1]}</p>
             {Object.entries(fathers).map(([key,fallback]) => {
               const matches = sources.filter(s=>s.author===key);
               if(!matches.length)return null;
@@ -159,7 +169,7 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
               const icon = author.icon_url || fallback.icon_url;
               return <div className="study-father-group" key={key}>
                 <div className="verse-father-byline">{icon ? <img src={icon} alt="" loading="lazy" /> : <span className="verse-father-monogram" aria-hidden="true">✣</span>}<h3>{authorName(author,language)}</h3></div>
-                {matches.map(s=><article className="verse-father-card" key={s.number}><p lang="en" dir="ltr" className="study-source-reference">{s.reference} · John {s.range}</p><HistoricalReading source={s} chapter={chapter} verse={verse} language={language} /></article>)}
+                {matches.map(s=><article className="verse-father-card" key={s.number ?? s.url}><p lang="en" dir="ltr" className="study-source-reference">{s.reference} · John {s.range}</p>{s.quote ? <div className="historical-reading"><p className="study-source-reference">{englishExcerpt}</p><blockquote lang="en" dir="ltr">{s.quote}</blockquote><a className="text-link" href={s.url} target="_blank" rel="noreferrer">{language === "ckb" ? "سەرچاوە" : "Source"} ↗</a></div> : <HistoricalReading source={s} chapter={chapter} verse={verse} language={language} />}</article>)}
               </div>;
             })}
           </section>}

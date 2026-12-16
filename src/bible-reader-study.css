@@ -234,3 +234,32 @@ html[lang=en] #root .study-masthead h1{font-family:Georgia,"Times New Roman",ser
 #root .bible-reader-page .scripture-verse-number:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 #root .verse-copy-status{margin-top:8px;font-size:.85rem;color:var(--muted)}
 #root .verse-copy-status textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;color:var(--text);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;user-select:text;-webkit-user-select:text}
+
+#root .video-reader .verse-fathers > summary,
+#root .video-reader .has-patristic sup {
+  color: #ce4444;
+  color: light-dark(#a32323, #ff7777);
+  font-weight: 700;
+}
+#root .video-reader .verse-fathers > summary {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: .65rem;
+}
+#root .video-reader .verse-fathers .verse-father-byline {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+#root .video-reader .verse-fathers .verse-father-byline img {
+  flex: none;
+  object-fit: cover;
+}
+#root .video-reader .verse-fathers .verse-father-byline h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+#root .video-reader .verse-fathers-unavailable {
+  color: var(--muted);
+  font-size: .75rem;
+  margin: .15rem 0 .65rem;
+}
