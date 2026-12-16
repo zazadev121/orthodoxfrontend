@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import { useEditorial, useEditorialWords } from "./editorial-context.jsx";
 import { fathers, verseCommentarySources } from "./patristic-sources.js";
+import { soraniQuotes } from "./john-commentaries-ckb.js";
 import { HistoricalReading } from "./patristic-reading.jsx";
 import { authorName, textFor, profileHref, metadataFor } from "./editorial.js";
 export function VerseExplanations({
@@ -169,7 +170,11 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
               const icon = author.icon_url || fallback.icon_url;
               return <div className="study-father-group" key={key}>
                 <div className="verse-father-byline">{icon ? <img src={icon} alt="" loading="lazy" /> : <span className="verse-father-monogram" aria-hidden="true">✣</span>}<h3>{authorName(author,language)}</h3></div>
-                {matches.map(s=><article className="verse-father-card" key={s.number ?? s.url}><p lang="en" dir="ltr" className="study-source-reference">{s.reference} · John {s.range}</p>{s.quote ? <div className="historical-reading"><p className="study-source-reference">{englishExcerpt}</p><blockquote lang="en" dir="ltr">{s.quote}</blockquote><a className="text-link" href={s.url} target="_blank" rel="noreferrer">{language === "ckb" ? "سەرچاوە" : "Source"} ↗</a></div> : <HistoricalReading source={s} chapter={chapter} verse={verse} language={language} />}</article>)}
+                {matches.map(s=><article className="verse-father-card" key={s.number ?? s.url}><p lang="en" dir="ltr" className="study-source-reference">{s.reference} · John {s.range}</p>{s.quote ? <div className="historical-reading">{language === "ckb" && soraniQuotes[`${s.range}:${s.author}`] ? <>
+                      <p className="study-source-reference">وەرگێڕانی سۆرانی لە دەقی ئینگلیزییەوە</p>
+                      <blockquote lang="ckb" dir="rtl">{soraniQuotes[`${s.range}:${s.author}`]}</blockquote>
+                      <details><summary>{englishExcerpt}</summary><blockquote lang="en" dir="ltr">{s.quote}</blockquote></details>
+                    </> : <><p className="study-source-reference">{englishExcerpt}</p><blockquote lang="en" dir="ltr">{s.quote}</blockquote></>}<a className="text-link" href={s.url} target="_blank" rel="noreferrer">{language === "ckb" ? "سەرچاوە" : "Source"} ↗</a></div> : <HistoricalReading source={s} chapter={chapter} verse={verse} language={language} />}</article>)}
               </div>;
             })}
           </section>}
