@@ -6,10 +6,6 @@ import { HistoricalReading } from "./patristic-reading.jsx";
 import { authorName, textFor, profileHref, metadataFor } from "./editorial.js";
 export function VerseExplanations({
   verse,
-  explanations,
-  loading,
-  error,
-  retry,
   language,
   passageKey,
   book,
@@ -23,24 +19,16 @@ export function VerseExplanations({
   const w = useEditorialWords(language),
     [ai, setAi] = useState(null),
     [aiLoading, setAiLoading] = useState(false),
-    [aiError, setAiError] = useState(false),
-    [expanded, setExpanded] = useState({});
+    [aiError, setAiError] = useState(false);
   const requestRef = useRef(null);
   const dialogRef=useRef(null);
   useEffect(()=>{const dialog=dialogRef.current;if(!open||!dialog)return;const previous=document.activeElement;const overflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow="hidden";return()=>{dialog.close();document.body.style.overflow=overflow;previous?.focus?.({preventScroll:true})}},[open]);
-  const cms = useEditorial();
-  const sources = open ? patristicSources(book, chapter, verse) : [];
-  const sourceWords = ({en:["Historical homilies & commentaries","Related passage; not necessarily a direct explanation of every verse.","Read full English source","Historical English excerpt"],ckb:["وتار و لێکدانەوە مێژووییەکان","ئەم سەرچاوەیە پەیوەندی بە بەشەکەوە هەیە؛ نەک بە ناچاری ڕوونکردنەوەی هەر ئایەتێک.","سەرچاوەی تەواو بە ئینگلیزی","دەقێکی مێژوویی بە ئینگلیزی"],ka:["ისტორიული ქადაგებები და კომენტარები","დაკავშირებული მონაკვეთი; არა აუცილებლად თითოეული მუხლის პირდაპირი განმარტება.","სრული ინგლისური წყარო","ისტორიული ინგლისური ამონარიდი"]})[language] || ["Historical homilies & commentaries","Related passage; not necessarily a direct explanation of every verse.","Read full English source","Historical English excerpt"];
-  const rows = explanations.filter(
-    (item) => item.verse_start <= verse && item.verse_end >= verse,
-  );
   const id = `explanation-${passageKey}-${verse}`;
   useEffect(() => {
     requestRef.current?.abort();
     setAi(null);
     setAiLoading(false);
     setAiError(false);
-    setExpanded({});
     return () => requestRef.current?.abort();
   }, [book, chapter, verse, edition, language]);
   useEffect(() => { if (!open) { requestRef.current?.abort(); setAiLoading(false); } }, [open]);
@@ -79,15 +67,39 @@ export function VerseExplanations({
     ka: { label: "ეკლესიის მამათა განმარტება", close: "განმარტების დახურვა", more: "კითხვის გაგრძელება", less: "ნაკლების ჩვენება", ai: "AI განმარტება" },
     ckb: { label: "ڕوونکردنەوەی باوکانی کڵێسا", close: "داخستنی ڕوونکردنەوە", more: "درێژەی خوێندنەوە", less: "کەمتر پیشان بدە", ai: "ڕوونکردنەوەی AI" },
   }[language] || {};
+  return <dialog ref={dialogRef} className="study-commentary video-commentary-sheet" id={id} aria-label={ui.ai || "AI explanation"} dir={language === "ckb" ? "rtl" : "ltr"} lang={language} onCancel={e=>{e.preventDefault();onToggle()}} onClick={e=>{if(e.target===dialogRef.current)onToggle()}}>
+    {open && <div className="study-commentary-content">
+      <header className="study-commentary-heading"><div className="video-sheet-grip" aria-hidden="true"/><div><span>{ui.ai || "AI explanation"}</span><h2>{bookName} <bdi>{chapter}:{verse}</bdi></h2></div><button type="button" className="video-sheet-close" onClick={onToggle} aria-label={ui.close||"Close"} autoFocus>×</button></header>
+            {!ai && (aiLoading ? <p role="status" className="verse-sheet-loading">{w.loading}</p> : <button className="button secondary verse-ai-button" type="button" onClick={explainWithAi}>{words[1] || "Explain with AI"}</button>)}
+            {aiError && <p role="alert">{words[2]} <button className="text-link" type="button" onClick={explainWithAi}>{w.retry}</button></p>}
+            {ai && <div className="verse-ai-result"><span className="verse-ai-badge">{ui.ai}</span><h3>{words[0]}</h3><p className="verse-ai-notice" role="note" lang={aiLanguage} dir={aiLanguage === "ckb" ? "rtl" : "ltr"}><strong>{aiNotice}</strong></p><p lang={ai.language} dir={ai.language === "ckb" ? "rtl" : "ltr"}>{ai.explanation}</p><p className="verse-ai-disclaimer">{ai.grounded_in_commentary ? words[3] : ({en:"AI interpretation of this verse; no verse-specific Church Father commentary was found.",ka:"ამ მუხლის AI განმარტება; ეკლესიის მამათა კონკრეტული კომენტარი ვერ მოიძებნა.",ckb:"لێکدانەوەی AI بۆ ئەم ئایەتە؛ لێدوانی تایبەتیی باوکانی کڵێسا نەدۆزرایەوە."})[language]}</p>{ai.source_url && <a href={ai.source_url} target="_blank" rel="noreferrer">{ai.source_title}</a>}</div>}
+        </div>}
+      </dialog>;
+}
+export function VerseFathers({ book, chapter, verse, language, explanations, loading, error, retry }) {
+  const w = useEditorialWords(language);
+  const cms = useEditorial();
+  const [open, setOpen] = useState(book === "JHN" && Number(chapter) === 5 && Number(verse) === 23);
+  const [expanded, setExpanded] = useState({});
+  const ui = {
+    ckb: { label: "ڕوونکردنەوەی باوکانی کڵێسا", more: "درێژەی خوێندنەوە", less: "کەمتر پیشان بدە" },
+    ka: { label: "ეკლესიის მამათა განმარტება", more: "კითხვის გაგრძელება", less: "ნაკლების ჩვენება" },
+    ru: { label: "Толкования отцов Церкви", more: "Читать далее", less: "Свернуть" },
+    kmr: { label: "Şîroveya Bavên Dêrê", more: "Berdewam bike", less: "Kêmtir nîşan bide" },
+  }[language] || { label: "Church Fathers’ commentary", more: "Continue reading", less: "Show less" };
+  const sources = open ? patristicSources(book, chapter, verse) : [];
+  const rows = open ? explanations.filter(item => item.verse_start <= verse && item.verse_end >= verse) : [];
+  const sourceWords = ({en:["Historical homilies & commentaries","Related passage; not necessarily a direct explanation of every verse.","Read full English source","Historical English excerpt"],ckb:["وتار و لێکدانەوە مێژووییەکان","ئەم سەرچاوەیە پەیوەندی بە بەشەکەوە هەیە؛ نەک بە ناچاری ڕوونکردنەوەی هەر ئایەتێک.","سەرچاوەی تەواو بە ئینگلیزی","دەقێکی مێژوویی بە ئینگلیزی"],ka:["ისტორიული ქადაგებები და კომენტარები","დაკავშირებული მონაკვეთი; არა აუცილებლად თითოეული მუხლის პირდაპირი განმარტება.","სრული ინგლისური წყარო","ისტორიული ინგლისური ამონარიდი"]})[language] || ["Historical homilies & commentaries","Related passage; not necessarily a direct explanation of every verse.","Read full English source","Historical English excerpt"];
   const groups = new Map();
   for (const item of rows) {
     const key = item.author?.id || item.author_id || item.id;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
-  return <dialog ref={dialogRef} className="study-commentary video-commentary-sheet" id={id} aria-label={ui.label || "Patristic commentary"} dir={language === "ckb" ? "rtl" : "ltr"} lang={language} onCancel={e=>{e.preventDefault();onToggle()}} onClick={e=>{if(e.target===dialogRef.current)onToggle()}}>
-    {open && <div className="study-commentary-content">
-      <header className="study-commentary-heading"><div className="video-sheet-grip" aria-hidden="true"/><div><span>{ui.label || "Patristic commentary"}</span><h2>{bookName} <bdi>{chapter}:{verse}</bdi> <small>{rows.length+sources.length}</small></h2></div><button type="button" className="video-sheet-close" onClick={onToggle} aria-label={ui.close||"Close"} autoFocus>×</button></header>
+  return (
+    <details className="verse-notes verse-fathers" open={open} onToggle={event => setOpen(event.currentTarget.open)} dir={language === "ckb" || language === "kmr-arab" ? "rtl" : "ltr"} lang={language}>
+      <summary>{ui.label}</summary>
+      {open && <div>
           {loading ? (
             <p role="status">{w.loading}</p>
           ) : error ? (
@@ -136,9 +148,6 @@ export function VerseExplanations({
               </article>)}
               </div>;
             })}
-            {!ai && (aiLoading ? <p role="status" className="verse-sheet-loading">{w.loading}</p> : <button className="button secondary verse-ai-button" type="button" onClick={explainWithAi}>{words[1] || "Explain with AI"}</button>)}
-            {aiError && <p role="alert">{words[2]} <button className="text-link" type="button" onClick={explainWithAi}>{w.retry}</button></p>}
-            {ai && <div className="verse-ai-result"><span className="verse-ai-badge">{ui.ai}</span><h3>{words[0]}</h3><p className="verse-ai-notice" role="note" lang={aiLanguage} dir={aiLanguage === "ckb" ? "rtl" : "ltr"}><strong>{aiNotice}</strong></p><p lang={ai.language} dir={ai.language === "ckb" ? "rtl" : "ltr"}>{ai.explanation}</p><p className="verse-ai-disclaimer">{ai.grounded_in_commentary ? words[3] : ({en:"AI interpretation of this verse; no verse-specific Church Father commentary was found.",ka:"ამ მუხლის AI განმარტება; ეკლესიის მამათა კონკრეტული კომენტარი ვერ მოიძებნა.",ckb:"لێکدانەوەی AI بۆ ئەم ئایەتە؛ لێدوانی تایبەتیی باوکانی کڵێسا نەدۆزرایەوە."})[language]}</p>{ai.source_url && <a href={ai.source_url} target="_blank" rel="noreferrer">{ai.source_title}</a>}</div>}
             </>
           )}
           {!!sources.length && <section className="study-historical-sources">
@@ -154,9 +163,11 @@ export function VerseExplanations({
               </div>;
             })}
           </section>}
-        </div>}
-      </dialog>;
+      </div>}
+    </details>
+  );
 }
+
 export function BibleRevision({ override, original, language }) {
   const w = useEditorialWords(language);
   if (!override) return null;

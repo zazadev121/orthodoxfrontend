@@ -7,7 +7,7 @@ import {
   useEditorialResource,
   useEditorialWords,
 } from "./editorial-context.jsx";
-import { VerseExplanations, BibleRevision } from "./bible-editorial.jsx";
+import { VerseExplanations, VerseFathers, BibleRevision } from "./bible-editorial.jsx";
 import { patristicSources } from "./patristic-sources.js";
 import { localHomilies } from "./patristic-translations.js";
 import {
@@ -449,6 +449,16 @@ export function BibleReader({ t, language }) {
                         {copyStatus?.key===highlightKey(row.number)&&<div className="verse-copy-status" role="status">{copyStatus.copied?copyWords.copied:<><label htmlFor={`verse-copy-${row.number}`}>{copyWords.manual}</label><textarea id={`verse-copy-${row.number}`} dir={edition.direction} lang={edition.language} readOnly value={copyStatus.value} onFocus={e=>e.target.select()} rows={3}/></>}</div>}
                       </div>}
                     </div>
+                    <VerseFathers
+                      book={reading.book}
+                      chapter={reading.chapter}
+                      verse={row.number}
+                      language={edition.language === "ckb" ? "ckb" : language}
+                      explanations={editorialRows}
+                      loading={cms.ready === null || (cms.ready === true && (editorial.path !== editorialPath || editorial.loading))}
+                      error={cms.ready === true && editorial.path === editorialPath ? editorial.error : null}
+                      retry={editorial.retry}
+                    />
                     {override && (
                       <BibleRevision
                         override={override}
@@ -459,10 +469,6 @@ export function BibleReader({ t, language }) {
                     {studyMode && (
                       <VerseExplanations
                         verse={row.number}
-                        explanations={(editorial.path === editorialPath ? editorial.data?.explanations : null) || []}
-                        loading={cms.ready === null || (cms.ready === true && (editorial.path !== editorialPath || editorial.loading))}
-                        error={cms.ready === true && editorial.path === editorialPath ? editorial.error : null}
-                        retry={editorial.retry}
                         language={language}
                         onOpen={rememberVerse}
                         passageKey={`${reading.book}-${reading.chapter}`}
