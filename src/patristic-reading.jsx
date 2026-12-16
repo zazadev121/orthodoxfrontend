@@ -16,6 +16,15 @@ export function HistoricalReading({source,chapter,verse,language}){
  return()=>c.abort();},[open,key,local,source.author,source.number]);
  return <div className="historical-reading">
  {rows.map((r,i)=><div key={i} className="historical-passage">{language==="ckb"?<><p className="study-source-reference">{w[2]}</p><blockquote lang="ckb" dir="rtl">{r.ckb}</blockquote><details><summary>{w[1]}</summary><blockquote lang="en" dir="ltr">{r.en}</blockquote></details></>:<blockquote lang="en" dir="ltr">{r.en}</blockquote>}</div>)}
+ {source.author==="chrysostom"&&source.number===39&&chapter===5&&verse===23&&(
+  <div className="historical-passage" lang="en" dir="ltr">
+   <p className="study-source-reference">Homily 39, §2 · English translation from the Greek</p>
+   <blockquote>“Do you see how the honor of the Son is bound up with the honor of the Father? […] For the essence and the glory are one.”</blockquote>
+   <blockquote>“That is why he first said, ‘That they may honor the Son just as they honor the Father.’ Then, when he says, ‘Whoever does not honor the Son does not honor the Father,’ you are to understand that he means <strong>the very same honor</strong>.”</blockquote>
+   <p>For Chrysostom, the Son deserves the same honor as the Father because they share one divine essence and one glory.</p>
+   <a className="text-link" href="https://chretienorthodox.wordpress.com/2014/01/29/39%CE%B7-%CE%BF%CE%BC%CE%B9%CE%BB%CE%B9%CE%B1-%CF%84%CE%BF%CF%85-%CE%B1%CE%B3%CE%B9%CE%BF%CF%85-%CE%B9%CF%89%CE%B1%CE%BD%CE%BD%CE%BF%CF%85-%CF%84%CE%BF%CF%85-%CF%87%CF%81%CF%85%CF%83%CE%BF%CF%83/" target="_blank" rel="noreferrer">Greek text ↗</a>
+  </div>
+ )}
  {!rows.length&&source.excerpt&&<blockquote lang="en" dir="ltr">{source.excerpt}</blockquote>}
  {local?<details onToggle={e=>setOpen(e.currentTarget.open)}><summary>{w[0]}</summary>{error?<p>{w[6]}</p>:data?<><p className="study-source-reference">{w[7]} · {data.edition}</p><div className="historical-full-text" lang="en" dir="ltr">{data.text.split(/\n\n+/).map((p,i)=><p key={i}>{p}</p>)}</div><a className="text-link" href={data.source} target="_blank" rel="noreferrer">{w[3]}</a></>:<p>{w[5]}</p>}</details>:<p className="study-source-reference">{w[4]}</p>}
  <a className="text-link historical-attribution" href={source.url} target="_blank" rel="noreferrer">{w[3]} ↗</a>
