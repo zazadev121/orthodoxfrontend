@@ -171,7 +171,7 @@ export const heritageWords = (language) =>
         sub: "From the Word of God to the prayer and teaching of the Church.",
         saints: "Lives of the Saints",
         saintSub: "Witnesses to faith, love, and service across the centuries.",
-        all: "Explore all ten saints",
+        all: "Explore all saints",
         teaching: "Eastern Orthodox Teachings",
         teachingSub:
           "A short introduction to the apostolic faith of the Church.",

@@ -1,5 +1,8 @@
 import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
 import {RecordingPlayer} from "./recording-player.jsx";
+import { UpcomingSaints, ReadingTools, SectionContents, CopyButton, SaintNeighbours, saintUi, whenLabel } from "./saints-experience.jsx";
+import { sortSaints, nextCommemoration, readingParagraphs } from "./saints-model.js";
+import "./saints-experience.css";
 import {climacusAudio, damascusAudio} from "./recordings.js";
 import { isClimacus, withFullClimacusBiography, climacusBiographySources, climacusBiographyTitle } from "./climacus-full-life.js";
 import "./climacus-full-life.css";
@@ -43,7 +46,7 @@ export function ResourceState({ resource, language }) {
   );
 }
 export function AuthorCard({ author, language }) {
-  author = withVerifiedIcon(withClimacusContent(author));
+  author = withDamascusLife(withVerifiedIcon(withClimacusContent(author)));
   const w = useEditorialWords(language);
   return (
     <a className="saint-card author-library-card" href={profileHref(author)}>
@@ -110,9 +113,12 @@ export function AuthorLibrary({ language }) {
       return false;
     }
   };
-  const rows = mergeSaintLibrary(cms.authors).filter(
+  const [order, setOrder] = useState("original");
+  const ui = saintUi(language);
+  const everyone = mergeSaintLibrary(cms.authors).map((a) => withVerifiedIcon(withClimacusContent(a)));
+  const rows = sortSaints(everyone.filter(
     (a) => matchesAuthor(a, search) && (!savedOnly || saved(a)),
-  );
+  ), order, (a) => authorName(a, language));
   return (
     <div className="page heritage-page saints-directory">
       <header className="heritage-heading">
@@ -149,6 +155,13 @@ export function AuthorLibrary({ language }) {
           {localizedError(cms.error, language)}
         </p>
       )}
+      {!search && !savedOnly && <UpcomingSaints saints={everyone} language={language} />}
+      <div className="saints-order">
+        <span role="status">{ui.count(rows.length)}</span>
+        <label>{ui.sort}<select value={order} onChange={(e) => setOrder(e.target.value)}>
+          <option value="original">{ui.original}</option><option value="feast">{ui.feast}</option><option value="name">{ui.name}</option>
+        </select></label>
+      </div>
       <div className="saints-grid">
         {rows.map((a) => (
           <AuthorCard key={a.id} author={a} language={language} />
@@ -178,6 +191,7 @@ export function QuoteCard({ quote, language }) {
         )}
       </h3>
       <p>{metadataFor(quote, "topic", language)}</p>
+      {textFor(quote, "text", language) && <CopyButton language={language} text={[textFor(quote, "text", language), quote.author ? authorName(quote.author, language) : quote.father, metadataFor(quote, "reference", language)].filter(Boolean).join("\n")} />}
       <details className="source-disclosure"><summary>{w.source}</summary>
       {quote.source_url ? (
         <a href={quote.source_url} target="_blank" rel="noreferrer">
@@ -364,6 +378,13 @@ export function AuthorProfile({ language, route }) {
         </a>
       </div>
     );
+  const bioSections = [
+    [w.biography, "biography"],
+    [w.historyText, "history"],
+    [w.contributions, "contributions"],
+    [w.writingsLabel, "writings_intro"],
+  ].filter(([, base]) => !localAuthor || base === "biography");
+  const commemoration = nextCommemoration(a.feast_en);
   const toggle = () => {
     setSaved(!saved);
     try {
@@ -435,6 +456,7 @@ export function AuthorProfile({ language, route }) {
           {subtitleFor(a, "position", language) && (
             <p>{textFor(a, "position", language)}</p>
           )}
+          {commemoration && <p className="saint-next-feast">{whenLabel(commemoration, language)}: <bdi>{new Intl.DateTimeFormat(language === "ckb" ? "en-GB" : saintUi(language).locale, { timeZone: "UTC", day: "numeric", month: language === "ckb" ? "numeric" : "long", year: "numeric" }).format(commemoration.time)}</bdi></p>}
           <dl className="saint-facts">
             {[
               [w.lifeDates, textFor(a, "life_dates", language)],
@@ -475,6 +497,7 @@ export function AuthorProfile({ language, route }) {
           </a>
         ))}
       </nav>}
+      {tab !== "writings" && <ReadingTools key={a.slug} language={language} title={authorName(a, language)} />}
       {tab === "quotes" ? (
         <QuoteFeed key={a.id} language={language} authorId={a.id} author={a} />
       ) : !localAuthor && tab === "writings" ? (
@@ -491,20 +514,16 @@ export function AuthorProfile({ language, route }) {
             <h2>{(isDamascus(a)?damascusTitle:climacusBiographyTitle)[language] || w.biography}</h2>
             {isClimacus(a)&&<RecordingPlayer key="climacus-recording" src={climacusAudio} language={language} kind="life" check/>}
             {isDamascus(a)&&<RecordingPlayer key="damascus-recording" src={damascusAudio} language={language} kind="life" check/>}
-            {(textFor(a, "biography", language)||w.missingTranslation).split(/\n\n+/).filter(Boolean).map((paragraph,index)=><p key={index} className="climacus-life-paragraph">{paragraph}</p>)}
-          </section> : [
-            [w.biography, "biography"],
-            [w.historyText, "history"],
-            [w.contributions, "contributions"],
-            [w.writingsLabel, "writings_intro"],
-          ].filter(([, base]) => !localAuthor || base === "biography").map(([title, base]) => (
-            <section key={base}>
-              <h2>{title}</h2>
-              <p className="editorial-verbatim">
-                {textFor(a, base, language) || w.missingTranslation}
-              </p>
-            </section>
-          ))}
+            {readingParagraphs(textFor(a, "biography", language)||w.missingTranslation).map((paragraph,index)=><p key={index} className="climacus-life-paragraph">{paragraph}</p>)}
+          </section> : <>
+            <SectionContents language={language} sections={bioSections.map(([title, base]) => [title, "saint-" + base])} />
+            {bioSections.map(([title, base]) => (
+              <section key={base} id={"saint-" + base}>
+                <h2>{title}</h2>
+                {readingParagraphs(textFor(a, base, language) || w.missingTranslation).map((paragraph, index) => <p className="editorial-verbatim" key={index}>{paragraph}</p>)}
+              </section>
+            ))}
+          </>}
           {<a className="button gold" href={`${profileHref(a)}&tab=quotes`}>
             {w.quotesLabel}<ArrowUpRight size={16} />
           </a>}
@@ -536,6 +555,7 @@ export function AuthorProfile({ language, route }) {
           )}
         </details>
       )}
+      <SaintNeighbours saints={mergeSaintLibrary(cms.authors).map((x) => withVerifiedIcon(withClimacusContent(x)))} current={a} language={language} />
     </article>
   );
 }
@@ -782,7 +802,7 @@ export function PrayerFeed({ language, t }) {
         <ResourceState resource={resource} language={language} />
       )}
       <div className="prayer-list">
-        {data?.prayers.map((p) => (
+        {data?.prayers?.map((p) => (
           <details className="prayer" key={p.id}>
             <summary>
               <h2>{textFor(p, "title", language) || w.missingTranslation}</h2>
@@ -792,6 +812,7 @@ export function PrayerFeed({ language, t }) {
               {textFor(p, "text", language) || w.missingTranslation}
             </p>
             {language === "ka" && p.review_note_ka && <p className="editorial-review-note" role="note">{p.review_note_ka}</p>}
+            {textFor(p, "text", language) && <CopyButton language={language} text={`${textFor(p, "title", language)}\n\n${textFor(p, "text", language)}`} />}
             <details className="source-disclosure"><summary>{w.source}</summary>
             {p.source_url ? (
               <a

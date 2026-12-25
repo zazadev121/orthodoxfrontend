@@ -56,3 +56,16 @@ html:not([lang="ckb"]):not([lang="ka"]):not([lang="ru"]) #root .header > .brand 
 .church-today ol { list-style: none; margin: 4px 0 12px; padding: 0; }
 .church-today li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
 .church-today time, .church-today small { color: var(--muted); }
+
+/* Across the site: gentle page changes, a clear keyboard focus, and calmer reading pages. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+#root :is(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#root .heritage-heading p { max-width: 62ch; margin-inline: auto; }
+#root :is(.prayer, .council-entry) { scroll-margin-top: 90px; }
+#root .prayer-list .prayer { border-radius: 14px; }
+#root .prayer-list .prayer summary { min-height: 56px; cursor: pointer; }
+#root .prayer .prayer-text { max-width: 62ch; margin-inline: auto; line-height: 2.1; }
+#root .editorial-article .profile-body { max-width: 700px; margin-inline: auto; line-height: 2; }
+#root .lessons-grid .lesson-card { border-radius: 14px; }
+#root .council-timeline .council-entry { border-inline-start: 2px solid #9d1c22; padding-inline-start: 18px; }
+#root .editorial-topic { min-height: 44px; padding-inline: 12px; margin-block: 10px; }
