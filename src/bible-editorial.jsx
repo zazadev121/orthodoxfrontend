@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import { useEditorial, useEditorialWords } from "./editorial-context.jsx";
 import { fathers, verseCommentarySources } from "./patristic-sources.js";
-import { soraniQuotes, soraniQuoteDrafts } from "./john-commentaries-ckb.js";
 import { HistoricalReading } from "./patristic-reading.jsx";
 import { authorName, textFor, profileHref, metadataFor } from "./editorial.js";
 export function VerseExplanations({
@@ -107,7 +106,9 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
   }[language] || { label: "Church Fathers’ commentary", more: "Continue reading", less: "Show less" };
   const sources = verseCommentarySources(book, Number(chapter), Number(verse));
   const rows = explanations.filter(item => item.verse_start <= verse && item.verse_end >= verse &&
-    [item.body_en, item.body_ckb, item.body_ka, item.body_kmr].some(body => body?.trim()));
+    (language === "ckb" ? [item.body_en] : [item.body_en, item.body_ckb, item.body_ka, item.body_kmr]).some(body => body?.trim()));
+  // Sorani translations of the commentary are withheld until reviewed: show the English source.
+  const textLanguage = language === "ckb" ? "en" : language;
   const unavailable = {
     ckb: "ڕوونکردنەوە بەردەست نییە.",
     ka: "განმარტება მიუწვდომელია.",
@@ -150,11 +151,11 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
                 </div>
                 {entries.map(item => <article className="verse-father-card" key={item.id}>
                   <p className="study-source-reference">{metadataFor(item, "reference", language) || item.reference}</p>
-                <div className={`verse-father-reading${(textFor(item, "body", language) || "").length > 220 ? " collapsible" : ""}${expanded[item.id] ? " expanded" : ""}`}>
-                  {textFor(item, "title", language) && <h4>{textFor(item, "title", language)}</h4>}
-                  <p className="editorial-verbatim">{textFor(item, "body", language) || w.missingTranslation}</p>
+                <div className={`verse-father-reading${(textFor(item, "body", textLanguage) || "").length > 220 ? " collapsible" : ""}${expanded[item.id] ? " expanded" : ""}`}>
+                  {textFor(item, "title", textLanguage) && <h4>{textFor(item, "title", textLanguage)}</h4>}
+                  <p className="editorial-verbatim" lang={textLanguage} dir={textLanguage === "ckb" ? "rtl" : textLanguage === "en" ? "ltr" : undefined}>{textFor(item, "body", textLanguage) || w.missingTranslation}</p>
                 </div>
-                {((textFor(item, "body", language) || "").length > 220) && <button className="verse-read-more" type="button" aria-expanded={!!expanded[item.id]} onClick={() => setExpanded((current) => ({ ...current, [item.id]: !current[item.id] }))}>{expanded[item.id] ? ui.less : ui.more} <span aria-hidden="true">⌄</span></button>}
+                {((textFor(item, "body", textLanguage) || "").length > 220) && <button className="verse-read-more" type="button" aria-expanded={!!expanded[item.id]} onClick={() => setExpanded((current) => ({ ...current, [item.id]: !current[item.id] }))}>{expanded[item.id] ? ui.less : ui.more} <span aria-hidden="true">⌄</span></button>}
                 {language === "ka" && item.review_note_ka && <p className="editorial-review-note" role="note">{item.review_note_ka}</p>}
                 <span className="passage-range" dir="ltr">
                   {item.book} {item.chapter}:{item.verse_start}
@@ -162,7 +163,7 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
                     ? `–${item.verse_end}`
                     : ""}
                 </span>
-                {item.source_url ? (
+                {item.source_url && (
                   <a
                     className="text-link editorial-verbatim"
                     href={item.source_url}
@@ -171,8 +172,6 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
                   >
                     {metadataFor(item, "reference", language)} ↗
                   </a>
-                ) : (
-                  <p className="editorial-verbatim">{metadataFor(item, "reference", language)}</p>
                 )}
               </article>)}
               </div>;
@@ -187,11 +186,7 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
               const icon = author.icon_url || fallback.icon_url;
               return <div className="study-father-group" key={key}>
                 <div className="verse-father-byline">{icon ? <img src={icon} alt="" loading="lazy" /> : <span className="verse-father-monogram" aria-hidden="true">✣</span>}<h3>{authorName(author,language)}</h3></div>
-                {matches.map(s=><article className="verse-father-card" key={s.number ?? s.url}><p className="study-source-reference">{language === "ckb" ? <>{soraniSourceTitle(s.reference)} · یۆحەنا <bdi>{s.range}</bdi></> : <span lang="en" dir="ltr">{s.reference} · John {s.range}</span>}</p>{s.quote ? <div className="historical-reading">{language === "ckb" && soraniQuotes[`${s.range}:${s.author}`] ? <>
-                      <p className="study-source-reference">{soraniQuoteDrafts[`${s.range}:${s.author}`] ? "وەرگێڕانی سۆرانی (ڕەشنووسی خۆکار)" : "وەرگێڕانی سۆرانی لە دەقی ئینگلیزییەوە"}</p>
-                      <blockquote lang="ckb" dir="rtl">{soraniQuotes[`${s.range}:${s.author}`]}</blockquote>
-                      <details><summary>{englishExcerpt}</summary><blockquote lang="en" dir="ltr">{s.quote}</blockquote></details>
-                    </> : <><p className="study-source-reference">{englishExcerpt}</p><blockquote lang="en" dir="ltr">{s.quote}</blockquote></>}<a className="text-link" href={s.url} target="_blank" rel="noreferrer">{language === "ckb" ? "سەرچاوە" : "Source"} ↗</a></div> : <HistoricalReading source={s} chapter={chapter} verse={verse} language={language} />}</article>)}
+                {matches.map(s=><article className="verse-father-card" key={s.number ?? s.url}><p className="study-source-reference">{language === "ckb" ? <>{soraniSourceTitle(s.reference)} · یۆحەنا <bdi>{s.range}</bdi></> : <span lang="en" dir="ltr">{s.reference} · John {s.range}</span>}</p>{s.quote ? <div className="historical-reading"><p className="study-source-reference">{englishExcerpt}</p><blockquote lang="en" dir="ltr">{s.quote}</blockquote><a className="text-link" href={s.url} target="_blank" rel="noreferrer">{language === "ckb" ? "سەرچاوە" : "Source"} ↗</a></div> : <HistoricalReading source={s} chapter={chapter} verse={verse} language={language} />}</article>)}
               </div>;
             })}
           </section>}

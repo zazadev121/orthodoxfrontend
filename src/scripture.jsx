@@ -425,7 +425,7 @@ export function BibleReader({ t, language }) {
                   (item) => item.verse === row.number,
                 );
                 const editorialRows=(editorial.path===editorialPath?editorial.data?.explanations:null)||[];
-                const hasText=editorialRows.some(x=>x.verse_start<=row.number&&x.verse_end>=row.number&&[x.body_en,x.body_ckb,x.body_ka,x.body_kmr].some(Boolean))||verseCommentarySources(reading.book,reading.chapter,row.number).length>0;
+                const hasText=editorialRows.some(x=>x.verse_start<=row.number&&x.verse_end>=row.number&&(edition.language==="ckb"||language==="ckb"?[x.body_en]:[x.body_en,x.body_ckb,x.body_ka,x.body_kmr]).some(Boolean))||verseCommentarySources(reading.book,reading.chapter,row.number).length>0;
                 const savedColor=highlights[highlightKey(row.number)];
                 const color=highlightColors.includes(savedColor)?savedColor:null;
                 return (
@@ -443,7 +443,7 @@ export function BibleReader({ t, language }) {
                       {markedVerse===row.number && <div className="verse-palette" id={`verse-palette-${row.number}`} role="group" aria-label={hw[0]} lang={language} dir={language==="ckb"?"rtl":"ltr"}>
                         <div className="verse-palette-heading"><strong>{hw[0]} · <bdi>{reading.chapter}:{row.number}</bdi></strong><button type="button" className="verse-palette-close" aria-label={hw[3]} onClick={()=>setMarkedVerse(null)}><X size={18}/></button></div>
                         <div className="verse-swatches">{highlightColors.map((shade,i)=><button type="button" key={shade} title={hw[i+4]} aria-label={hw[i+4]} aria-pressed={color===shade} style={{"--swatch":shade}} onClick={()=>colorVerse(row.number,shade)}><span aria-hidden="true">{color===shade?"✓":""}</span></button>)}</div>
-                        <RecordingPlayer key={`${reading.translation}:${reading.book}:${reading.chapter}:${row.number}`} src={verseAudio(reading.translation,reading.book,reading.chapter,row.number)} language={language}/>
+                        {verseAudio(reading.translation,reading.book,reading.chapter,row.number)&&<RecordingPlayer key={`${reading.translation}:${reading.book}:${reading.chapter}:${row.number}`} src={verseAudio(reading.translation,reading.book,reading.chapter,row.number)} language={language}/>}
                         <div className="verse-palette-actions"><button type="button" disabled={!(override?override.text:row.text)} onClick={()=>copyVerse(row.number,override?override.text:row.text)}>{copyStatus?.key===highlightKey(row.number)&&copyStatus.copied?<Check size={16}/>:<Copy size={16}/>}<span>{copyStatus?.key===highlightKey(row.number)&&copyStatus.copied?copyWords.copied:copyWords.copy}</span></button><button type="button" disabled={!color} onClick={()=>colorVerse(row.number,null)}>{hw[1]}</button>{studyMode&&<button type="button" onClick={()=>{setMarkedVerse(null);setOpenVerse(row.number)}}><BookOpen size={16}/>{hw[2]}</button>}</div>
                         {copyStatus?.key===highlightKey(row.number)&&<div className="verse-copy-status" role="status">{copyStatus.copied?copyWords.copied:<><label htmlFor={`verse-copy-${row.number}`}>{copyWords.manual}</label><textarea id={`verse-copy-${row.number}`} dir={edition.direction} lang={edition.language} readOnly value={copyStatus.value} onFocus={e=>e.target.select()} rows={3}/></>}</div>}
                       </div>}

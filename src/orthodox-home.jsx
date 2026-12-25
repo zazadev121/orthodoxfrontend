@@ -5,7 +5,7 @@ import { JourneyDaily } from "./journey.jsx";
 import { georgianHeritageWords } from "./georgian-copy.js";
 import React from "react";
 import { useEditorial, useEditorialWords } from "./editorial-context.jsx";
-import { authorName, profileHref, textFor } from "./editorial.js";
+import { authorName, profileHref, textFor, subtitleFor } from "./editorial.js";
 import {
   ArrowUpRight,
   BookOpen,
@@ -355,7 +355,7 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
                   .map((a, index) => (
                     <a className={`home-saint${index === 0 ? " home-saint-featured" : ""}`} key={a.id} href={profileHref(a)}>
                       <div className={"home-saint-image"+(saintThumbnail(a).portrait?" portrait-crop":"")}>{a.icon_url ? <img src={a.icon_url} alt="" width="320" height="400" loading="lazy" decoding="async" /> : <Church size={32} />}</div>
-                      <div className="home-saint-copy"><h3>{authorName(a,language)}</h3><p>{textFor(a,"title",language) || textFor(a,"feast",language)}</p><span aria-hidden="true"><ArrowUpRight size={18} /></span></div>
+                      <div className="home-saint-copy"><h3>{authorName(a,language)}</h3><p>{subtitleFor(a,"title",language) || textFor(a,"feast",language)}</p><span aria-hidden="true"><ArrowUpRight size={18} /></span></div>
                     </a>
                   ))
               : saints

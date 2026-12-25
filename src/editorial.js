@@ -76,7 +76,7 @@ export function mergeWords(base, blocks, prefix, language) {
       );
     const row = index.get(path);
     const translated=row?.[`text_${language}`];
-    return typeof value==="string" && value && typeof translated==="string" && !validLanguageText(translated,language) && validLanguageText(value,language) ? value : translated ?? value;
+    return typeof value==="string" && value && typeof translated==="string" && translated && !validLanguageText(translated,language) && validLanguageText(value,language) ? value : translated ?? value;
   }
   return walk(base, prefix);
 }
@@ -94,4 +94,11 @@ export function localizedError(error, language) {
     EDITORIAL_CONFLICT: "ჩანაწერი სხვა სესიაში შეიცვალა. შეინახეთ თქვენი ტექსტის ასლი და განაახლეთ გვერდი.",
   };
   return messages[error?.code] || (error?.status === 401 ? "ამ მოქმედებისთვის საჭიროა ანგარიშში შესვლა." : "მოთხოვნა ვერ შესრულდა. ხელახლა სცადეთ.");
+}
+
+// Hide an epithet that the saint's name already contains ("Saint Basil the Great" / "the Great").
+export function subtitleFor(row, base, language) {
+  const value = textFor(row, base, language);
+  const bare = searchKey(value);
+  return bare && searchKey(authorName(row, language)).includes(bare) ? "" : value;
 }

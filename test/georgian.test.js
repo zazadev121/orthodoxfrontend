@@ -10,7 +10,7 @@ test('Georgian UI covers every English interface key with reviewed local text',(
   const v=key.split('.').reduce((a,k)=>a?.[k],copy.ka);
   assert.ok(typeof v==='string'&&v.trim(),key);
  }
- assert.equal(authorName({name_en:'English'},'ka'),'ქართული სახელი ჯერ არ არის დამატებული');
+ assert.equal(authorName({name_en:'English'},'ka'),'წმინდანი (სახელი დასაზუსტებელია)');
  assert.equal(metadataFor({reference:'English'},'reference','ka'),'');
  assert.ok(matchesAuthor({name_ka:'წმინდა იოანე ოქროპირი'},'ოქროპირი'));
 });

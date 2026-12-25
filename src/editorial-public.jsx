@@ -22,6 +22,7 @@ import {
   matchesAuthor,
   profileHref,
   textFor,
+  subtitleFor,
   metadataFor,
   localizedError,
 } from "./editorial.js";
@@ -62,12 +63,12 @@ export function AuthorCard({ author, language }) {
       </div>
       <div className="saint-card-copy">
         <h3>{authorName(author, language)}</h3>
-        {textFor(author, "title", language) && (
+        {subtitleFor(author, "title", language) && (
           <p className="traditional-title">
             {textFor(author, "title", language)}
           </p>
         )}
-        {textFor(author, "position", language) && (
+        {subtitleFor(author, "position", language) && (
           <p>{textFor(author, "position", language)}</p>
         )}
         {textFor(author, "summary", language) && (
@@ -428,10 +429,10 @@ export function AuthorProfile({ language, route }) {
             )}
           </span>
           <h1>{authorName(a, language)}</h1>
-          {textFor(a, "title", language) && (
+          {subtitleFor(a, "title", language) && (
             <p>{textFor(a, "title", language)}</p>
           )}
-          {textFor(a, "position", language) && (
+          {subtitleFor(a, "position", language) && (
             <p>{textFor(a, "position", language)}</p>
           )}
           <dl className="saint-facts">

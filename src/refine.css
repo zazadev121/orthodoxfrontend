@@ -1,0 +1,39 @@
+/* Visual refinements, loaded last. Palette and theme tokens stay as they are. */
+
+/* Masthead: one calm row, with the red of the Kurdish cross as its only ornament. */
+#root .header {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "identity utilities" "navigation navigation";
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 10px;
+  border-bottom: 2px solid #9d1c22;
+}
+#root .header > .brand { grid-area: identity; flex-direction: row; justify-self: start; gap: 10px; text-align: start; }
+#root .header > .brand small { text-align: start; }
+html:not([lang="ckb"]):not([lang="ka"]):not([lang="ru"]) #root .header > .brand small { display: none; }
+#root .header > .brand .brand-cross { width: 44px; height: 44px; flex: none; }
+@media (max-width: 800px) {
+  #root .header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "menu identity utilities" "navigation navigation navigation"; column-gap: 8px; }
+  #root .header > .header-actions { display: contents; }
+  #root .header > .header-actions .mobile-menu { grid-area: menu; margin: 0; }
+  #root .header > .header-actions .theme-toggle, #root .header > .header-actions .admin-signin { display: none; }
+  #root .header > .header-actions .language { grid-area: utilities; justify-self: end; max-width: 104px; }
+  #root .header > .brand { min-width: 0; font-size: .84rem; line-height: 1.5; }
+  #root .header > .brand small { display: none; }
+  #root .header > .brand .brand-cross { width: 34px; height: 34px; }
+}
+
+/* Home: the library shortcuts sit two to a row so the page is shorter to scan. */
+@media (max-width: 800px) {
+  #root .home-shortcut-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  #root .home-cross-cover .home-cross-stage { width: 88px; }
+}
+
+/* Commentary under a verse: quiet reading column instead of stacked boxes. */
+#root .verse-fathers .verse-father-card { border-inline-start: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); padding-inline-start: 14px; margin-block: 14px 22px; }
+#root .verse-fathers blockquote[lang="en"], #root .verse-fathers p[lang="en"] { text-align: left; max-width: 68ch; line-height: 1.75; font-size: .98rem; }
+
+/* Chapter switcher: slimmer, so it covers less Scripture. */
+#root .video-chapter-dock { padding: 3px; }
+#root .video-chapter-dock button { padding-block: 5px; }
