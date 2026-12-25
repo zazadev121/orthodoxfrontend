@@ -1,6 +1,9 @@
-// Orthodox church calendar: fixed feasts on the Revised Julian (new) calendar,
-// Pascha and the movable feasts from the Julian paschalion (valid 1900–2099).
+// Orthodox church calendar on the Julian (old) calendar, as used by the Church of
+// Georgia, which the community's priest serves. Valid 1900–2099.
 const DAY = 86400000;
+// Days the Julian calendar runs behind the civil one. Set to 0 for the new calendar.
+export const OLD_CALENDAR_OFFSET = 13;
+export const churchTime = time => time - OLD_CALENDAR_OFFSET * DAY;
 const utc = (y, m, d) => Date.UTC(y, m - 1, d);
 
 export function pascha(year) {
@@ -51,9 +54,10 @@ const fasts = {
 const column = language => Math.max(0, ["en", "ckb", "ka", "ru"].indexOf(language));
 
 export function dayInfo(time, language = "en") {
-  const date = new Date(time);
-  const y = date.getUTCFullYear(), m = date.getUTCMonth() + 1, d = date.getUTCDate();
-  const i = column(language), easter = pascha(y);
+  // Fixed feasts follow the church date; weekdays and Pascha follow the real day.
+  const date = new Date(time), church = new Date(churchTime(time));
+  const m = church.getUTCMonth() + 1, d = church.getUTCDate();
+  const i = column(language), easter = pascha(date.getUTCFullYear());
   const offset = Math.round((time - easter) / DAY);
   const md = m * 100 + d, weekday = date.getUTCDay();
   const feasts = [movable[offset], fixed[`${m}-${d}`]].filter(Boolean).map(f => f[i]);

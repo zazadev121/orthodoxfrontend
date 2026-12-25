@@ -8,6 +8,7 @@ import { withClimacusContent } from "./climacus-content.js";
 import { defaultEdition, editionFor, readingHref, normalizeReading, localDateKey } from "./scripture.js";
 import { saints } from "./saints-data.js";
 import { selectTodaySaint } from "./home-today-model.js";
+import { churchTime, todayUTC } from "./church-calendar.js";
 const words = {
   ru: {"next":"Ваш следующий шаг","john":"Евангелие от Иоанна","start":"Начните с первой главы Евангелия от Иоанна и познакомьтесь с жизнью и учением Христа.","begin":"Начать","continue":"Продолжить чтение","resume":"Продолжайте чтение Священного Писания с того места, где остановились.","pray":"Молитва","all":"Все молитвы","church":"Из жизни Церкви","saint":"Из житий святых","feast":"День памяти в нашей библиотеке","noPrayer":"Открыть молитвослов","details":"Читать житие"},
   en: { next:"Your next step", john:"The Gospel of John", start:"Begin with the first chapter of John and discover the life and teaching of Christ.", begin:"Begin", continue:"Continue reading", resume:"Pick up where you left off in Holy Scripture.", pray:"Pray", all:"See all", church:"From the life of the Church", saint:"From the saints library", feast:"Commemoration in our library", noPrayer:"Explore the prayer library", details:"Read the life" },
@@ -67,7 +68,7 @@ export function TodaySaint({language}) {
  const [date,setDate]=useState(()=>new Date());
  useEffect(()=>{const update=()=>setDate(new Date());const timer=setInterval(update,30000);document.addEventListener("visibilitychange",update);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",update);};},[]);
  const authors=cms.ready?cms.authors.map(a=>withVerifiedIcon(withClimacusContent(a))):saints.map(s=>({slug:s.id,id:s.id,name_en:s.en,name_ckb:s.ckb,feast_en:s.feast[0],feast_ckb:s.feast[1],icon_url:"/icons/"+s.id+".webp"}));
- const {author,match}=selectTodaySaint(authors,date);
+ const {author,match}=selectTodaySaint(authors,new Date(churchTime(todayUTC(date))+43200000));
  if(!author)return null;
  return <section className="today-section">
   <div className="today-section-head"><h2>{w.church}</h2><a href="/saints/">{w.all}<ChevronRight size={16}/></a></div>
