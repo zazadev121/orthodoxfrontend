@@ -1,7 +1,8 @@
+import { swipeDirection } from "./bible-gestures.js";
 import {copyVerseText,verseCopyWords} from "./verse-copy.js";
 import {RecordingPlayer} from "./recording-player.jsx";
 import {verseAudio} from "./recordings.js";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
   useEditorial,
   useEditorialResource,
@@ -332,6 +333,24 @@ export function BibleReader({ t, language }) {
   }
   const previous = adjacentReading(reading, -1),
     next = adjacentReading(reading, 1);
+  const touchStart = useRef(null);
+  function turnTo(target) {
+    if (!target) return;
+    navigate(target);
+    window.scrollTo(0, 0);
+  }
+  function startSwipe(event) {
+    const point = event.touches[0];
+    touchStart.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY, time: Date.now() } : null;
+  }
+  function endSwipe(event) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || window.getSelection()?.toString() || event.target.closest(".verse-palette, dialog, input, textarea")) return;
+    const point = event.changedTouches[0];
+    const move = swipeDirection(point.clientX - start.x, point.clientY - start.y, Date.now() - start.time, edition.direction === "rtl");
+    if (move) turnTo(move === "next" ? next : previous);
+  }
   const pickerBook = edition.books.find(b=>b.id===draftBook) || book;
   const chapters = Array.from({length:pickerBook.lastChapterNumber-pickerBook.firstChapterNumber+1},(_,i)=>pickerBook.firstChapterNumber+i);
   const bookLabel = b => cms.text(`bible.book.${b.id}`,edition.language,b.name);
@@ -406,6 +425,9 @@ export function BibleReader({ t, language }) {
               <p className="reader-language-note">{t.cachedChapter}</p>
             )}
             <article
+              key={`${reading.translation}-${reading.book}-${reading.chapter}`}
+              onTouchStart={startSwipe}
+              onTouchEnd={endSwipe}
               className="scripture-chapter"
               dir={edition.direction}
               lang={edition.language}
@@ -508,7 +530,7 @@ export function BibleReader({ t, language }) {
             : t.englishScope}
       </p>
       </div>
-      <nav className="video-chapter-dock" aria-label={t.chapter}><button type="button" disabled={!previous} aria-label={t.previousChapter} onClick={()=>{navigate(previous);window.scrollTo(0,0)}}><ArrowLeft size={18}/></button><button type="button" onClick={()=>{openPassagePicker();window.scrollTo(0,0)}}>{bookName} <bdi>{reading.chapter}</bdi></button><button type="button" disabled={!next} aria-label={t.nextChapter} onClick={()=>{navigate(next);window.scrollTo(0,0)}}><ArrowRight size={18}/></button></nav>
+      <nav className="video-chapter-dock" aria-label={t.chapter}><button type="button" disabled={!previous} aria-label={t.previousChapter} onClick={()=>{navigate(previous);window.scrollTo(0,0)}}><ArrowLeft size={18}/></button><button type="button" onClick={()=>{openPassagePicker();if(window.innerWidth>600)window.scrollTo(0,0)}}>{bookName} <bdi>{reading.chapter}</bdi></button><button type="button" disabled={!next} aria-label={t.nextChapter} onClick={()=>{navigate(next);window.scrollTo(0,0)}}><ArrowRight size={18}/></button></nav>
     </div>
   );
 }
