@@ -37,3 +37,22 @@ html:not([lang="ckb"]):not([lang="ka"]):not([lang="ru"]) #root .header > .brand 
 /* Chapter switcher: slimmer, so it covers less Scripture. */
 #root .video-chapter-dock { padding: 3px; }
 #root .video-chapter-dock button { padding-block: 5px; }
+
+/* Home cover: shorter, so today's date in the Church is visible without scrolling. */
+#root .today-home .home-cross-stage { width: clamp(100px, 16vw, 160px); margin-bottom: 8px; }
+#root .today-home .home-centered-cover .heritage-hero-copy { padding-block: 24px 26px; }
+
+/* Church calendar. Great feasts are set in red, as in printed Orthodox calendars. */
+.church-today { margin-top: 22px; padding: 4px 0 16px; border-bottom: 1px solid var(--line); }
+#root .church-today p { margin: 0; }
+.church-today-date { color: var(--muted); font-size: .9rem; }
+#root .church-today h2 { margin: 6px 0; font-size: clamp(1.45rem, 4.5vw, 2.2rem); line-height: 1.45; text-align: start; }
+#root .church-today.is-feast h2 { color: color-mix(in srgb, #e0434b 85%, var(--text)); }
+#root .church-today .church-today-fast { display: flex; align-items: center; gap: 9px; font-size: .92rem; }
+.church-today-fast::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--gold); }
+.church-today-fast:not(.fast-free)::before { background: var(--gold); }
+.church-today details { margin-top: 12px; }
+.church-today summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; color: var(--gold); }
+.church-today ol { list-style: none; margin: 4px 0 12px; padding: 0; }
+.church-today li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.church-today time, .church-today small { color: var(--muted); }

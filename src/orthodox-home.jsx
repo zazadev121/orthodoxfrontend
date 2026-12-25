@@ -4,6 +4,7 @@ import { russianHeritage, russianIdentity } from "./russian-copy.js";
 import { JourneyDaily } from "./journey.jsx";
 import { georgianHeritageWords } from "./georgian-copy.js";
 import React from "react";
+import { ChurchToday } from "./church-today.jsx";
 import { useEditorial, useEditorialWords } from "./editorial-context.jsx";
 import { authorName, profileHref, textFor, subtitleFor } from "./editorial.js";
 import {
@@ -304,6 +305,7 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
           </div>
         </section>
       )}
+      <ChurchToday language={language} />
       {cms.visible("paths") && <LibraryFinder {...{cms,t,w,ew,language}} />}
       {cms.visible("paths") && <TodayReading language={language} />}
       {cms.visible("paths") && <HomeLibraryTools t={t} language={language} w={w} ew={ew} />}
