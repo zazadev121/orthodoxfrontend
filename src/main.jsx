@@ -8,6 +8,7 @@ import { localizedError, metadataFor } from "./editorial.js";
 import React, { useEffect, useState } from "react";
 import { publicHref, routeFromLocation, seoTitle } from "./seo-pages.js";
 import { createRoot } from "react-dom/client";
+import { changePage } from "./page-transition.js";
 import {
   BookOpen,
   Church,
@@ -70,6 +71,7 @@ import "./saints-gallery.css";
 import "./home-today.css";
 import "./bible-reader-study.css";
 import "./refine.css";
+import "./calm.css";
 function errorMessage(error, t) {
   return (
     {
@@ -178,10 +180,14 @@ function App() {
   };
   const ew = useEditorialWords(language);
   useEffect(() => {
+    let shown = routeFromLocation(location);
     const handle = () => {
-      setRoute(routeFromLocation(location));
-      setMenu(false);
-      window.scrollTo(0, 0);
+      const next = routeFromLocation(location), previous = shown;
+      shown = next;
+      changePage(previous, next, () => {
+        setRoute(next);
+        setMenu(false);
+      });
     };
     window.addEventListener("hashchange", handle);
     return () => window.removeEventListener("hashchange", handle);

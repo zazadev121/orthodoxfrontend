@@ -305,14 +305,19 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
           </div>
         </section>
       )}
+      <nav className="home-doors" aria-label={t.home}>
+        {[["/bible/", BookOpen, t.bible], ["/saints/", Church, w.saints], ["/prayers/", Heart, t.prayers], ["/doctrine/", ScrollText, ew.doctrineTitle || w.teaching]].map(([href, Icon, label]) => (
+          <a href={href} key={href}><span className="home-door-icon"><Icon size={26} /></span><strong>{label}</strong></a>
+        ))}
+      </nav>
       <ChurchToday language={language} />
-      {cms.visible("paths") && <LibraryFinder {...{cms,t,w,ew,language}} />}
-      {cms.visible("paths") && <TodayReading language={language} />}
-      {cms.visible("paths") && <HomeLibraryTools t={t} language={language} w={w} ew={ew} />}
-      {cms.visible("daily") && <DailyVerse t={t} language={language} compact />}
-      <JourneyDaily language={language} journey={journey} onEdit={onEditJourney}/>
-      {cms.visible("prayers") && <TodayPrayers language={language} />}
       {cms.visible("saints") && <TodaySaint language={language} />}
+      {cms.visible("daily") && <DailyVerse t={t} language={language} compact />}
+      {cms.visible("paths") && <TodayReading language={language} />}
+      {cms.visible("prayers") && <TodayPrayers language={language} />}
+      <JourneyDaily language={language} journey={journey} onEdit={onEditJourney}/>
+      {cms.visible("paths") && <LibraryFinder {...{cms,t,w,ew,language}} />}
+      {cms.visible("paths") && <HomeLibraryTools t={t} language={language} w={w} ew={ew} />}
       {cms.visible("paths") && (
         <section className="heritage-section home-path-section">
           <SectionHeading

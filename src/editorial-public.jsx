@@ -14,7 +14,7 @@ import { withClimacusContent } from "./climacus-content.js";
 import { mergeSaintLibrary, localSaintByIdentifier } from "./additional-saints-2026.js";
 import { withExpandedBiography } from "./expanded-saint-biographies.js";
 import { withRemainingBiography, extraSaintSources } from "./remaining-saint-biographies.js";
-import { ArrowUpRight, BookOpen, Bookmark, Check, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, Bookmark, Check, Search, Quote, ScrollText } from "lucide-react";
 import {
   useEditorial,
   useEditorialResource,
@@ -357,7 +357,10 @@ export function AuthorProfile({ language, route }) {
   const resource = useEditorialResource(
       "/authors/" + encodeURIComponent(identifier), { enabled: !localAuthor },
     ),
-    a = withDamascusLife(withFullClimacusBiography(withVerifiedIcon(localAuthor || withRemainingBiography(withExpandedBiography(withClimacusContent(resource.data?.author))))));
+    listed = cms.authors.find((x) => x.slug === identifier || x.id === identifier),
+    full = resource.data?.author || listed,
+    stillLoading = !localAuthor && !resource.data && !resource.error,
+    a = withDamascusLife(withFullClimacusBiography(withVerifiedIcon(localAuthor || withRemainingBiography(withExpandedBiography(withClimacusContent(full))))));
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (!a) return;
@@ -487,15 +490,17 @@ export function AuthorProfile({ language, route }) {
           ["bio", w.biography],
           ["quotes", w.quotesLabel],
           ...(!localAuthor ? [["writings", `${w.writingsLabel} (${a.writing_count || 0})`]] : []),
-        ].map(([id, label]) => (
-          <a
+        ].map(([id, label]) => {
+          const TabIcon = { bio: BookOpen, quotes: Quote, writings: ScrollText }[id];
+          return <a
             key={id}
             href={`${profileHref(a)}${id === "bio" ? "" : `&tab=${id}`}`}
             aria-current={tab === id ? "page" : undefined}
           >
-            {label}
-          </a>
-        ))}
+            <TabIcon size={22} aria-hidden="true" />
+            <span>{label}</span>
+          </a>;
+        })}
       </nav>}
       {tab !== "writings" && <ReadingTools key={a.slug} language={language} title={authorName(a, language)} />}
       {tab === "quotes" ? (
@@ -508,6 +513,8 @@ export function AuthorProfile({ language, route }) {
           </p>
           <WritingList key={a.id} language={language} authorId={a.id} />
         </div>
+      ) : stillLoading && !textFor(a, "biography", language) ? (
+        <ResourceState resource={resource} language={language} />
       ) : (
         <div className="profile-body saint-biography">
           {(isClimacus(a) || isDamascus(a)) ? <section className="climacus-life" lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
