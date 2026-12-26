@@ -63,3 +63,6 @@ html[lang] #root main .books-topics h2 { font-size: .9rem !important; }
 .book-reader-pages { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 10px 8px calc(20px + env(safe-area-inset-bottom)); }
 .book-reader-pages img { display: block; width: calc(min(100%, 760px) * var(--zoom)); max-width: none; height: auto; margin: 0 auto 10px; background: #fff; }
 .book-reader .book-reader-bar span { font-family: system-ui, sans-serif !important; unicode-bidi: isolate; }
+.book-actions .book-listen { font-family: inherit; cursor: pointer; color: var(--text); background: var(--surface); }
+.book-reader .book-reader-bar button.book-reader-play { background: var(--gold); border-color: var(--gold); color: var(--on-gold, #211706); }
+.book-reader .book-reader-note { margin: 0; padding: 6px 12px; font-size: .78rem; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); }
