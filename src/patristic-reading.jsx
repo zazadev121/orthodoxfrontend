@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import React,{useEffect,useState} from "react";
 import {translationsFor,localHomilies} from "./patristic-translations.js";
 const words={
@@ -5,6 +6,7 @@ en:["Read full text here","Original English passage","","Source / attribution","
 ckb:["دەقی تەواو لێرە بخوێنەوە","دەقی ئینگلیزیی سەرچاوە","وەرگێڕانی سۆرانی (ڕەشنووس؛ پێویستی بە پێداچوونەوە هەیە)","سەرچاوە","دەقی تەواو هێشتا زیاد نەکراوە","چاوەڕوان بە…","دەقەکە بار نەکرا","وەرگێڕانی مێژوویی ئینگلیزی"],
 ka:["სრული ტექსტის წაკითხვა","ინგლისური წყაროს მონაკვეთი","სორანული თარგმანი (სარედაქციო პროექტი)","წყარო","სრული ტექსტი ჯერ არ დამატებულა","იტვირთება…","ტექსტი ვერ ჩაიტვირთა","ისტორიული ინგლისური თარგმანი"]
 };
+localize(words);
 export function HistoricalReading({source,chapter,verse,language}){
  const w=words[language]||words.en;
  const rows=translationsFor(source.author,source.number,chapter,verse);

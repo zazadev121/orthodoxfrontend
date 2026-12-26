@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import { russianPrayers } from "./russian-prayers.js";
 import { withVerifiedIcon } from "./saint-icons-2026.js";
 import React, { useEffect, useState } from "react";
@@ -16,6 +17,7 @@ const words = {
   ka: { next:"შენი შემდეგი ნაბიჯი", john:"იოანეს სახარება", start:"დაიწყე იოანეს სახარების პირველი თავით და გაეცანი ქრისტეს ცხოვრებასა და სწავლებას.", begin:"დაწყება", continue:"კითხვის გაგრძელება", resume:"გააგრძელე წმინდა წერილის კითხვა იქიდან, სადაც შეჩერდი.", pray:"ლოცვა", all:"ყველას ნახვა", church:"ეკლესიის ცხოვრებიდან", saint:"წმინდანთა ცხოვრებიდან", feast:"ხსენება ჩვენს ბიბლიოთეკაში", noPrayer:"ლოცვების ბიბლიოთეკა", details:"ცხოვრების წაკითხვა" },
   kmr: { next:"Gava te ya din", john:"Mizgîniya Yûhenna", start:"Ji beşa yekem a Mizgîniya Yûhenna dest pê bike û jiyana Mesîh nas bike.", begin:"Dest pê bike", continue:"Xwendinê bidomîne", resume:"Xwendina Pirtûka Pîroz ji cihê ku rawestiyayî bidomîne.", pray:"Dua", all:"Hemûyan bibîne", church:"Ji jiyana Dêrê", saint:"Ji jiyana pîrozan", feast:"Bîranîn di pirtûkxaneya me de", noPrayer:"Pirtûkxaneya duayan", details:"Jiyanê bixwîne" }
 };
+localize(words);
 const wFor = language => words[language] || words.en;
 function readSaved(language) {
  try { const v=JSON.parse(localStorage.getItem(["ka","ru"].includes(language)?`scripture-position:${language}`:"scripture-position")); return v?.book && v?.translation ? normalizeReading(v,language) : null; } catch { return null; }

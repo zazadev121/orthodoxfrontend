@@ -1,3 +1,4 @@
+import { kurmanjiSaintNames } from "./kurmanji-saint-names.js";
 // Localized names keyed by stable identifier and known aliases; no cross-language display fallback.
 const records = [
   [
@@ -666,7 +667,7 @@ export function validLanguageText(value,language){
 }
 const normal=s=>String(s||"").normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
 const key=s=>normal(s).replace(/^saint|^st(?=[a-z])/,"");
-const map=new Map();for(const [slug,en,ckb,ru,ka,aliases] of records){const row={en,ckb,ru,ka};for(const value of [slug,en,ckb,ru,ka,...aliases])if(value)map.set(key(value),row);}
+const map=new Map();for(const [slug,en,ckb,ru,ka,aliases] of records){const row={en,ckb,ru,ka,kmr:kurmanjiSaintNames[slug]};for(const value of [slug,en,ckb,ru,ka,...aliases])if(value)map.set(key(value),row);}
 export function knownSaint(author){
  if(!author)return null;
  for(const value of [author.slug,author.id,author.name_en,author.en,author.name_ckb,author.ckb,author.name_ka,author.name_ru,...(author.aliases||[])]){const found=map.get(key(value));if(found)return found;}

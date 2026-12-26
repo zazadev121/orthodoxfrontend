@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 export const verseCopyWords = {
  en:{copy:"Copy verse",copied:"Copied",manual:"Select and copy the verse below."},
  ckb:{copy:"کۆپیکردنی ئایەت",copied:"کۆپی کرا",manual:"دەقەکەی خوارەوە هەڵبژێرە و کۆپی بکە."},
@@ -5,6 +6,7 @@ export const verseCopyWords = {
  ka:{copy:"მუხლის კოპირება",copied:"დაკოპირებულია",manual:"მონიშნეთ და დააკოპირეთ ქვემოთ მოცემული ტექსტი."},
  kmr:{copy:"Ayêtê kopî bike",copied:"Hat kopîkirin",manual:"Nivîsa jêr hilbijêre û kopî bike."}
 };
+localize(verseCopyWords);
 export async function copyVerseText(text,env=globalThis){
  if(!text)return false;
  try {if(env.navigator?.clipboard?.writeText){await env.navigator.clipboard.writeText(text);return true;}} catch {}

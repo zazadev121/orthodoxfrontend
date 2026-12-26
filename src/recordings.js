@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 // Only recordings supplied and approved by the site editor belong here.
 export const climacusAudio = "/audio/saints/john-climacus-ckb.mp3";
 export const damascusAudio = "/audio/saints/john-damascus-ckb.mp3";
@@ -11,3 +12,4 @@ export const recordingWords = {
  ru:{life:"Послушать житие",verse:"Прослушать стих",pause:"Пауза",missing:"Запись пока недоступна",checking:"Проверка записи",speed:"Скорость воспроизведения",sorani:"Озвучивание на курдском (сорани) · музыка в византийском стиле",error:"Не удалось воспроизвести запись"},
  ka:{life:"მოისმინეთ წმინდანის ცხოვრება",verse:"მოისმინეთ მუხლი",pause:"პაუზა",missing:"ჩანაწერი ჯერ არ არის ხელმისაწვდომი",checking:"ჩანაწერის შემოწმება",speed:"დაკვრის სიჩქარე",sorani:"სორანულ ქურთულ ენაზე · ბიზანტიური სტილის ფონური მუსიკა",error:"ჩანაწერის დაკვრა ვერ მოხერხდა"}
 };
+localize(recordingWords);

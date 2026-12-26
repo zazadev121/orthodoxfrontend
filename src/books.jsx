@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import React, { useState } from "react";
 import { BookOpen, Download } from "lucide-react";
 import { books, coverTones, shelves } from "./books-data.js";
@@ -12,6 +13,7 @@ export const booksWords = {
   ru: { title: "Книги", short: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся.", choose: "Выберите язык", shelves: {"ckb": "Сорани", "kmr": "Курманджи", "en": "Английский", "ru": "Русский", "ka": "Грузинский"}, topics: "Темы", all: "Все темы", noTopic: "По этой теме книг пока нет.", close: "Закрыть", smaller: "Уменьшить", larger: "Увеличить" },
   kmr: { title: "Pirtûk", short: "Pirtûk", intro: "Pirtûkên Rum Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne.", choose: "Zimanekî hilbijêre", shelves: {"ckb": "Soranî", "kmr": "Kurmancî", "en": "Îngilîzî", "ru": "Rûsî", "ka": "Gurcî"}, topics: "Mijar", all: "Hemû mijar", noTopic: "Li ser vê mijarê hê pirtûk tune.", close: "Bigire", smaller: "Biçûk bike", larger: "Mezin bike" },
 };
+localize(booksWords);
 
 // A cloth-bound cover drawn by the page, so every new PDF gets one without artwork of its own.
 export function BookCover({ title, author, tone = "wine", language, image }) {

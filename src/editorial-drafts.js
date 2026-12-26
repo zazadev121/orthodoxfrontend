@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 // Browser-local recovery only. Never stores session tokens or publishes content.
 const prefix = 'editorial-drafts:v1:';
 function key(ownerId) { return typeof ownerId === 'string' && ownerId ? prefix + ownerId : null; }
@@ -29,3 +30,4 @@ export const draftWords={
  kmr:{draftRecovery:'Guhertinên nehatine tomarkirin vegerîne',recoverDraft:'Nivîsandinê bidomîne',discardDraft:'Kopiya herêmî jê bibe',discardDraftConfirm:'Vê kopiya vegerandinê jê bibî? Naveroka weşandî nayê guhertin.',draftSaved:'Kopiya vegerandinê li ser vê amûrê hate tomarkirin. Ji bo malperê, Guhertinan tomar bike bitikîne.',draftUnavailable:'Kopiya vegerandinê nehat tomarkirin. Rûpelê vekirî bihêle û berî derketinê nivîsa xwe kopî bike.',draftHelp:'Ev kopiyên herêmî ne, ne tomarên weşandî. Tomarkirin hîn jî pejirandina te dixwaze.'},
  ka:{draftRecovery:'შეუნახავი ცვლილებების აღდგენა',recoverDraft:'რედაქტირების გაგრძელება',discardDraft:'ადგილობრივი ასლის წაშლა',discardDraftConfirm:'წაიშალოს აღსადგენი ასლი? გამოქვეყნებული შინაარსი არ შეიცვლება.',draftSaved:'აღსადგენი ასლი ამ მოწყობილობაზე შეინახა. საიტზე შესანახად დააჭირეთ ცვლილებების შენახვას.',draftUnavailable:'აღსადგენი ასლი ამ მოწყობილობაზე ვერ შეინახა. არ დახუროთ გვერდი და გასვლამდე ტექსტი დააკოპირეთ.',draftHelp:'ეს მხოლოდ ამ მოწყობილობაზე შენახული აღსადგენი ასლებია და არა გამოქვეყნებული ჩანაწერები. შენახვას კვლავ თქვენი თანხმობა სჭირდება.'}
 };
+localize(draftWords);

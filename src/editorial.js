@@ -1,3 +1,4 @@
+import { translated } from "./localize.js";
 import { localizedSaintName, validLanguageText } from "./localized-saint-names.js";
 import { russianSaintNames, russianSaintSummaries } from "./russian-copy.js";
 // Exact legacy-name corrections; subsequent owner edits take precedence.
@@ -55,7 +56,10 @@ export function authorName(author, language = "en") {
 export function textFor(row, base, language) {
   const value = row?.[`${base}_${language}`];
   if (["title","position","feast","summary"].includes(base) && value && !validLanguageText(value,language)) return "";
-  return value || (language === "ru" ? russianSaintSummaries[row?.name_en]?.[base] : undefined) || "";
+  if (value) return value;
+  const english = row?.[`${base}_en`];
+  const fromDocument = english && (language === "kmr" || language === "ru") ? translated(english, language, "") : "";
+  return (fromDocument !== english && fromDocument) || (language === "ru" ? russianSaintSummaries[row?.name_en]?.[base] : undefined) || "";
 }
 export function profileHref(author) {
   return `#saint?id=${encodeURIComponent(author.slug || author.id)}`;
@@ -75,7 +79,8 @@ export function mergeWords(base, blocks, prefix, language) {
         ]),
       );
     const row = index.get(path);
-    const translated=row?.[`text_${language}`];
+    let translated=row?.[`text_${language}`];
+    if (language === "kmr" && !String(translated || "").trim()) translated = undefined;
     return typeof value==="string" && value && typeof translated==="string" && translated && !validLanguageText(translated,language) && validLanguageText(value,language) ? value : translated ?? value;
   }
   return walk(base, prefix);

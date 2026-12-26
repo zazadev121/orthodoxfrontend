@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import React from "react";
 import { Bookmark, Search, X, ArrowUpRight } from "lucide-react";
 import { authorName, profileHref, textFor } from "./editorial.js";
@@ -12,6 +13,7 @@ const labels = {
  ru:["Поиск по библиотеке","Святые, учения и страницы","Закладки","Сохранить","Удалить","Показать ещё","Хранится на этом устройстве","Хранилище недоступно. Изменения временные."],
  ka:["ძიება ბიბლიოთეკაში","წმინდანები, სწავლებები და გვერდები","სანიშნეები","შენახვა","წაშლა","მეტის ჩვენება","ინახება ამ მოწყობილობაზე","შენახვა შეუძლებელია. ცვლილებები დროებითია."]
 };
+localize(labels);
 const key="orthodox.library.v1";
 function fold(value) {
  return String(value || "").toLowerCase().normalize("NFD").replace(/[\p{M}\u200c\u200dـ]/gu,"").replace(/ي|ى/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim();

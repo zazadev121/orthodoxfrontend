@@ -23,7 +23,8 @@ test('all ten requested saints have bilingual biographies, feast days, and authe
  }
  assert.equal(saintById('unknown'),undefined);
  assert.equal(localized(['English','کوردی'],'ckb'),'کوردی');
- assert.equal(localized(['English','کوردی'],'kmr'),'English');
+ assert.equal(localized(['Untranslated sample','کوردی'],'kmr'),'Untranslated sample');
+ assert.equal(localized(['The Holy Trinity','سێیانە'],'kmr'),'Sisêtîya Pîroz');
 });
 test('every published quotation has a named real work, passage locator, original text, translation, and source link',()=>{
  for(const s of saints){

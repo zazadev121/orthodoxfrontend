@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import { russianEditorial } from "./russian-copy.js";
 import { draftWords } from "./editorial-drafts.js";
 import { georgianEditorialWords } from "./georgian-copy.js";
@@ -298,6 +299,7 @@ export const editorialWords = {
       "ئەم سەرچاوانە کتێبخانەیەکی جیاوازی پەسەندکراوی دەستین؛ ناتوانن ژیاننامە، وتار یان ڕوونکردنەوەکانی کتێبی پیرۆز بگۆڕن.",
   },
 };
+localize(editorialWords);
 export function baseEditorialWords(language) {
   if (language === "ka") return { ...draftWords.ka, ...georgianEditorialWords };
   return { ...draftWords[language || "en"], ...editorialWords.en, ...editorialWords[language] };

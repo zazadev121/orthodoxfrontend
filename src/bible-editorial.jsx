@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import React, { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import { useEditorial, useEditorialWords } from "./editorial-context.jsx";
@@ -51,22 +52,23 @@ export function VerseExplanations({
       if (!controller.signal.aborted) setAiLoading(false);
     }
   }
-  const words = {
+  const words = localize({
     en: ["AI explanation from an Eastern Orthodox perspective", "Explain with AI", "AI explanation is temporarily unavailable. Try again.", "Based on the linked Eastern Orthodox source; this is an AI summary, not a quotation from a saint."],
     ka: ["AI განმარტება მართლმადიდებლური ხედვით", "AI-ით განმარტება", "AI განმარტება დროებით მიუწვდომელია. სცადეთ ხელახლა.", "დაფუძნებულია მითითებულ მართლმადიდებლურ წყაროზე; ეს არის AI-ის შეჯამება და არა წმინდანის ციტატა."],
     ckb: ["ڕوونکردنەوەی AI لە ڕوانگەی ئۆرتۆدۆکسەوە", "بە AI ڕوونی بکەرەوە", "ڕوونکردنەوەی AI ئێستا بەردەست نییە. دووبارە هەوڵ بدەرەوە.", "پشت بە سەرچاوە ئۆرتۆدۆکسە بەستراوە؛ ئەمە پوختەی AI ـە، نەک وتەی ڕاستەوخۆی پایەپیرۆزێک."],
-  }[language] || [];
+  })[language] || [];
   const aiLanguage = ai?.language || { eng_webu: "en", ckb_bib: "ckb", ka_ogb: "ka" }[edition] || language;
   const aiNotice = {
     en: "This is an AI-generated explanation and may be wrong.",
     ka: "ეს განმარტება შექმნილია AI-ის მიერ და შეიძლება მცდარი იყოს.",
     ckb: "ئەمە ڕوونکردنەوەیەکی دروستکراوی AI ـە و ڕەنگە هەڵە بێت.",
+    kmr: "Ev şiroveyeke ku zîrekîya destkird (AI) çêkirîye û dibe ku şaş be.",
   }[aiLanguage] || "This is an AI-generated explanation and may be wrong.";
-  const ui = {
+  const ui = localize({
     en: { label: "Patristic commentary", close: "Close explanation", more: "Continue reading", less: "Show less", ai: "AI explanation" },
     ka: { label: "ეკლესიის მამათა განმარტება", close: "განმარტების დახურვა", more: "კითხვის გაგრძელება", less: "ნაკლების ჩვენება", ai: "AI განმარტება" },
     ckb: { label: "ڕوونکردنەوەی باوکانی کڵێسا", close: "داخستنی ڕوونکردنەوە", more: "درێژەی خوێندنەوە", less: "کەمتر پیشان بدە", ai: "ڕوونکردنەوەی AI" },
-  }[language] || {};
+  })[language] || {};
   return <dialog ref={dialogRef} className="study-commentary video-commentary-sheet" id={id} aria-label={ui.ai || "AI explanation"} dir={language === "ckb" ? "rtl" : "ltr"} lang={language} onCancel={e=>{e.preventDefault();onToggle()}} onClick={e=>{if(e.target===dialogRef.current)onToggle()}}>
     {open && <div className="study-commentary-content">
       <header className="study-commentary-heading"><div className="video-sheet-grip" aria-hidden="true"/><div><span>{ui.ai || "AI explanation"}</span><h2>{bookName} <bdi>{chapter}:{verse}</bdi></h2></div><button type="button" className="video-sheet-close" onClick={onToggle} aria-label={ui.close||"Close"} autoFocus>×</button></header>
@@ -102,7 +104,7 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
     ckb: { label: "ڕوونکردنەوەی باوکانی کڵێسا", more: "درێژەی خوێندنەوە", less: "کەمتر پیشان بدە" },
     ka: { label: "ეკლესიის მამათა განმარტება", more: "კითხვის გაგრძელება", less: "ნაკლების ჩვენება" },
     ru: { label: "Толкования отцов Церкви", more: "Читать далее", less: "Свернуть" },
-    kmr: { label: "Şîroveya Bavên Dêrê", more: "Berdewam bike", less: "Kêmtir nîşan bide" },
+    kmr: { label: "Şiroveya Bavên Kilîseyê", more: "Bêtir bixwîne", less: "Kêmtir nîşan bide" },
   }[language] || { label: "Church Fathers’ commentary", more: "Continue reading", less: "Show less" };
   const sources = verseCommentarySources(book, Number(chapter), Number(verse));
   const rows = explanations.filter(item => item.verse_start <= verse && item.verse_end >= verse &&
@@ -113,7 +115,7 @@ export function VerseFathers({ book, chapter, verse, language, explanations, loa
     ckb: "ڕوونکردنەوە بەردەست نییە.",
     ka: "განმარტება მიუწვდომელია.",
     ru: "Толкование недоступно.",
-    kmr: "Şîrove berdest nîne.",
+    kmr: "Şirove berdest nîne.",
   }[language] || "Commentary is not available.";
   const englishExcerpt = language === "ckb" ? "دەقی سەرچاوە بە ئینگلیزی" : "English source excerpt";
   const groups = new Map();

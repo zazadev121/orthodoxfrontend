@@ -1,3 +1,4 @@
+import { translated } from "./localize.js";
 // Editorial summaries, not quotations. Uncertain dates remain explicitly approximate.
 // Sorani quotation translations are identified in the UI alongside the source English.
 export const saints = [
@@ -93,4 +94,4 @@ export const saints = [
   }
 ];
 export const saintById = id => saints.find(saint => saint.id === id);
-export const localized = (pair, language) => pair[language === "ckb" ? 1 : 0];
+export const localized = (pair, language) => language === "ckb" ? pair[1] : language === "kmr" || language === "ru" ? translated(pair[0], language, pair[0]) : pair[0];

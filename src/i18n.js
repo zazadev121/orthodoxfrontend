@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import { russianCopy } from "./russian-copy.js";
 import { georgianCopy } from "./georgian-copy.js";
 export const copy = {
@@ -347,4 +348,5 @@ export const copy = {
   ka: georgianCopy,
   ru: russianCopy,
 };
+localize(copy);
 

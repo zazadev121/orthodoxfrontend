@@ -74,7 +74,8 @@ export function EditorialProvider({ children }) {
       mergeWords(base, catalog.blocks, prefix, language),
     text: (key, language, fallback = "") => {
       const b = catalog.blocks.find((row) => row.key === key);
-      const value=b?.[`text_${language}`];
+      let value=b?.[`text_${language}`];
+      if (language === "kmr" && !String(value || "").trim()) value = undefined;
       if (typeof value==="string" && fallback && /^general\.(?:nav|bottom|footer|synaxarion)/.test(key) && !validLanguageText(value,language)) return fallback;
       return value ?? fallback;
     },

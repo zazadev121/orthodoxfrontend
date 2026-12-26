@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import React, { useEffect, useState } from "react";
 import { churchTime, dayInfo, todayUTC, upcomingFeasts } from "./church-calendar.js";
 import { formatDay } from "./local-date.js";
@@ -8,6 +9,7 @@ const copy = {
   ka: { title: "საეკლესიო კალენდარი", next: "მომავალი დღესასწაულები", none: "საეკლესიო წლის დღე", old: "ძველი სტილით", note: "მარხვის წესი განსხვავდება. ჰკითხეთ მოძღვარს." },
   ru: { title: "Церковный календарь", next: "Ближайшие праздники", none: "День церковного года", old: "По старому стилю", note: "Практика поста различается. Спросите священника." },
 };
+localize(copy);
 
 export function ChurchToday({ language }) {
   const w = copy[language] || copy.en;

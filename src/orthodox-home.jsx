@@ -1,3 +1,4 @@
+import { localize, translated } from "./localize.js";
 import { booksWords } from "./books.jsx";
 import { LibraryFinder } from "./library-finder.jsx";
 import { saintThumbnail } from "./localized-saint-names.js";
@@ -125,7 +126,12 @@ const lessons = [
     url: "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-daily-cycles-of-prayer/prayer",
   },
 ];
-export const heritageWords = (language) =>
+export const heritageWords = (language) => {
+  if (language === "kmr") return { ...translated(baseHeritageWords("en"), "kmr"), languageNote: "" };
+  if (language === "ru") return translated(baseHeritageWords("en"), "ru", russianHeritage);
+  return baseHeritageWords(language);
+};
+const baseHeritageWords = (language) =>
   language === "ru" ? russianHeritage : language === "ka" ? georgianHeritageWords : language === "ckb"
     ? {
         welcome: "میراتێکی زیندوو · باوەڕێکی هەتاهەتایی",
@@ -194,9 +200,7 @@ export const heritageWords = (language) =>
         learned: "Read",
         mark: "Mark as read",
         languageNote:
-          language === "kmr"
-            ? "Ev beşa nû niha bi Soranî û Îngilîzî heye. Naveroka Îngilîzî li jêr tê nîşandan."
-            : "",
+          "",
         sourceNote:
           "These are editorial summaries, not the formal conciliar definitions. Follow the references for further study.",
       };
@@ -224,6 +228,7 @@ const libraryWords={
  ru:["Библиотека","Читать книгу Библии","Мои выделенные стихи","Нажмите на стих и выберите цвет. Выделенные стихи появятся здесь.","Источники"],
  kmr:["Pirtûkxane","Pirtûkek ji Pirtûka Pîroz bixwîne","Ayêtên min ên nîşankirî","Li ayêtekê bitikîne û rengek hilbijêre. Ayêtên nîşankirî li vir xuya dibin.","Çavkanî"]
 };
+localize(libraryWords);
 function HomeLibraryTools({t,language,w,ew}){
  const cms=useEditorial(), words=libraryWords[language]||libraryWords.en;
  const allowed=scriptureEditions.filter(e=>!cms.ready||e.id==="ru_rst"||cms.editions.some(x=>x.id===e.id));
@@ -255,13 +260,13 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
   const cms = useEditorial(),
     ew = useEditorialWords(language);
   const w = cms.words(heritageWords(language), "home", language);
-  const labels = {
+  const labels = localize({
     ru: { scripture: 'ПИСАНИЕ И ПРЕДАНИЕ', saints: 'СОБОР СВЯТЫХ', prayer: 'ВРЕМЯ МОЛИТВЫ', teaching: 'ВЕРА ЦЕРКВИ' },
     en: { scripture: "SCRIPTURE & TRADITION", saints: "THE COMMUNION OF SAINTS", prayer: "A MOMENT OF STILLNESS", teaching: "THE FAITH OF THE CHURCH" },
     ckb: { scripture: "کتێبی پیرۆز و نەریتی کڵێسا", saints: "کۆمەڵی پایەپیرۆزان", prayer: "کاتێک بۆ نوێژ", teaching: "باوەڕی کڵێسا" },
     kmr: { scripture: "PIRTÛKA PÎROZ Û KEVNEŞOPÎ", saints: "CIVATA PÎROZAN", prayer: "DEMEK JI BO DUA", teaching: "BAWERIYA DÊRÊ" },
     ka: { scripture: "წმინდა წერილი და გადმოცემა", saints: "წმინდანთა დასი", prayer: "ლოცვის დრო", teaching: "ეკლესიის სარწმუნოება" },
-  }[language] || {};
+  })[language] || {};
   const homeLabel = (key, field) => {
     const english = {
       scripture: "SCRIPTURE & TRADITION",
@@ -272,13 +277,13 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
     const value = cms.text(key, language, labels[field] || english);
     return language !== "en" && value === english ? labels[field] : value;
   };
-  const homeIdentity = {
+  const homeIdentity = localize({
     ru: russianIdentity,
     ckb: { name: "ئۆرتۆدۆکسی ڕۆم لە کوردستان", line: "باوەڕی کڵێسا بە زمانی کوردی", intro: "ئەم پەیجە بۆ هەموو ئەو کەسانەیە کە دەیانەوێت مەسیح و باوەڕی کڵێسای ئۆرتۆدۆکسی ڕۆم بناسن. لێرە دەتوانیت کتێبی پیرۆز بخوێنیتەوە و لە ژیان و فێرکارییەکانی باوکانی کڵێسا و پایەپیرۆزان فێر ببیت", explore: "گەشتێک بە ناو سایتەکەدا", about: "دەربارەی ئێمە" },
     en: { name: "Eastern Orthodoxy in Kurdistan", line: "The faith of the Church in the Kurdish language", intro: "A place for everyone seeking to know Christ and the Eastern Orthodox Christian faith. Read Holy Scripture, discover the lives of the saints, and explore the teachings of the Church Fathers.", explore: "Explore the library", about: "About us" },
     ka: { name: "მართლმადიდებლობა ქურთისტანში", line: "ეკლესიის სარწმუნოება ქურთულ ენაზე", intro: "სივრცე ყველასთვის, ვისაც სურს ქრისტესა და მართლმადიდებლური სარწმუნოების გაცნობა. წაიკითხეთ წმინდა წერილი, გაეცანით წმინდანთა ცხოვრებასა და ეკლესიის მამათა სწავლებას.", explore: "ბიბლიოთეკის გაცნობა", about: "ჩვენ შესახებ" },
     kmr: { name: "Rum Ortodoksî li Kurdistanê", line: "Baweriya Dêrê bi zimanê Kurdî", intro: "Cihê her kesê ku dixwaze Mesîh û baweriya Rum Ortodoks nas bike. Pirtûka Pîroz bixwîne û jiyana pîrozan û hînkirinên Bavên Dêrê nas bike.", explore: "Pirtûkxaneyê bibîne", about: "Derbarê me" }
-  }[language] || {};
+  })[language] || {};
   const identity = (key) => cms.text("home.identity." + key, language, homeIdentity[key]);
   const crossImage = (cms.text("general.brandImage", language, "/kurdistan-cross-transparent.svg") || "").replace("/kurdistan-cross.jpg", "/kurdistan-cross-transparent.svg") || "/kurdistan-cross-transparent.svg";
   const preview = cms.ready
@@ -492,10 +497,10 @@ export function OrthodoxStudy({ language, page, route }) {
   return (
     <div className="page heritage-page study-page">
       <a className="text-link" href="#home">
-        ← {language === "ru" ? "Главная" : language === "ka" ? "მთავარი" : language === "ckb" ? "سەرەکی" : "Home"}
+        ← {language === "ru" ? "Главная" : language === "kmr" ? "Destpêk" : language === "ka" ? "მთავარი" : language === "ckb" ? "سەرەکی" : "Home"}
       </a>
       <header className="heritage-heading">
-        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆم" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
+        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "kmr" ? "BAWERÎ Û JÎYANA RUM ORTODOKS" : language === "ka" ? "მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆم" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
         <h1>
           {
             w[
@@ -525,7 +530,7 @@ export function OrthodoxStudy({ language, page, route }) {
           <h2>
             {language === "ckb"
               ? "سەرچاوە و بەرپرسیارێتی"
-              : language === "ka" ? "წყაროები და სარედაქციო პასუხისმგებლობა" : language === "ru" ? "Источники и редакционная ответственность" : "Sources and editorial care"}
+              : language === "ka" ? "წყაროები და სარედაქციო პასუხისმგებლობა" : language === "kmr" ? "Çavkanî û xebata edîtorî" : language === "ru" ? "Источники и редакционная ответственность" : "Sources and editorial care"}
           </h2>
           <p>{w.aboutPolicy}</p>
           <div className="about-actions">
@@ -533,7 +538,7 @@ export function OrthodoxStudy({ language, page, route }) {
               {w.sources}
             </a>
             <a className="button secondary" href="#appearance">
-              {language === "ka" ? "შრიფტები და გარეგნობა" : language === "ckb" ? "فۆنت و ڕەنگ" : language === "ru" ? "Шрифты и оформление" : "Fonts and appearance"}
+              {language === "ka" ? "შრიფტები და გარეგნობა" : language === "ckb" ? "فۆنت و ڕەنگ" : language === "ru" ? "Шрифты и оформление" : language === "kmr" ? "Font û dîmen" : "Fonts and appearance"}
             </a>
           </div>
           <a href="/saints/" className="text-link">

@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import { russianDiscover } from "./russian-copy.js";
 import React, { useState } from "react";
 import { Search } from "lucide-react";
@@ -114,6 +115,7 @@ export const discoverTranslations = {
     loadError: "კრებულის ჩატვირთვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
   },
 };
+localize(discoverTranslations);
 
 export function discoverWords(language) {
   return discoverTranslations[language] || discoverTranslations.en;

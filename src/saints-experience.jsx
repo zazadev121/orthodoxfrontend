@@ -1,3 +1,4 @@
+import { localize } from "./localize.js";
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Minus, Plus, Share2, Copy } from "lucide-react";
 import { authorName, profileHref, textFor } from "./editorial.js";
@@ -9,6 +10,8 @@ const words = {
   ka: { soon: "მომავალი ხსენებები", today: "დღეს", tomorrow: "ხვალ", days: n => `${n} დღეში`, sort: "დალაგება", original: "ბიბლიოთეკის რიგი", name: "სახელით", feast: "ხსენების დღით", count: n => `${n} წმინდანი`, smaller: "პატარა შრიფტი", larger: "დიდი შრიფტი", share: "გაზიარება", shared: "ბმული დაკოპირდა", copy: "კოპირება", copied: "დაკოპირდა", prev: "წინა წმინდანი", next: "შემდეგი წმინდანი", contents: "სარჩევი", progress: "კითხვის პროგრესი", locale: "ka-GE" },
   ru: { soon: "Ближайшие дни памяти", today: "Сегодня", tomorrow: "Завтра", days: n => `Через ${n} дн.`, sort: "Порядок", original: "Порядок библиотеки", name: "По имени", feast: "По дню памяти", count: n => `Святых: ${n}`, smaller: "Мельче", larger: "Крупнее", share: "Поделиться", shared: "Ссылка скопирована", copy: "Копировать", copied: "Скопировано", prev: "Предыдущий святой", next: "Следующий святой", contents: "Содержание", progress: "Прогресс чтения", locale: "ru-RU" },
 };
+localize(words);
+Object.assign(words.kmr, { days: n => `Piştî ${n} rojan`, count: n => `${n} pîroz` });
 export const saintUi = language => words[language] || words.en;
 
 export function whenLabel(info, language) {
