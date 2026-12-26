@@ -325,7 +325,7 @@ function App() {
               {cms.text(
                 "general.brandEnglish",
                 language,
-                "Rum Orthodoxy In Kurdistan",
+                "Eastern Orthodoxy in Kurdistan",
               )}
             </small>
           </span>
@@ -515,7 +515,7 @@ function App() {
             <a href="/sources/">{t.sources}</a>
             <a href="#admin">{t.admin}</a>
             <span lang="en" dir="ltr">
-              © {new Date().getFullYear()} {language === "ka" ? t.name : "Rum Orthodoxy In Kurdistan"}
+              © {new Date().getFullYear()} {language === "ka" ? t.name : "Eastern Orthodoxy in Kurdistan"}
             </span>
           </div>
         </div>
@@ -850,7 +850,7 @@ function Chat({ t, language }) {
   useEffect(()=>{const timer=setInterval(()=>setDay(Math.floor(Date.now()/86400000)),60000);return ()=>clearInterval(timer)},[]);
   const ckb=language==="ckb";
   const labels=({ckb:{daily:"پرسیارەکانی ئەمڕۆ",more:"پرسیاری تر",fresh:"گفتوگۆی نوێ",copy:"کۆپیکردن",copied:"کۆپی کرا",large:"دەقی گەورە",small:"دەقی ئاسایی",about:"باوەڕ، کتێبی پیرۆز و ژیانی ڕەوانی",notice:"زیرەکی دەستکردە، نەک قەشە. وەڵامەکان دەکرێت هەڵە بن."},en:{daily:"Daily questions",more:"More questions",fresh:"New conversation",copy:"Copy answer",copied:"Copied",large:"Larger text",small:"Normal text",about:"Faith, Scripture and spiritual life",notice:"AI is not a priest. Answers may contain mistakes."},ka:{daily:"დღის კითხვები",more:"სხვა კითხვები",fresh:"ახალი საუბარი",copy:"პასუხის კოპირება",copied:"დაკოპირებულია",large:"დიდი ტექსტი",small:"ჩვეულებრივი ტექსტი",about:"სარწმუნოება, წმინდა წერილი და სულიერი ცხოვრება",notice:"ხელოვნური ინტელექტი მღვდელი არ არის. პასუხები შეიძლება მცდარი იყოს."},ru:{daily:"Вопросы дня",more:"Другие вопросы",fresh:"Новый разговор",copy:"Копировать ответ",copied:"Скопировано",large:"Крупный текст",small:"Обычный текст",about:"Вера, Писание и духовная жизнь",notice:"ИИ не священник. Ответы могут содержать ошибки."}})[language]||{daily:"✦",more:"↻",fresh:"+",copy:"Copy",copied:"✓",large:"A+",small:"A−",about:t.aiIntro,notice:t.aiNotice};
-  const pool=ckb?["سێیەکی پیرۆز چییە؟","بۆچی مەریەم بە دایکی خودا ناودەبەین؟","بۆچی ڕێز لە ئایکۆنەکان دەگرین؟","چۆن دەست بە نوێژ بکەم؟","یەشوا مەسیح چۆن دوو سرووشتی هەیە؟","ڕەوانی پیرۆز لە کوێوە دەردەچێت؟","مانای گیانشۆرکردن چییە؟","چۆن لێبوردن فێر ببم؟","فێرکاریی باوکانی کڵێسا چییە؟","بۆچی ڕۆژوو دەگرین؟","چۆن کتێبی پیرۆز بخوێنمەوە؟","مانای هەستانەوەی یەشوا چییە؟","ئایا یەزدان هەمیشە باوکە؟","چۆن لە کاتی دڵتەنگیدا نوێژ بکەم؟","باوەڕنامەی نیکایە چییە؟","چۆن بەرامبەر هاوسەنگەکانم میهرەبان بم؟","مانای قوربانی پیرۆز چییە؟","پایەپیرۆز یۆحەنای دیمەشقی کێ بوو؟","چۆن ئامادەی نوێژ ببم؟","مانای تۆبە چییە؟","ئەنجوومەنە گەردوونییەکان چین؟","چۆن لە ژیانی ڕۆژانەدا شوێن یەشوا بکەوم؟","بۆچی کوڕ درووست نەکراوە؟","جیاوازی ناردن و دەرچوون چییە؟"]:language==="en"?["What is the Holy Trinity?","Why is Mary called Theotokos?","Why do Orthodox Christians venerate icons?","How can I begin praying?","What are Christ’s two natures?","What is the procession of the Holy Spirit?","What does baptism mean?","How can I learn to forgive?","Who are the Church Fathers?","Why do Christians fast?","How should I read Scripture?","What does the Resurrection mean?","What is the Nicene Creed?","What is repentance?","What are the ecumenical councils?","How can I follow Christ every day?"]:t.examples;
+  const pool=ckb?["سێیەکی پیرۆز چییە؟","بۆچی مەریەم بە دایکی خودا ناودەبەین؟","بۆچی ڕێز لە ئایکۆنەکان دەگرین؟","چۆن دەست بە نوێژ بکەم؟","یەشوا مەسیح چۆن دوو سرووشتی هەیە؟","ڕەوانی پیرۆز لە کوێوە دەردەچێت؟","مانای گیانشۆرکردن چییە؟","چۆن لێبوردن فێر ببم؟","فێرکاریی باوکانی کڵێسا چییە؟","بۆچی ڕۆژوو دەگرین؟","چۆن کتێبی پیرۆز بخوێنمەوە؟","مانای هەستانەوەی یەشوا چییە؟","ئایا یەزدان هەمیشە باوکە؟","چۆن لە کاتی دڵتەنگیدا نوێژ بکەم؟","باوەڕنامەی نیکایە چییە؟","چۆن بەرامبەر هاوسەنگەکانم میهرەبان بم؟","مانای قوربانی پیرۆز چییە؟","پایەپیرۆز یۆحەنای دیمەشقی کێ بوو؟","چۆن ئامادەی نوێژ ببم؟","مانای تۆبە چییە؟","ئەنجوومەنە گەردوونییەکان چین؟","چۆن لە ژیانی ڕۆژانەدا شوێن یەشوا بکەوم؟","بۆچی کوڕ درووست نەکراوە؟","جیاوازی ناردن و دەرچوون چییە؟"]:language==="en"?["What is the Holy Trinity?","Why is Mary called Theotokos?","Why do Eastern Orthodox Christians venerate icons?","How can I begin praying?","What are Christ’s two natures?","What is the procession of the Holy Spirit?","What does baptism mean?","How can I learn to forgive?","Who are the Church Fathers?","Why do Christians fast?","How should I read Scripture?","What does the Resurrection mean?","What is the Nicene Creed?","What is repentance?","What are the ecumenical councils?","How can I follow Christ every day?"]:t.examples;
   const daily=Array.from({length:Math.min(4,pool.length)},(_,i)=>pool[((day*3+offset*4+i)%pool.length+pool.length)%pool.length]);
   async function copyAnswer(m,i){try{await navigator.clipboard.writeText(m.answer);setCopied(i);setCopyError(false)}catch{setCopyError(true)}}
   async function submit(e) {

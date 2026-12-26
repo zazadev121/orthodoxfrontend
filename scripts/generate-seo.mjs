@@ -17,7 +17,7 @@ for (const [page, [label, description]] of Object.entries(pages)) {
   const head = [
     '<link rel="canonical" href="' + escape(canonical) + '" />',
     '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="Orthodoxy in Kurdistan" />',
+    '<meta property="og:site_name" content="Eastern Orthodoxy in Kurdistan" />',
     '<meta property="og:title" content="' + escape(seoTitle(page)) + '" />',
     '<meta property="og:description" content="' + escape(description) + '" />',
     '<meta property="og:url" content="' + escape(canonical) + '" />',

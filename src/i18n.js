@@ -50,7 +50,7 @@ export const copy = {
     prayersPublic: "Free to read for everyone. No sign-in needed.",
     adminPanel: "Admin panel",
     account: "Account",
-    name: "Rum Orthodoxy In Kurdistan",
+    name: "Eastern Orthodoxy in Kurdistan",
     home: "Home",
     bible: "The Bible",
     fathers: "Church Fathers",
@@ -100,7 +100,7 @@ export const copy = {
       "A place to learn about the Eastern Orthodox faith in the Kurdish language.",
     sources: "Sources",
     sourcePolicy:
-      "Answers use approved Orthodox passages when available. Otherwise, AI explains in its own words and clearly marks that no source was verified.",
+      "Answers use approved Eastern Orthodox passages when available. Otherwise, AI explains in its own words and clearly marks that no source was verified.",
     bibleTitle: "The Bible",
     bibleIntro: "Choose a translation to read on its provider’s website.",
     soraniBible: "The Bible in Sorani",
@@ -122,7 +122,7 @@ export const copy = {
     reference: "Source reference",
     aiTitle: "Ask. Grow in understanding.",
     aiIntro:
-      "Read approved Orthodox source passages when available, or a clearly labeled AI explanation in your chosen language.",
+      "Read approved Eastern Orthodox source passages when available, or a clearly labeled AI explanation in your chosen language.",
     prompt: "Write your question…",
     send: "Send question",
     thinking: "Finding a source passage…",
@@ -204,7 +204,7 @@ export const copy = {
     scriptureError: "ئەم بەشە بار نەبوو. پەیوەندی ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەوە.",
     cachedChapter: "وەشانێکی پاشەکەوتکراو پیشان دەدرێت چونکە خزمەتگوزارییەکە بەردەست نییە.",
     verseNotes: "تێبینییەکانی ئایەت",
-    soraniScope: "ئەم وەشانە سۆرانییە ٦٦ پەڕتووک لەخۆ دەگرێت. پەڕتووکە زیادەکانی کانونی ئۆرتۆدۆکسی ڕۆژهەڵات لەم وەرگێڕانەدا نین.",
+    soraniScope: "ئەم وەشانە سۆرانییە ٦٦ پەڕتووک لەخۆ دەگرێت. پەڕتووکە زیادەکانی کانونی ئۆرتۆدۆکسی ڕۆم لەم وەرگێڕانەدا نین.",
     englishScope: "وەشانە ئینگلیزییەکە پەڕتووکی زیادە لەخۆ دەگرێت. ڕیزبەندی پەڕتووک و ژمارەکانی زەبوور بەپێی ئەم وەرگێڕانەن.",
     readingSize: "قەبارەی دەقی کتێبی پیرۆز، نوێژ و وتەکان",
     bibleDesc: "کتێبی پیرۆز لەناو ئەم ماڵپەڕەدا بە سۆرانی و ئینگلیزی بخوێنەوە.",
@@ -239,7 +239,7 @@ export const copy = {
     prayerSearch: "گەڕان بە ناونیشان، بابەت یان دەقی نوێژ…",
     prayersTitle: "نوێژ و دوعا بە زمانی کوردی",
     prayersIntro:
-      "دەقە پشکنراوەکانی نوێژ و دوعای ئۆرتۆدۆکس، بە سۆرانی و ئینگلیزی.",
+      "دەقە پشکنراوەکانی نوێژ و دوعای ئۆرتۆدۆکسی ڕۆم، بە سۆرانی و ئینگلیزی.",
     noPrayers: "هێشتا نوێژێک بڵاو نەکراوەتەوە.",
     emptyPrayers: "بەڕێوەبەر دەتوانێت دەق و وەرگێڕانە پشکنراوەکان زیاد بکات.",
     titleCkb: "ناونیشان بە سۆرانی",
@@ -252,26 +252,26 @@ export const copy = {
       "پەیوەندیی بنکەدراوە ڕێک نەخراوە. بەڕێوەبەر دەبێت کلیلی Supabase لە Render بپشکنێت.",
     aiSetup:
       "یارمەتیدەری زیرەک هێشتا چالاک نییە. بەڕێوەبەر دەبێت GROQ_API_KEY لە Render زیاد بکات.",
-    hero: "∣باوەڕی ئۆرتۆدۆکسی ڕۆژهەڵاتی بە زمانی شیرینی کوردی سۆرانی ∣",
+    hero: "∣باوەڕی ئۆرتۆدۆکسی ڕۆمی بە زمانی شیرینی کوردی سۆرانی ∣",
     intro:
-      "دەرگایەک بۆ ناسینی باوەڕی مەسیحیی ئۆرتۆدۆکس؛ بە سۆرانی، ئینگلیزی و گورجی.",
+      "دەرگایەک بۆ ناسینی باوەڕی مەسیحیی ئۆرتۆدۆکسی ڕۆم؛ بە سۆرانی، ئینگلیزی و گورجی.",
     read: "کتێبی پیرۆز بخوێنەوە",
     ask: "پرسیارێک بکە",
     welcome: "بەخێربێیت",
     journey: "بە ناسین دەست پێ بکە",
     journeyBody:
-      "کتێبی پیرۆز بخوێنەوە، لە باوکانی کڵێسا فێر ببە و پرسیارەکانت لە ڕووناکیی نەریتی ئۆرتۆدۆکسی ڕۆژهەڵاتدا بپرسە.",
+      "کتێبی پیرۆز بخوێنەوە، لە باوکانی کڵێسا فێر ببە و پرسیارەکانت لە ڕووناکیی نەریتی ئۆرتۆدۆکسی ڕۆمدا بپرسە.",
     fathersDesc: "وتەکانی باوکانی کڵێسا، لەگەڵ ناوی نووسەر و سەرچاوە.",
     aiDesc:
       "پرسیارەکانت بپرسە؛ ئەگەر سەرچاوە هەبێت دەردەکەوێت، ئەگەر نەبێت وەڵامی AI دیاری دەکرێت.",
     explore: "بیکەرەوە",
     principle: "خوێندنەوە، تێگەیشتن، ژیان.",
     principleBody:
-      "ئەم پلاتفۆرمە بۆ فێربوونە. بۆ ڕێنماییی ڕۆحی و ژیانی کڵێسا، پەیوەندی بە قەشەیەکی ئۆرتۆدۆکسی ڕۆژهەڵاتەوە بکە.",
-    footer: "شوێنێک بۆ فێربوون و ناسینی باوەڕی ئۆرتۆدۆکسی ڕۆژهەڵات بە زمانی کوردی.",
+      "ئەم پلاتفۆرمە بۆ فێربوونە. بۆ ڕێنماییی ڕۆحی و ژیانی کڵێسا، پەیوەندی بە قەشەیەکی ئۆرتۆدۆکسی ڕۆمەوە بکە.",
+    footer: "شوێنێک بۆ فێربوون و ناسینی باوەڕی ئۆرتۆدۆکسی ڕۆم بە زمانی کوردی.",
     sources: "سەرچاوەکان",
     sourcePolicy:
-      "ئەگەر سەرچاوەیەکی ئۆرتۆدۆکسی پەسەندکراو هەبێت، وەڵام لەسەر بنەمای ئەوە دەبێت. ئەگەر نەبێت، AI بە وشەی خۆی ڕوونی دەکاتەوە و دیاری دەکات سەرچاوەیەکی پشتڕاستکراوەی نییە.",
+      "ئەگەر سەرچاوەیەکی ئۆرتۆدۆکسی ڕۆم پەسەندکراو هەبێت، وەڵام لەسەر بنەمای ئەوە دەبێت. ئەگەر نەبێت، AI بە وشەی خۆی ڕوونی دەکاتەوە و دیاری دەکات سەرچاوەیەکی پشتڕاستکراوەی نییە.",
     bibleTitle: "وشەی خودا، بە زمانی تۆ.",
     bibleIntro: "وەرگێڕانێک هەڵبژێرە و لە ماڵپەڕی بڵاوکەرەوە بیخوێنەوە.",
     soraniBible: "کتێبی پیرۆز بە سۆرانی",
@@ -282,7 +282,7 @@ export const copy = {
     kurInfo: "پەیمانی نوێ و زەبوور • کۆمەڵەی کتێبی پیرۆز لە تورکیا، ٢٠٠٥",
     openBible: "خوێندنەوە لە سەرچاوە",
     bibleNotice:
-      "دەقی وەرگێڕانەکان لە سەرچاوە ناسراوەکانیان دەخوێنرێتەوە. ئەمانە وەرگێڕانی تایبەتی ئۆرتۆدۆکسی ڕۆژهەڵات نین؛ خوێندنەوەی ئۆرتۆدۆکسی ڕۆژهەڵات لە چوارچێوەی نەریتی کڵێسادایە.",
+      "دەقی وەرگێڕانەکان لە سەرچاوە ناسراوەکانیان دەخوێنرێتەوە. ئەمانە وەرگێڕانی تایبەتی ئۆرتۆدۆکسی ڕۆم نین؛ خوێندنەوەی ئۆرتۆدۆکسی ڕۆم لە چوارچێوەی نەریتی کڵێسادایە.",
     fathersTitle: "حیکمەت لە نەریتی کڵێساوە.",
     search: "گەڕان بە ناوی باوک، بابەت یان دەق…",
     all: "هەموو بابەتەکان",
@@ -298,7 +298,7 @@ export const copy = {
     thinking: "لە ئامادەکردنی وەڵامدایە…",
     examples: [
       "نەریتی پیرۆز چییە؟",
-      "کتێبی پیرۆز لە ئۆرتۆدۆکسی ڕۆژهەڵاتدا چ گرنگییەکی هەیە؟",
+      "کتێبی پیرۆز لە ئۆرتۆدۆکسی ڕۆمدا چ گرنگییەکی هەیە؟",
       "باوەڕ چییە؟",
     ],
     you: "پرسیاری تۆ",

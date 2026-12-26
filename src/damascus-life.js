@@ -1,9 +1,9 @@
 import {damascusSorani,damascusEnglish} from "./damascus-life-ckb-en.js";
 export const damascusSources=[
 ["Orthodox Church in America","https://www.oca.org/saints/lives/2017/12/04/103473-venerable-john-of-damascus"],
-["Orthodox Encyclopedia","https://m.pravenc.ru/text/ИОАНН%20ДАМАСКИН.html"],
+["Eastern Orthodox Encyclopedia","https://m.pravenc.ru/text/ИОАНН%20ДАМАСКИН.html"],
 ["Three Treatises on the Divine Images","https://azbyka.ru/otechnik/Ioann_Damaskin/tri-zashhititelnyh-slova-protiv-otvergayushhih-svjatye-ikony/"],
-["Exact Exposition of the Orthodox Faith","https://azbyka.ru/otechnik/Ioann_Damaskin/tochnoe-izlozhenie-pravoslavnoj-very/"]
+["Exact Exposition of the Eastern Orthodox Faith","https://azbyka.ru/otechnik/Ioann_Damaskin/tochnoe-izlozhenie-pravoslavnoj-very/"]
 ];
 export const damascusTitle={ckb:"ژیان و ژیاننامەی پایەپیرۆز یۆحەنای دیمەشقی",en:"The life of Saint John of Damascus",ru:"Житие преподобного Иоанна Дамаскина",ka:"ღირსი იოანე დამასკელის ცხოვრება"};
 export function isDamascus(a){return !!a&&(/damasc|damask|دیمەشق|دیمشق|Дамаскин|დამასკელ/i.test([a.slug,a.name_en,a.name_ckb,a.name_ru,a.name_ka].filter(Boolean).join(" ")))}

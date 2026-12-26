@@ -129,9 +129,9 @@ export const heritageWords = (language) =>
   language === "ru" ? russianHeritage : language === "ka" ? georgianHeritageWords : language === "ckb"
     ? {
         welcome: "میراتێکی زیندوو · باوەڕێکی هەتاهەتایی",
-        title: "ڕووناکیی ئۆرتۆدۆکسی، بە زمانی کوردی",
+        title: "ڕووناکیی ئۆرتۆدۆکسی ڕۆم، بە زمانی کوردی",
         intro:
-          "شوێنێکی ئارام بۆ خوێندنەوەی کتێبی پیرۆز، ناسینی پایەپیرۆزان و فێربوونی باوەڕی کڵێسای ئۆرتۆدۆکسی ڕۆژهەڵات.",
+          "شوێنێکی ئارام بۆ خوێندنەوەی کتێبی پیرۆز، ناسینی پایەپیرۆزان و فێربوونی باوەڕی کڵێسای ئۆرتۆدۆکسی ڕۆم.",
         begin: "کتێبی پیرۆز بخوێنەوە",
         discover: "پایەپیرۆزان بناسە",
         journey: "ڕێگای خوێندنەوە و فێربوون",
@@ -139,18 +139,18 @@ export const heritageWords = (language) =>
         saints: "ژیانی پایەپیرۆزان",
         saintSub: "گەواهیدەرانی باوەڕ، خۆشەویستی و خزمەت.",
         all: "هەموو پایەپیرۆزان",
-        teaching: "فێرکاریی ئۆرتۆدۆکسی ڕۆژهەڵات",
+        teaching: "فێرکاریی ئۆرتۆدۆکسی ڕۆم",
         teachingSub: "ناسینێکی سەرەتایی بۆ باوەڕی نێردراوان و کڵێسا.",
         councils: "حەوت ئەنجومەنە جیهانییەکان",
         councilSub: "پاراستنی باوەڕی کڵێسا لە سەدەکانی یەکەمدا.",
         about: "دەربارەی ئۆرتۆدۆکسی ڕۆم لە کوردستان",
         aboutText:
-          "ئەم ماڵپەڕە سەرچاوەیەکی فێرکارییە بۆ ناساندنی باوەڕی ئۆرتۆدۆکسی ڕۆژهەڵات بە خوێنەرانی کورد. کتێبی پیرۆز، ژیانی پایەپیرۆزان، نوێژ و فێرکاری لە یەک شوێندا کۆدەکاتەوە.",
+          "ئەم ماڵپەڕە سەرچاوەیەکی فێرکارییە بۆ ناساندنی باوەڕی ئۆرتۆدۆکسی ڕۆم بە خوێنەرانی کورد. کتێبی پیرۆز، ژیانی پایەپیرۆزان، نوێژ و فێرکاری لە یەک شوێندا کۆدەکاتەوە.",
         aboutPolicy:
-          "ناوەڕۆکەکان پشت بە کتێبی پیرۆز، باوکانی کڵێسا و سەرچاوە ئۆرتۆدۆکسی ڕۆژهەڵات ناسراوەکان دەبەستن. دەقە وەرگێڕدراوەکان دەستنیشان دەکرێن؛ بۆ ڕێنماییی شوانایەتی پەیوەندی بە قەشەیەکی ئۆرتۆدۆکسی ڕۆژهەڵاتەوە بکە.",
+          "ناوەڕۆکەکان پشت بە کتێبی پیرۆز، باوکانی کڵێسا و سەرچاوە ئۆرتۆدۆکسی ڕۆم ناسراوەکان دەبەستن. دەقە وەرگێڕدراوەکان دەستنیشان دەکرێن؛ بۆ ڕێنماییی شوانایەتی پەیوەندی بە قەشەیەکی ئۆرتۆدۆکسی ڕۆمەوە بکە.",
         more: "زیاتر بخوێنەوە",
         sources: "سەرچاوە",
-        prayerTitle: "نوێژ و یادکردنەوەی ئۆرتۆدۆکسی ڕۆژهەڵات",
+        prayerTitle: "نوێژ و یادکردنەوەی ئۆرتۆدۆکسی ڕۆم",
         prayerText:
           "نوێژەکان بخوێنەوە و کاتێک بۆ ئارامی و یادکردنەوەی خودا تەرخان بکە.",
         prayerAction: "نوێژەکان بخوێنەوە",
@@ -179,7 +179,7 @@ export const heritageWords = (language) =>
         councils: "The Seven Ecumenical Councils",
         councilSub:
           "Safeguarding the Church's confession through the early centuries.",
-        about: "About Rum Orthodoxy In Kurdistan",
+        about: "About Eastern Orthodoxy in Kurdistan",
         aboutText:
           "This educational website introduces the Eastern Orthodox faith to Kurdish readers. It brings Scripture, the lives of the saints, prayers, and Christian teaching together in one place.",
         aboutPolicy:
@@ -274,10 +274,10 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
   };
   const homeIdentity = {
     ru: russianIdentity,
-    ckb: { name: "ئۆرتۆدۆکسی ڕۆم لە کوردستان", line: "باوەڕی کڵێسا بە زمانی کوردی", intro: "ئەم پەیجە بۆ هەموو ئەو کەسانەیە کە دەیانەوێت مەسیح و باوەڕی کڵێسای ئۆرتۆدۆکسی بناسن. لێرە دەتوانیت کتێبی پیرۆز بخوێنیتەوە و لە ژیان و فێرکارییەکانی باوکانی کڵێسا و پایەپیرۆزان فێر ببیت", explore: "گەشتێک بە ناو سایتەکەدا", about: "دەربارەی ئێمە" },
-    en: { name: "Orthodoxy in Kurdistan", line: "The faith of the Church in the Kurdish language", intro: "A place for everyone seeking to know Christ and the Orthodox Christian faith. Read Holy Scripture, discover the lives of the saints, and explore the teachings of the Church Fathers.", explore: "Explore the library", about: "About us" },
-    ka: { name: "მართლმადიდებლობა ქურთისტანში", line: "ეკლესიის სარწმუნოება ქურთულ ენაზე", intro: "სივრცე ყველასთვის, ვისაც სურს ქრისტესა და მართლმადიდებლური სარწმუნოების გაცნობა. წაიკითხეთ წმინდა წერილი, გაეცანით წმინდანთა ცხოვრებასა და ეკლესიის მამათა სწავლებას.", explore: "ბიბლიოთეკის გაცნობა", about: "ჩვენ შესახებ" },
-    kmr: { name: "Ortodoksî li Kurdistanê", line: "Baweriya Dêrê bi zimanê Kurdî", intro: "Cihê her kesê ku dixwaze Mesîh û baweriya Ortodoks nas bike. Pirtûka Pîroz bixwîne û jiyana pîrozan û hînkirinên Bavên Dêrê nas bike.", explore: "Pirtûkxaneyê bibîne", about: "Derbarê me" }
+    ckb: { name: "ئۆرتۆدۆکسی ڕۆم لە کوردستان", line: "باوەڕی کڵێسا بە زمانی کوردی", intro: "ئەم پەیجە بۆ هەموو ئەو کەسانەیە کە دەیانەوێت مەسیح و باوەڕی کڵێسای ئۆرتۆدۆکسی ڕۆم بناسن. لێرە دەتوانیت کتێبی پیرۆز بخوێنیتەوە و لە ژیان و فێرکارییەکانی باوکانی کڵێسا و پایەپیرۆزان فێر ببیت", explore: "گەشتێک بە ناو سایتەکەدا", about: "دەربارەی ئێمە" },
+    en: { name: "Eastern Orthodoxy in Kurdistan", line: "The faith of the Church in the Kurdish language", intro: "A place for everyone seeking to know Christ and the Eastern Orthodox Christian faith. Read Holy Scripture, discover the lives of the saints, and explore the teachings of the Church Fathers.", explore: "Explore the library", about: "About us" },
+    ka: { name: "რუმის მართლმადიდებლობა ქურთისტანში", line: "ეკლესიის სარწმუნოება ქურთულ ენაზე", intro: "სივრცე ყველასთვის, ვისაც სურს ქრისტესა და რუმის მართლმადიდებლური სარწმუნოების გაცნობა. წაიკითხეთ წმინდა წერილი, გაეცანით წმინდანთა ცხოვრებასა და ეკლესიის მამათა სწავლებას.", explore: "ბიბლიოთეკის გაცნობა", about: "ჩვენ შესახებ" },
+    kmr: { name: "Ortodoksîya Rûm li Kurdistanê", line: "Baweriya Dêrê bi zimanê Kurdî", intro: "Cihê her kesê ku dixwaze Mesîh û baweriya Ortodoks a Rûm nas bike. Pirtûka Pîroz bixwîne û jiyana pîrozan û hînkirinên Bavên Dêrê nas bike.", explore: "Pirtûkxaneyê bibîne", about: "Derbarê me" }
   }[language] || {};
   const identity = (key) => cms.text("home.identity." + key, language, homeIdentity[key]);
   const crossImage = (cms.text("general.brandImage", language, "/kurdistan-cross-transparent.svg") || "").replace("/kurdistan-cross.jpg", "/kurdistan-cross-transparent.svg") || "/kurdistan-cross-transparent.svg";
@@ -297,7 +297,7 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
             {cms.visible("heroArt") && <div className="home-cross-stage"><img className="home-cross-emblem" src={crossImage} alt="" width="300" height="300" fetchPriority="high" /></div>}
             <div className="home-chapter-label"><span>{identity("line")}</span></div>
             <h1>{identity("name")}</h1>
-            {language !== "en" && <div className="home-english-brand" lang="en" dir="ltr">Orthodoxy in Kurdistan</div>}
+            {language !== "en" && <div className="home-english-brand" lang="en" dir="ltr">Eastern Orthodoxy in Kurdistan</div>}
             <p className="editorial-verbatim">{identity("intro")}</p>
             <div className="hero-actions">
               <a className="button gold" href="/bible/"><BookOpen size={18}/>{t.bible}</a>
@@ -495,7 +495,7 @@ export function OrthodoxStudy({ language, page, route }) {
         ← {language === "ru" ? "Главная" : language === "ka" ? "მთავარი" : language === "ckb" ? "سەرەکی" : "Home"}
       </a>
       <header className="heritage-heading">
-        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆژهەڵات" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
+        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "რუმის მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆم" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
         <h1>
           {
             w[
