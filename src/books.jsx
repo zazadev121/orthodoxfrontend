@@ -1,18 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { BookOpen, Download } from "lucide-react";
-import { books, coverTones } from "./books-data.js";
+import { books, coverTones, shelves } from "./books-data.js";
 import "./books.css";
 
 export const booksWords = {
-  en: { title: "Books", short: "Books", intro: "Orthodox books to read here or keep on your phone.", read: "Read", download: "Download", empty: "The first books are on their way." },
-  ckb: { title: "پەڕتووکەکان", short: "پەڕتووک", intro: "پەڕتووکی ئۆرتۆدۆکسی بۆ خوێندنەوە و داگرتن.", read: "خوێندنەوە", download: "داگرتن", empty: "یەکەم پەڕتووکەکان بەم زووانە دادەنرێن." },
-  ka: { title: "წიგნები", short: "წიგნები", intro: "მართლმადიდებლური წიგნები წასაკითხად და ჩამოსატვირთად.", read: "წაკითხვა", download: "ჩამოტვირთვა", empty: "პირველი წიგნები მალე დაემატება." },
-  ru: { title: "Книги", short: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся." },
-  kmr: { title: "Pirtûk", short: "Pirtûk", intro: "Pirtûkên Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne." },
+  en: { title: "Books", short: "Books", intro: "Orthodox books to read here or keep on your phone.", read: "Read", download: "Download", empty: "The first books are on their way.", choose: "Choose a language", shelves: {"ckb": "Sorani", "kmr": "Kurmanji", "en": "English", "ru": "Russian", "ka": "Georgian"} },
+  ckb: { title: "پەڕتووکەکان", short: "پەڕتووک", intro: "پەڕتووکی ئۆرتۆدۆکسی بۆ خوێندنەوە و داگرتن.", read: "خوێندنەوە", download: "داگرتن", empty: "یەکەم پەڕتووکەکان بەم زووانە دادەنرێن.", choose: "زمانێک هەڵبژێرە", shelves: {"ckb": "سۆرانی", "kmr": "کرمانجی", "en": "ئینگلیزی", "ru": "ڕووسی", "ka": "جۆرجی"} },
+  ka: { title: "წიგნები", short: "წიგნები", intro: "მართლმადიდებლური წიგნები წასაკითხად და ჩამოსატვირთად.", read: "წაკითხვა", download: "ჩამოტვირთვა", empty: "პირველი წიგნები მალე დაემატება.", choose: "აირჩიეთ ენა", shelves: {"ckb": "სორანული", "kmr": "კურმანჯული", "en": "ინგლისური", "ru": "რუსული", "ka": "ქართული"} },
+  ru: { title: "Книги", short: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся.", choose: "Выберите язык", shelves: {"ckb": "Сорани", "kmr": "Курманджи", "en": "Английский", "ru": "Русский", "ka": "Грузинский"} },
+  kmr: { title: "Pirtûk", short: "Pirtûk", intro: "Pirtûkên Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne.", choose: "Zimanekî hilbijêre", shelves: {"ckb": "Soranî", "kmr": "Kurmancî", "en": "Îngilîzî", "ru": "Rûsî", "ka": "Gurcî"} },
 };
 
 // A cloth-bound cover drawn by the page, so every new PDF gets one without artwork of its own.
-export function BookCover({ title, author, tone = "wine", language }) {
+export function BookCover({ title, author, tone = "wine", language, image }) {
+  if (image) return <div className="shelf-cover shelf-cover-art"><img src={image} alt="" loading="lazy" /></div>;
   return (
     <div className={`shelf-cover shelf-cover-${coverTones.includes(tone) ? tone : "wine"}`} lang={language} dir={language === "ckb" ? "rtl" : "ltr"}>
       <div className="shelf-cover-frame">
@@ -26,6 +27,8 @@ export function BookCover({ title, author, tone = "wine", language }) {
 
 export function BooksPage({ language }) {
   const w = booksWords[language] || booksWords.en;
+  const [shelf, setShelf] = useState(() => (books.some((book) => book.language === language) ? language : "kmr"));
+  const shown = books.filter((book) => book.language === shelf);
   return (
     <section className="page books-page">
       <header className="books-head">
@@ -33,7 +36,14 @@ export function BooksPage({ language }) {
         <h1>{w.title}</h1>
         <p>{w.intro}</p>
       </header>
-      {books.length === 0 ? (
+      <div className="books-tabs" role="group" aria-label={w.choose}>
+        {shelves.map((id) => (
+          <button key={id} type="button" aria-pressed={shelf === id} onClick={() => setShelf(id)}>
+            {w.shelves[id]}<bdi>{books.filter((book) => book.language === id).length}</bdi>
+          </button>
+        ))}
+      </div>
+      {shown.length === 0 ? (
         <div className="books-empty">
           <div className="books-shelf" aria-hidden="true">
             {coverTones.map((tone) => <BookCover key={tone} tone={tone} />)}
@@ -41,17 +51,17 @@ export function BooksPage({ language }) {
           <p>{w.empty}</p>
         </div>
       ) : (
-        <ul className="books-grid">
-          {books.map((book) => (
+        <ul className="books-grid" key={shelf}>
+          {shown.map((book) => (
             <li key={book.id}>
               <a className="shelf-cover-link" href={book.file} target="_blank" rel="noopener" aria-label={`${w.read}: ${book.title}`}>
-                <BookCover title={book.title} author={book.author} tone={book.cover} language={book.language} />
+                <BookCover title={book.title} author={book.author} tone={book.cover} language={book.language} image={book.image} />
               </a>
               <h2 dir="auto">{book.title}</h2>
-              <p dir="auto">{book.author}</p>
+              <p dir="auto">{book.author}{book.translator && <small>{book.translator}</small>}</p>
               <div className="book-actions">
                 <a className="book-read" href={book.file} target="_blank" rel="noopener"><BookOpen size={18} />{w.read}</a>
-                <a className="book-download" href={book.file} download>
+                <a className="book-download" href={book.file} download={`${book.id}.pdf`}>
                   <Download size={18} />{w.download}{book.size && <bdi>{book.size}</bdi>}
                 </a>
               </div>
