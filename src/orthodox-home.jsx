@@ -1,3 +1,4 @@
+import { booksWords } from "./books.jsx";
 import { LibraryFinder } from "./library-finder.jsx";
 import { saintThumbnail } from "./localized-saint-names.js";
 import { russianHeritage, russianIdentity } from "./russian-copy.js";
@@ -306,7 +307,7 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
         </section>
       )}
       <nav className="home-doors" aria-label={t.home}>
-        {[["/bible/", BookOpen, t.bible], ["/saints/", Church, w.saints], ["/prayers/", Heart, t.prayers], ["/doctrine/", ScrollText, ew.doctrineTitle || w.teaching]].map(([href, Icon, label]) => (
+        {[["/bible/", BookOpen, t.bible], ["/saints/", Church, w.saints], ["/prayers/", Heart, t.prayers], ["/doctrine/", ScrollText, ew.doctrineTitle || w.teaching], ["/books/", Library, (booksWords[language] || booksWords.en).title]].map(([href, Icon, label]) => (
           <a href={href} key={href}><span className="home-door-icon"><Icon size={26} /></span><strong>{label}</strong></a>
         ))}
       </nav>

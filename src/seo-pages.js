@@ -11,6 +11,7 @@ export const pages = {
   history: ["Orthodox Church History", "Explore the history and heritage of Eastern Orthodox Christianity."],
   about: ["About Orthodoxy in Kurdistan", "Learn about the Orthodoxy in Kurdistan educational project and its resources."],
   reading: ["Orthodox Reading Library", "Discover Orthodox Christian reading resources and writings."],
+  books: ["Orthodox Christian Books", "Read and download Orthodox Christian books."],
   sources: ["Orthodox Christian Sources", "Explore source references for Orthodox Christian learning."]
 };
 export function publicHref(page) {

@@ -72,6 +72,7 @@ import "./home-today.css";
 import "./bible-reader-study.css";
 import "./refine.css";
 import "./calm.css";
+import { BooksPage, booksWords } from "./books.jsx";
 function errorMessage(error, t) {
   return (
     {
@@ -229,6 +230,7 @@ function App() {
     ],
     ["doctrine", ew.doctrineTitle],
     ["prayers", t.prayers],
+    ["books", (booksWords[language] || booksWords.en).title],
     ["ai", t.ai],
     ...(account.allowed ? [["admin", t.adminPanel]] : []),
   ];
@@ -372,6 +374,8 @@ function App() {
           />
         ) : page === "home" ? (
           <OrthodoxHome t={t} language={language} journey={journey} onEditJourney={()=>setJourneyOpen(true)} />
+        ) : page === "books" ? (
+          <BooksPage language={language} />
         ) : page === "discover" ? (
           <DiscoverPage language={language} />
         ) : page === "reading" ? (
