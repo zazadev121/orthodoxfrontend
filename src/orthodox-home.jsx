@@ -276,8 +276,8 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
     ru: russianIdentity,
     ckb: { name: "ئۆرتۆدۆکسی ڕۆم لە کوردستان", line: "باوەڕی کڵێسا بە زمانی کوردی", intro: "ئەم پەیجە بۆ هەموو ئەو کەسانەیە کە دەیانەوێت مەسیح و باوەڕی کڵێسای ئۆرتۆدۆکسی ڕۆم بناسن. لێرە دەتوانیت کتێبی پیرۆز بخوێنیتەوە و لە ژیان و فێرکارییەکانی باوکانی کڵێسا و پایەپیرۆزان فێر ببیت", explore: "گەشتێک بە ناو سایتەکەدا", about: "دەربارەی ئێمە" },
     en: { name: "Eastern Orthodoxy in Kurdistan", line: "The faith of the Church in the Kurdish language", intro: "A place for everyone seeking to know Christ and the Eastern Orthodox Christian faith. Read Holy Scripture, discover the lives of the saints, and explore the teachings of the Church Fathers.", explore: "Explore the library", about: "About us" },
-    ka: { name: "რუმის მართლმადიდებლობა ქურთისტანში", line: "ეკლესიის სარწმუნოება ქურთულ ენაზე", intro: "სივრცე ყველასთვის, ვისაც სურს ქრისტესა და რუმის მართლმადიდებლური სარწმუნოების გაცნობა. წაიკითხეთ წმინდა წერილი, გაეცანით წმინდანთა ცხოვრებასა და ეკლესიის მამათა სწავლებას.", explore: "ბიბლიოთეკის გაცნობა", about: "ჩვენ შესახებ" },
-    kmr: { name: "Ortodoksîya Rûm li Kurdistanê", line: "Baweriya Dêrê bi zimanê Kurdî", intro: "Cihê her kesê ku dixwaze Mesîh û baweriya Ortodoks a Rûm nas bike. Pirtûka Pîroz bixwîne û jiyana pîrozan û hînkirinên Bavên Dêrê nas bike.", explore: "Pirtûkxaneyê bibîne", about: "Derbarê me" }
+    ka: { name: "მართლმადიდებლობა ქურთისტანში", line: "ეკლესიის სარწმუნოება ქურთულ ენაზე", intro: "სივრცე ყველასთვის, ვისაც სურს ქრისტესა და მართლმადიდებლური სარწმუნოების გაცნობა. წაიკითხეთ წმინდა წერილი, გაეცანით წმინდანთა ცხოვრებასა და ეკლესიის მამათა სწავლებას.", explore: "ბიბლიოთეკის გაცნობა", about: "ჩვენ შესახებ" },
+    kmr: { name: "Rum Ortodoksî li Kurdistanê", line: "Baweriya Dêrê bi zimanê Kurdî", intro: "Cihê her kesê ku dixwaze Mesîh û baweriya Rum Ortodoks nas bike. Pirtûka Pîroz bixwîne û jiyana pîrozan û hînkirinên Bavên Dêrê nas bike.", explore: "Pirtûkxaneyê bibîne", about: "Derbarê me" }
   }[language] || {};
   const identity = (key) => cms.text("home.identity." + key, language, homeIdentity[key]);
   const crossImage = (cms.text("general.brandImage", language, "/kurdistan-cross-transparent.svg") || "").replace("/kurdistan-cross.jpg", "/kurdistan-cross-transparent.svg") || "/kurdistan-cross-transparent.svg";
@@ -495,7 +495,7 @@ export function OrthodoxStudy({ language, page, route }) {
         ← {language === "ru" ? "Главная" : language === "ka" ? "მთავარი" : language === "ckb" ? "سەرەکی" : "Home"}
       </a>
       <header className="heritage-heading">
-        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "რუმის მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆم" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
+        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆم" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
         <h1>
           {
             w[
