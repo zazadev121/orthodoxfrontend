@@ -40,3 +40,14 @@
 .books-grid li > p small { display: block; font-size: .72rem; margin-top: 2px; }
 @media (max-width: 600px) { .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; } }
 #root .books-grid :is(h2, p, small)[lang="kmr"], #root .books-grid p[lang="kmr"] small { font-family: system-ui, "Noto Sans", sans-serif !important; }
+
+.books-topics { max-width: 720px; margin: 0 auto 28px; text-align: center; border-block: 1px solid var(--line); padding-block: 14px 18px; }
+#root .books-topics h2 { font-size: .9rem; color: var(--muted); margin: 0 0 12px; }
+.books-topics > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.books-topics button { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 13px; border-radius: 12px; border: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: .84rem; line-height: 1.4; cursor: pointer; }
+.books-topics button[aria-pressed="true"] { border-color: var(--gold); background: var(--surface); color: var(--gold); font-weight: 700; }
+.books-topics button:disabled { opacity: .38; cursor: default; }
+.books-topics button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.books-topics bdi { font-size: .7rem; opacity: .75; }
+html #root main .books-topics h2 { font-size: .9rem; }
+@media (max-width: 340px) { html[lang="ka"] #root .header .brand { min-width: 0; gap: 4px; } html[lang="ka"] #root .header .brand span { font-size: .64rem; } html[lang="ka"] #root .header .brand img { width: 26px; height: 26px; } }
