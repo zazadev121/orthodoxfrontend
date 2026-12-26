@@ -6,8 +6,8 @@
 #root .books-grid h2 { font-size: 1rem; line-height: 1.5; margin: 12px 0 0; overflow-wrap: anywhere; }
 .books-grid li > p { color: var(--muted); font-size: .8rem; margin: 2px 0 10px; }
 .book-actions { display: grid; gap: 8px; margin-top: auto; }
-.book-actions a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 14px; border: 1px solid var(--gold); text-decoration: none; font-weight: 600; font-size: .92rem; }
-.book-actions a:active { transform: scale(.96); }
+.book-actions a, .book-actions button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 14px; border: 1px solid var(--gold); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.book-actions a:active, .book-actions button:active { transform: scale(.96); }
 .book-actions .book-read { background: var(--gold); color: var(--on-gold, #211706); }
 .book-actions .book-download { color: var(--text); border-color: var(--line); background: var(--surface); }
 .book-download bdi { font-size: .72rem; font-weight: 400; color: var(--muted); }
@@ -51,3 +51,15 @@
 .books-topics bdi { font-size: .7rem; opacity: .75; }
 html[lang] #root main .books-topics h2 { font-size: .9rem !important; }
 @media (max-width: 340px) { html[lang="ka"] #root header .brand { min-width: 0 !important; gap: 4px !important; } html[lang="ka"] #root header .brand * { font-size: .62rem !important; overflow-wrap: anywhere; } html[lang="ka"] #root header .brand img { width: 24px !important; height: 24px !important; } }
+.book-actions .book-read { font-family: inherit; cursor: pointer; }
+.shelf-cover-link { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+.book-reader { position: fixed; inset: 0; height: 100dvh; z-index: 1000; display: flex; flex-direction: column; background: var(--paper); color: var(--text); }
+.book-reader-bar { display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.book-reader-bar > div { flex: 1; min-width: 0; text-align: center; line-height: 1.35; }
+.book-reader-bar strong { display: block; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book-reader-bar span { font-size: .75rem; color: var(--muted); }
+.book-reader .book-reader-bar button, .book-reader .book-reader-bar a { flex: none; width: 42px; height: 42px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--text); cursor: pointer; }
+.book-reader .book-reader-bar button:disabled { opacity: .35; }
+.book-reader-pages { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 10px 8px calc(20px + env(safe-area-inset-bottom)); }
+.book-reader-pages img { display: block; width: calc(min(100%, 760px) * var(--zoom)); max-width: none; height: auto; margin: 0 auto 10px; background: #fff; }
+.book-reader .book-reader-bar span { font-family: system-ui, sans-serif !important; unicode-bidi: isolate; }

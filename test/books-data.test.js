@@ -16,3 +16,12 @@ test("every book on the shelf has a title, a cover colour and its PDF", () => {
     assert.ok(existsSync(new URL(`../public${book.file}`, import.meta.url)), book.file);
   }
 });
+
+test("every book has a picture for each page, so Read works on any phone", () => {
+  for (const book of books) {
+    assert.ok(book.pages > 0 && book.pageSize.length === 2, book.id);
+    for (let page = 1; page <= book.pages; page += 1) {
+      assert.ok(existsSync(new URL(`../public/books/pages/${book.id}/${page}.webp`, import.meta.url)), `${book.id} ${page}`);
+    }
+  }
+});

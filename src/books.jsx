@@ -2,14 +2,15 @@ import React, { useState } from "react";
 import { BookOpen, Download } from "lucide-react";
 import { books, coverTones, shelves } from "./books-data.js";
 import { topics } from "./book-topics.js";
+import { BookReader } from "./book-reader.jsx";
 import "./books.css";
 
 export const booksWords = {
-  en: { title: "Books", short: "Books", intro: "Orthodox books to read here or keep on your phone.", read: "Read", download: "Download", empty: "The first books are on their way.", choose: "Choose a language", shelves: {"ckb": "Sorani", "kmr": "Kurmanji", "en": "English", "ru": "Russian", "ka": "Georgian"}, topics: "Topics", all: "All topics", noTopic: "No books on this topic yet." },
-  ckb: { title: "پەڕتووکەکان", short: "پەڕتووک", intro: "پەڕتووکی ئۆرتۆدۆکسی بۆ خوێندنەوە و داگرتن.", read: "خوێندنەوە", download: "داگرتن", empty: "یەکەم پەڕتووکەکان بەم زووانە دادەنرێن.", choose: "زمانێک هەڵبژێرە", shelves: {"ckb": "سۆرانی", "kmr": "کرمانجی", "en": "ئینگلیزی", "ru": "ڕووسی", "ka": "جۆرجی"}, topics: "بابەتەکان", all: "هەموو بابەتەکان", noTopic: "هێشتا هیچ پەڕتووکێک لەم بابەتەدا نییە." },
-  ka: { title: "წიგნები", short: "წიგნები", intro: "მართლმადიდებლური წიგნები წასაკითხად და ჩამოსატვირთად.", read: "წაკითხვა", download: "ჩამოტვირთვა", empty: "პირველი წიგნები მალე დაემატება.", choose: "აირჩიეთ ენა", shelves: {"ckb": "სორანული", "kmr": "კურმანჯული", "en": "ინგლისური", "ru": "რუსული", "ka": "ქართული"}, topics: "თემები", all: "ყველა თემა", noTopic: "ამ თემაზე წიგნი ჯერ არ არის." },
-  ru: { title: "Книги", short: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся.", choose: "Выберите язык", shelves: {"ckb": "Сорани", "kmr": "Курманджи", "en": "Английский", "ru": "Русский", "ka": "Грузинский"}, topics: "Темы", all: "Все темы", noTopic: "По этой теме книг пока нет." },
-  kmr: { title: "Pirtûk", short: "Pirtûk", intro: "Pirtûkên Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne.", choose: "Zimanekî hilbijêre", shelves: {"ckb": "Soranî", "kmr": "Kurmancî", "en": "Îngilîzî", "ru": "Rûsî", "ka": "Gurcî"}, topics: "Mijar", all: "Hemû mijar", noTopic: "Li ser vê mijarê hê pirtûk tune." },
+  en: { title: "Books", short: "Books", intro: "Orthodox books to read here or keep on your phone.", read: "Read", download: "Download", empty: "The first books are on their way.", choose: "Choose a language", shelves: {"ckb": "Sorani", "kmr": "Kurmanji", "en": "English", "ru": "Russian", "ka": "Georgian"}, topics: "Topics", all: "All topics", noTopic: "No books on this topic yet.", close: "Close", smaller: "Smaller", larger: "Larger" },
+  ckb: { title: "پەڕتووکەکان", short: "پەڕتووک", intro: "پەڕتووکی ئۆرتۆدۆکسی بۆ خوێندنەوە و داگرتن.", read: "خوێندنەوە", download: "داگرتن", empty: "یەکەم پەڕتووکەکان بەم زووانە دادەنرێن.", choose: "زمانێک هەڵبژێرە", shelves: {"ckb": "سۆرانی", "kmr": "کرمانجی", "en": "ئینگلیزی", "ru": "ڕووسی", "ka": "جۆرجی"}, topics: "بابەتەکان", all: "هەموو بابەتەکان", noTopic: "هێشتا هیچ پەڕتووکێک لەم بابەتەدا نییە.", close: "داخستن", smaller: "بچووککردنەوە", larger: "گەورەکردن" },
+  ka: { title: "წიგნები", short: "წიგნები", intro: "მართლმადიდებლური წიგნები წასაკითხად და ჩამოსატვირთად.", read: "წაკითხვა", download: "ჩამოტვირთვა", empty: "პირველი წიგნები მალე დაემატება.", choose: "აირჩიეთ ენა", shelves: {"ckb": "სორანული", "kmr": "კურმანჯული", "en": "ინგლისური", "ru": "რუსული", "ka": "ქართული"}, topics: "თემები", all: "ყველა თემა", noTopic: "ამ თემაზე წიგნი ჯერ არ არის.", close: "დახურვა", smaller: "დაპატარავება", larger: "გადიდება" },
+  ru: { title: "Книги", short: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся.", choose: "Выберите язык", shelves: {"ckb": "Сорани", "kmr": "Курманджи", "en": "Английский", "ru": "Русский", "ka": "Грузинский"}, topics: "Темы", all: "Все темы", noTopic: "По этой теме книг пока нет.", close: "Закрыть", smaller: "Уменьшить", larger: "Увеличить" },
+  kmr: { title: "Pirtûk", short: "Pirtûk", intro: "Pirtûkên Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne.", choose: "Zimanekî hilbijêre", shelves: {"ckb": "Soranî", "kmr": "Kurmancî", "en": "Îngilîzî", "ru": "Rûsî", "ka": "Gurcî"}, topics: "Mijar", all: "Hemû mijar", noTopic: "Li ser vê mijarê hê pirtûk tune.", close: "Bigire", smaller: "Biçûk bike", larger: "Mezin bike" },
 };
 
 // A cloth-bound cover drawn by the page, so every new PDF gets one without artwork of its own.
@@ -30,6 +31,7 @@ export function BooksPage({ language }) {
   const w = booksWords[language] || booksWords.en;
   const [shelf, setShelf] = useState(() => (books.some((book) => book.language === language) ? language : "kmr"));
   const [topic, setTopic] = useState("");
+  const [reading, setReading] = useState(null);
   const onShelf = books.filter((book) => book.language === shelf);
   const shown = onShelf.filter((book) => !topic || book.topics.includes(topic));
   return (
@@ -72,13 +74,13 @@ export function BooksPage({ language }) {
         <ul className="books-grid" key={`${shelf}-${topic}`}>
           {shown.map((book) => (
             <li key={book.id}>
-              <a className="shelf-cover-link" href={book.file} target="_blank" rel="noopener" aria-label={`${w.read}: ${book.title}`}>
+              <button type="button" className="shelf-cover-link" onClick={() => setReading(book)} aria-label={`${w.read}: ${book.title}`}>
                 <BookCover title={book.title} author={book.author} tone={book.cover} language={book.language} image={book.image} />
-              </a>
+              </button>
               <h2 dir="auto" lang={book.language}>{book.title}</h2>
               <p dir="auto" lang={book.language}>{book.author}{book.translator && <small>{book.translator}</small>}</p>
               <div className="book-actions">
-                <a className="book-read" href={book.file} target="_blank" rel="noopener"><BookOpen size={18} />{w.read}</a>
+                <button type="button" className="book-read" onClick={() => setReading(book)}><BookOpen size={18} />{w.read}</button>
                 <a className="book-download" href={book.file} download={`${book.id}.pdf`}>
                   <Download size={18} />{w.download}{book.size && <bdi>{book.size}</bdi>}
                 </a>
@@ -87,6 +89,7 @@ export function BooksPage({ language }) {
           ))}
         </ul>
       )}
+      {reading && <BookReader book={reading} words={w} onClose={() => setReading(null)} />}
     </section>
   );
 }
