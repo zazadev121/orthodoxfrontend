@@ -1,3 +1,4 @@
+import { adminWord } from "./localize.js";
 import React, {
   createContext,
   useCallback,
@@ -74,8 +75,7 @@ export function EditorialProvider({ children }) {
       mergeWords(base, catalog.blocks, prefix, language),
     text: (key, language, fallback = "") => {
       const b = catalog.blocks.find((row) => row.key === key);
-      let value=b?.[`text_${language}`];
-      if (language === "kmr" && !String(value || "").trim()) value = undefined;
+      const value=adminWord(language, b?.[`text_${language}`], fallback);
       if (typeof value==="string" && fallback && /^general\.(?:nav|bottom|footer|synaxarion)/.test(key) && !validLanguageText(value,language)) return fallback;
       return value ?? fallback;
     },

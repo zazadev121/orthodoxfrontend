@@ -132,7 +132,7 @@ export function DailyVerse({ t, language, compact = false }) {
           {t.dailyVerse}
         </span>
         <time dateTime={localDateKey(date)}>
-          {soraniDate || (language === "ka" ? formatDay(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()), "ka", { day: "numeric", month: "long", year: "numeric" }) : date.toLocaleDateString(
+          {soraniDate || (language === "ka" || language === "kmr" ? formatDay(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()), language, { day: "numeric", month: "long", year: "numeric" }) : date.toLocaleDateString(
             language === "ka" ? "ka-GE" : language === "ru" ? "ru-RU" : language === "en" ? "en-GB" : language === "ckb" ? "ckb" : "ku",
             { day: "numeric", month: "long", year: "numeric" },
           ))}

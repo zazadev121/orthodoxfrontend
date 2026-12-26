@@ -1,4 +1,4 @@
-import { translated } from "./localize.js";
+import { adminWord, translated } from "./localize.js";
 import { localizedSaintName, validLanguageText } from "./localized-saint-names.js";
 import { russianSaintNames, russianSaintSummaries } from "./russian-copy.js";
 // Exact legacy-name corrections; subsequent owner edits take precedence.
@@ -79,9 +79,8 @@ export function mergeWords(base, blocks, prefix, language) {
         ]),
       );
     const row = index.get(path);
-    let translated=row?.[`text_${language}`];
-    if (language === "kmr" && !String(translated || "").trim()) translated = undefined;
-    return typeof value==="string" && value && typeof translated==="string" && translated && !validLanguageText(translated,language) && validLanguageText(value,language) ? value : translated ?? value;
+    const stored=adminWord(language, row?.[`text_${language}`], value);
+    return typeof value==="string" && value && typeof stored==="string" && stored && !validLanguageText(stored,language) && validLanguageText(value,language) ? value : stored ?? value;
   }
   return walk(base, prefix);
 }

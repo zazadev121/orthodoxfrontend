@@ -32,3 +32,15 @@ export function localize(table) {
   if (table.ru) table.ru = translated(table.en, "ru", table.ru);
   return table;
 }
+
+let known;
+// True when the text is one of the repository's own Kurmanji translations.
+export function isKurmanjiTranslation(value) {
+  known ??= new Set([...Object.values(documentRows).map(row => row[column.kmr]), ...extra.values()].filter(Boolean));
+  return known.has(value);
+}
+
+// The admin panel still holds older Kurmanji (and English copies), so for Kurmanji
+// the newer translation wins. Admin text is used only where the site has none.
+export const adminWord = (language, stored, ours) =>
+  language === "kmr" && (!String(stored ?? "").trim() || isKurmanjiTranslation(ours)) ? undefined : stored;
