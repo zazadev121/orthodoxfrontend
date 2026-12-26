@@ -57,8 +57,8 @@ export function BooksPage({ language }) {
               <a className="shelf-cover-link" href={book.file} target="_blank" rel="noopener" aria-label={`${w.read}: ${book.title}`}>
                 <BookCover title={book.title} author={book.author} tone={book.cover} language={book.language} image={book.image} />
               </a>
-              <h2 dir="auto">{book.title}</h2>
-              <p dir="auto">{book.author}{book.translator && <small>{book.translator}</small>}</p>
+              <h2 dir="auto" lang={book.language}>{book.title}</h2>
+              <p dir="auto" lang={book.language}>{book.author}{book.translator && <small>{book.translator}</small>}</p>
               <div className="book-actions">
                 <a className="book-read" href={book.file} target="_blank" rel="noopener"><BookOpen size={18} />{w.read}</a>
                 <a className="book-download" href={book.file} download={`${book.id}.pdf`}>
