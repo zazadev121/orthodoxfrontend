@@ -49,5 +49,5 @@
 .books-topics button:disabled { opacity: .38; cursor: default; }
 .books-topics button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .books-topics bdi { font-size: .7rem; opacity: .75; }
-html #root main .books-topics h2 { font-size: .9rem; }
-@media (max-width: 340px) { html[lang="ka"] #root .header .brand { min-width: 0; gap: 4px; } html[lang="ka"] #root .header .brand span { font-size: .64rem; } html[lang="ka"] #root .header .brand img { width: 26px; height: 26px; } }
+html[lang] #root main .books-topics h2 { font-size: .9rem !important; }
+@media (max-width: 340px) { html[lang="ka"] #root header .brand { min-width: 0 !important; gap: 4px !important; } html[lang="ka"] #root header .brand * { font-size: .62rem !important; overflow-wrap: anywhere; } html[lang="ka"] #root header .brand img { width: 24px !important; height: 24px !important; } }
