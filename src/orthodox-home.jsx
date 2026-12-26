@@ -307,7 +307,7 @@ export function OrthodoxHome({ t, language, journey, onEditJourney }) {
         </section>
       )}
       <nav className="home-doors" aria-label={t.home}>
-        {[["/bible/", BookOpen, t.bible], ["/saints/", Church, w.saints], ["/prayers/", Heart, t.prayers], ["/doctrine/", ScrollText, ew.doctrineTitle || w.teaching], ["/books/", Library, (booksWords[language] || booksWords.en).title]].map(([href, Icon, label]) => (
+        {[["/bible/", BookOpen, t.bible], ["/books/", Library, (booksWords[language] || booksWords.en).title], ["/saints/", Church, w.saints], ["/prayers/", Heart, t.prayers], ["/doctrine/", ScrollText, ew.doctrineTitle || w.teaching]].map(([href, Icon, label]) => (
           <a href={href} key={href}><span className="home-door-icon"><Icon size={26} /></span><strong>{label}</strong></a>
         ))}
       </nav>
@@ -495,7 +495,7 @@ export function OrthodoxStudy({ language, page, route }) {
         ← {language === "ru" ? "Главная" : language === "ka" ? "მთავარი" : language === "ckb" ? "سەرەکی" : "Home"}
       </a>
       <header className="heritage-heading">
-        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "მართლმადიდებლური სარწმუნოება და ცხოვრება" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
+        <span className="eyebrow">{language === "ru" ? "ПРАВОСЛАВНАЯ ВЕРА И ЖИЗНЬ" : language === "ka" ? "მართლმადიდებლური სარწმუნოება და ცხოვრება" : language === "ckb" ? "باوەڕ و ژیانی ئۆرتۆدۆکسی ڕۆژهەڵات" : "EASTERN ORTHODOX FAITH & LIFE"}</span>
         <h1>
           {
             w[
@@ -525,7 +525,7 @@ export function OrthodoxStudy({ language, page, route }) {
           <h2>
             {language === "ckb"
               ? "سەرچاوە و بەرپرسیارێتی"
-              : language === "ka" ? "წყაროები და სარედაქციო პასუხისმგებლობა" : "Sources and editorial care"}
+              : language === "ka" ? "წყაროები და სარედაქციო პასუხისმგებლობა" : language === "ru" ? "Источники и редакционная ответственность" : "Sources and editorial care"}
           </h2>
           <p>{w.aboutPolicy}</p>
           <div className="about-actions">
@@ -533,7 +533,7 @@ export function OrthodoxStudy({ language, page, route }) {
               {w.sources}
             </a>
             <a className="button secondary" href="#appearance">
-              {language === "ka" ? "შრიფტები და გარეგნობა" : language === "ckb" ? "فۆنت و ڕەنگ" : "Fonts and appearance"}
+              {language === "ka" ? "შრიფტები და გარეგნობა" : language === "ckb" ? "فۆنت و ڕەنگ" : language === "ru" ? "Шрифты и оформление" : "Fonts and appearance"}
             </a>
           </div>
           <a href="/saints/" className="text-link">

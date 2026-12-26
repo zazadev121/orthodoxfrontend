@@ -11,6 +11,7 @@ import { createRoot } from "react-dom/client";
 import { changePage } from "./page-transition.js";
 import {
   BookOpen,
+  BookCopy,
   Church,
   MessageCircle,
   Library,
@@ -215,6 +216,7 @@ function App() {
   const nav = [
     ["home", t.home],
     ["bible", t.bible],
+    ["books", (booksWords[language] || booksWords.en).title],
     ["discover", cms.text("general.navDiscover", language, discoverWords(language).title)],
     [
       "saints",
@@ -230,7 +232,6 @@ function App() {
     ],
     ["doctrine", ew.doctrineTitle],
     ["prayers", t.prayers],
-    ["books", (booksWords[language] || booksWords.en).title],
     ["ai", t.ai],
     ...(account.allowed ? [["admin", t.adminPanel]] : []),
   ];
@@ -444,6 +445,7 @@ function App() {
         {[
           ["home", HomeIcon, t.home],
           ["bible", BookOpen, t.bible],
+          ["books", BookCopy, (booksWords[language] || booksWords.en).short],
           ["discover", Library, language==="ru"?"Поиск":language==="en"?"Discover":language==="ka"?"ძიება":cms.text("general.navDiscover", language, discoverWords(language).title)],
           ["saints", Church, cms.text("general.navSaints", language, language === "ckb" ? "پایەپیرۆزان" : language === "ka" ? "წმინდანები" : language === "ru" ? "Святые" : language === "kmr" ? "Pîroz" : "Saints")],
           ["prayers", Heart, t.prayers],

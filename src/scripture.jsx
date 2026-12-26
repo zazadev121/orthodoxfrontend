@@ -1,3 +1,4 @@
+import { formatDay } from "./local-date.js";
 import { swipeDirection } from "./bible-gestures.js";
 import {copyVerseText,verseCopyWords} from "./verse-copy.js";
 import {RecordingPlayer} from "./recording-player.jsx";
@@ -130,10 +131,10 @@ export function DailyVerse({ t, language, compact = false }) {
           {t.dailyVerse}
         </span>
         <time dateTime={localDateKey(date)}>
-          {soraniDate || date.toLocaleDateString(
+          {soraniDate || (language === "ka" ? formatDay(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()), "ka", { day: "numeric", month: "long", year: "numeric" }) : date.toLocaleDateString(
             language === "ka" ? "ka-GE" : language === "ru" ? "ru-RU" : language === "en" ? "en-GB" : language === "ckb" ? "ckb" : "ku",
             { day: "numeric", month: "long", year: "numeric" },
-          )}
+          ))}
         </time>
       </div>
       <blockquote dir={edition.direction} lang={edition.language}>
@@ -530,7 +531,7 @@ export function BibleReader({ t, language }) {
             : t.englishScope}
       </p>
       </div>
-      <nav className="video-chapter-dock" aria-label={t.chapter}><button type="button" disabled={!previous} aria-label={t.previousChapter} onClick={()=>{navigate(previous);window.scrollTo(0,0)}}><ArrowLeft size={18}/></button><button type="button" onClick={()=>{openPassagePicker();if(window.innerWidth>600)window.scrollTo(0,0)}}>{bookName} <bdi>{reading.chapter}</bdi></button><button type="button" disabled={!next} aria-label={t.nextChapter} onClick={()=>{navigate(next);window.scrollTo(0,0)}}><ArrowRight size={18}/></button></nav>
+      <nav className="video-chapter-dock" aria-label={t.chapter}><button type="button" disabled={!previous} aria-label={t.previousChapter} onClick={()=>{navigate(previous);window.scrollTo(0,0)}}><ArrowLeft size={18}/></button><button type="button" onClick={()=>{openPassagePicker();if(window.innerWidth>600)window.scrollTo(0,0)}}><span dir={edition.direction}>{bookName} {reading.chapter}</span></button><button type="button" disabled={!next} aria-label={t.nextChapter} onClick={()=>{navigate(next);window.scrollTo(0,0)}}><ArrowRight size={18}/></button></nav>
     </div>
   );
 }

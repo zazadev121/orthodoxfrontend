@@ -63,3 +63,17 @@
   #root .video-reader .video-chapter-header .reading-passage-panel:not([hidden]) { animation: sheet-up .28s cubic-bezier(.2,.8,.2,1); }
 }
 @keyframes sheet-up { from { opacity: 0; translate: 0 40px; } }
+
+/* Seven destinations on one row: each takes the width its label needs, in every language. */
+#root .bottom-navigation { grid-template-columns: repeat(7, auto); justify-content: space-between; }
+#root .bottom-navigation a span { font-size: clamp(8.5px, 2.4vw, 12px) !important; white-space: nowrap; }
+html[lang="ckb"] #root .bottom-navigation a span { white-space: normal; }
+/* Long theme names and the site name stay inside their boxes. */
+#root .theme-name { min-width: 0; overflow-wrap: anywhere; hyphens: auto; font-size: .8rem; }
+@media (max-width: 420px) { html:is([lang="ka"], [lang="ru"]) #root .header .brand span { font-size: .76rem; line-height: 1.4; } }
+#root :is(h1, h2, h3) { overflow-wrap: break-word; min-width: 0; }
+@media (max-width: 420px) {
+  html[lang="ka"] #root :is(main h1, main h2, .discover-card-content h2) { font-size: 1.3rem; overflow-wrap: anywhere; hyphens: auto; }
+  #root .video-reader .video-edition-select { padding-inline: 8px; gap: 5px; }
+}
+#root .discover-card-content { min-width: 0; }

@@ -4,11 +4,11 @@ import { books, coverTones } from "./books-data.js";
 import "./books.css";
 
 export const booksWords = {
-  en: { title: "Books", intro: "Orthodox books to read here or keep on your phone.", read: "Read", download: "Download", empty: "The first books are on their way." },
-  ckb: { title: "پەڕتووکەکان", intro: "پەڕتووکی ئۆرتۆدۆکسی بۆ خوێندنەوە و داگرتن.", read: "خوێندنەوە", download: "داگرتن", empty: "یەکەم پەڕتووکەکان بەم زووانە دادەنرێن." },
-  ka: { title: "წიგნები", intro: "მართლმადიდებლური წიგნები წასაკითხად და ჩამოსატვირთად.", read: "წაკითხვა", download: "ჩამოტვირთვა", empty: "პირველი წიგნები მალე დაემატება." },
-  ru: { title: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся." },
-  kmr: { title: "Pirtûk", intro: "Pirtûkên Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne." },
+  en: { title: "Books", short: "Books", intro: "Orthodox books to read here or keep on your phone.", read: "Read", download: "Download", empty: "The first books are on their way." },
+  ckb: { title: "پەڕتووکەکان", short: "پەڕتووک", intro: "پەڕتووکی ئۆرتۆدۆکسی بۆ خوێندنەوە و داگرتن.", read: "خوێندنەوە", download: "داگرتن", empty: "یەکەم پەڕتووکەکان بەم زووانە دادەنرێن." },
+  ka: { title: "წიგნები", short: "წიგნები", intro: "მართლმადიდებლური წიგნები წასაკითხად და ჩამოსატვირთად.", read: "წაკითხვა", download: "ჩამოტვირთვა", empty: "პირველი წიგნები მალე დაემატება." },
+  ru: { title: "Книги", short: "Книги", intro: "Православные книги для чтения и скачивания.", read: "Читать", download: "Скачать", empty: "Первые книги скоро появятся." },
+  kmr: { title: "Pirtûk", short: "Pirtûk", intro: "Pirtûkên Ortodoks ji bo xwendin û daxistinê.", read: "Bixwîne", download: "Daxîne", empty: "Pirtûkên pêşîn di rê de ne." },
 };
 
 // A cloth-bound cover drawn by the page, so every new PDF gets one without artwork of its own.

@@ -85,6 +85,14 @@ export function metadataFor(row, field, language) {
   return language === "ka" ? (row?.[`${field}_ka`] || "") : (row?.[field] || "");
 }
 export function localizedError(error, language) {
+  if (/failed to fetch|networkerror|load failed/i.test(error?.message || "")) {
+    const offline = {
+      en: "Could not connect. Check your internet and try again.",
+      ckb: "پەیوەندی نەکرا. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەوە.",
+      ru: "Не удалось подключиться. Проверьте интернет и попробуйте ещё раз.",
+    };
+    if (offline[language]) return offline[language];
+  }
   if (language !== "ka") return error?.message || String(error || "");
   const messages = {
     AUTHOR_NOT_FOUND: "არჩეული ავტორი ვერ მოიძებნა ან არქივშია გადატანილი.",

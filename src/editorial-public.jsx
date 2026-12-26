@@ -1,3 +1,5 @@
+import { synaxarion } from "./synaxarion-label.js";
+import { formatDay } from "./local-date.js";
 import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
 import {RecordingPlayer} from "./recording-player.jsx";
 import { UpcomingSaints, ReadingTools, SectionContents, CopyButton, SaintNeighbours, saintUi, whenLabel } from "./saints-experience.jsx";
@@ -123,7 +125,7 @@ export function AuthorLibrary({ language }) {
     <div className="page heritage-page saints-directory">
       <header className="heritage-heading">
         <span className="eyebrow">
-          {cms.text("general.synaxarionLabel", language, "EASTERN ORTHODOX SYNAXARION")}
+          {cms.text("general.synaxarionLabel", language, synaxarion[language] || synaxarion.en)}
         </span>
         <h1>{w.libraryTitle}</h1>
         <p>{w.libraryIntro}</p>
@@ -449,7 +451,7 @@ export function AuthorProfile({ language, route }) {
             {cms.text(
               "general.synaxarionLabel",
               language,
-              language === "ru" ? "ПРАВОСЛАВНЫЕ ЖИТИЯ СВЯТЫХ" : "EASTERN ORTHODOX SYNAXARION",
+              synaxarion[language] || synaxarion.en,
             )}
           </span>
           <h1>{authorName(a, language)}</h1>
@@ -459,7 +461,7 @@ export function AuthorProfile({ language, route }) {
           {subtitleFor(a, "position", language) && (
             <p>{textFor(a, "position", language)}</p>
           )}
-          {commemoration && <p className="saint-next-feast">{whenLabel(commemoration, language)}: <bdi>{new Intl.DateTimeFormat(language === "ckb" ? "en-GB" : saintUi(language).locale, { timeZone: "UTC", day: "numeric", month: language === "ckb" ? "numeric" : "long", year: "numeric" }).format(commemoration.time)}</bdi></p>}
+          {commemoration && <p className="saint-next-feast">{whenLabel(commemoration, language)}: <bdi>{formatDay(commemoration.time, language, { day: "numeric", month: "long", year: "numeric" })}</bdi></p>}
           <dl className="saint-facts">
             {[
               [w.lifeDates, textFor(a, "life_dates", language)],
