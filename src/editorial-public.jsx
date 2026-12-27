@@ -1,3 +1,4 @@
+import { PrayerHero, PrayerHub, RuleToggle } from "./prayer-experience.jsx";
 import { synaxarion } from "./synaxarion-label.js";
 import { formatDay } from "./local-date.js";
 import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
@@ -768,16 +769,15 @@ export function PrayerFeed({ language, t }) {
         }),
     ),
     data = resource.data;
+  // The full list, unfiltered, so searching never empties the rule above it.
+  const everything = useEditorialResource("/prayers?limit=100&page=1");
+  const own = (everything.data?.prayers || [])
+    .map((p) => ({ id: p.id, title: textFor(p, "title", language), text: textFor(p, "text", language), when: /morning/i.test(p.title_en || "") ? "morning" : /evening|sleep|night/i.test(p.title_en || "") ? "evening" : "" }))
+    .filter((p) => p.title && p.text);
   return (
-    <div className="page">
-      <header className="heritage-heading">
-        <h1>{t.prayersTitle}</h1>
-        <p>{t.prayersIntro}</p>
-      </header>
-      <p className="public-prayers-note">{t.prayersPublic}</p>
-      <aside className="prayer-translation-note">
-        <p>{t.prayerTranslationNote}</p>
-      </aside>
+    <div className="page prayers-page">
+      <PrayerHero title={t.prayersTitle} language={language} />
+      <PrayerHub language={language} prayers={own} />
       <label className="search editorial-search">
         <Search size={18} />
         <input
@@ -822,6 +822,7 @@ export function PrayerFeed({ language, t }) {
             </p>
             {language === "ka" && p.review_note_ka && <p className="editorial-review-note" role="note">{p.review_note_ka}</p>}
             {textFor(p, "text", language) && <CopyButton language={language} text={`${textFor(p, "title", language)}\n\n${textFor(p, "text", language)}`} />}
+            {textFor(p, "text", language) && <RuleToggle id={p.id} language={language} />}
             <details className="source-disclosure"><summary>{w.source}</summary>
             {p.source_url ? (
               <a
@@ -843,6 +844,10 @@ export function PrayerFeed({ language, t }) {
       ) : (
         !data?.prayers?.length && <p>{w.empty}</p>
       )}
+      <p className="public-prayers-note">{t.prayersPublic}</p>
+      <aside className="prayer-translation-note">
+        <p>{t.prayerTranslationNote}</p>
+      </aside>
       {(data?.total || 0) > 100 && (
         <div className="editorial-pagination">
           <button disabled={page === 1} onClick={() => setPage((p) => p - 1)}>

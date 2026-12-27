@@ -1,0 +1,39 @@
+.prayers-page { max-width: 720px; margin-inline: auto; color: var(--text); }
+.prayer-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 470px; display: flex; align-items: flex-end; border-radius: 28px; background: #171310; color: #fff; margin-bottom: 30px; }
+.prayer-hero img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.prayer-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,transparent 34%,rgba(12,10,9,.78) 68%,rgba(12,10,9,.97) 100%); }
+.prayer-hero > div { padding: 26px 24px; }
+#root .prayer-hero h1 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 600; color: #e8c678; line-height: 1.6; }
+#root .prayer-hero blockquote { margin: 0; padding: 0; border: 0; font-size: clamp(2rem,8vw,3rem); font-weight: 700; line-height: 1.35; color: #fff; text-wrap: balance; }
+.prayer-hero cite { display: block; margin-top: 10px; font-style: normal; font-size: .85rem; color: #d8d2c6; }
+.prayer-hub > section { margin-bottom: 34px; }
+#root .prayer-hub h2 { font-size: 1.45rem; line-height: 1.5; margin: 0 0 8px; }
+.prayer-hub p { color: var(--muted); line-height: 1.8; }
+#root .prayer-hub ol { list-style: none; margin: 14px 0; padding: 0; }
+.prayer-rule li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.prayer-rule li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#root .prayer-rule li button, #root .prayer-names li button { display: grid; place-items: center; width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+#root .prayer-rule li button:disabled { opacity: .3; cursor: default; }
+#root .prayer-main-button { min-height: 48px; padding: 10px 26px; border: 0; border-radius: 999px; background: var(--text); color: var(--paper); font: inherit; font-weight: 700; cursor: pointer; margin-top: 6px; }
+.prayer-rule article { margin-top: 24px; }
+#root .prayer-rule h3 { font-size: 1.15rem; line-height: 1.6; margin: 0; }
+.prayer-rule article p { color: var(--text); font-size: 1.1rem; white-space: pre-line; }
+.prayer-now { display: grid; gap: 12px; }
+.prayer-now-card { border-radius: 22px; border: 1px solid var(--line); background: var(--surface); }
+.prayer-now-card.is-morning { background: linear-gradient(120deg,rgba(201,162,74,.22),transparent 70%),var(--surface); }
+.prayer-now-card.is-evening { background: linear-gradient(120deg,rgba(84,110,170,.24),transparent 70%),var(--surface); }
+#root .prayer-now-card > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 700; text-align: start; cursor: pointer; }
+.prayer-now-card small { display: block; font-size: .78rem; font-weight: 400; color: var(--muted); margin-bottom: 4px; }
+.prayer-now-card > p { margin: 0; padding: 0 20px 20px; color: var(--text); white-space: pre-line; }
+.prayer-names form { display: flex; gap: 8px; }
+#root .prayer-names input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; }
+#root .prayer-names form button { min-height: 48px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+#root .prayer-names ul { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.prayer-names li { display: flex; align-items: center; gap: 8px; padding-inline-start: 14px; border: 1px solid var(--line); border-radius: 999px; }
+#root .prayer-names li button { border: 0; background: transparent; }
+.prayer-all-title { scroll-margin-top: 90px; }
+#root .rule-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 16px; margin: 6px 0; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+#root .rule-toggle[aria-pressed="true"] { border-color: #c9a24a; color: var(--gold); }
+#root .prayers-page .prayer-list .prayer { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); margin-bottom: 12px; padding-inline: 16px; }
+@media (min-width:700px) { .prayer-hero { min-height: 520px; } .prayer-now { grid-template-columns: 1fr 1fr; align-items: start; } }
+#root .prayers-page .prayer-list .prayer > .text-link { display: flex; width: fit-content; max-width: 100%; margin-block-start: 8px; }

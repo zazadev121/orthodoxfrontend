@@ -5,7 +5,7 @@ import { formatDay } from "./local-date.js";
 
 const copy = {
   en: { title: "Church calendar", next: "Coming feasts", none: "A day of the Church year", old: "Old calendar", note: "Fasting practice varies. Ask your priest." },
-  ckb: { title: "ڕۆژژمێری کڵێسا", next: "جەژنەکانی داهاتوو", none: "ڕۆژێک لە ساڵی کڵێسا", old: "ڕۆژژمێری کۆن", note: "شێوازی ڕۆژووگرتن جیاوازە. لە قەشەکەت بپرسە." },
+  ckb: { title: "ڕۆژژمێری کۆڕ", next: "جەژنەکانی داهاتوو", none: "ڕۆژێک لە ساڵی کۆڕ", old: "ڕۆژژمێری کۆن", note: "شێوازی ڕۆژووگرتن جیاوازە. لە قەشەکەت بپرسە." },
   ka: { title: "საეკლესიო კალენდარი", next: "მომავალი დღესასწაულები", none: "საეკლესიო წლის დღე", old: "ძველი სტილით", note: "მარხვის წესი განსხვავდება. ჰკითხეთ მოძღვარს." },
   ru: { title: "Церковный календарь", next: "Ближайшие праздники", none: "День церковного года", old: "По старому стилю", note: "Практика поста различается. Спросите священника." },
 };

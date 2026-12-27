@@ -7,7 +7,7 @@ import "./calendar-page.css";
 
 const words = {
   en: { title: "Church calendar", old: "Old calendar", previous: "Previous month", next: "Next month", none: "No great feast", feasts: "Feasts this month", note: "Fasting practice varies. Ask your priest.", legend: "Fast day", feast: "Feast" },
-  ckb: { title: "ڕۆژژمێری کڵێسا", old: "ڕۆژژمێری کۆن", previous: "مانگی پێشوو", next: "مانگی داهاتوو", none: "جەژنی گەورە نییە", feasts: "جەژنەکانی ئەم مانگە", note: "شێوازی ڕۆژووگرتن جیاوازە. لە قەشەکەت بپرسە.", legend: "ڕۆژی ڕۆژوو", feast: "جەژن" },
+  ckb: { title: "ڕۆژژمێری کۆڕ", old: "ڕۆژژمێری کۆن", previous: "مانگی پێشوو", next: "مانگی داهاتوو", none: "جەژنی گەورە نییە", feasts: "جەژنەکانی ئەم مانگە", note: "شێوازی ڕۆژووگرتن جیاوازە. لە قەشەکەت بپرسە.", legend: "ڕۆژی ڕۆژوو", feast: "جەژن" },
   ka: { title: "საეკლესიო კალენდარი", old: "ძველი სტილით", previous: "წინა თვე", next: "შემდეგი თვე", none: "დიდი დღესასწაული არ არის", feasts: "ამ თვის დღესასწაულები", note: "მარხვის წესი განსხვავდება. ჰკითხეთ მოძღვარს.", legend: "მარხვის დღე", feast: "დღესასწაული" },
   ru: { title: "Церковный календарь", old: "По старому стилю", previous: "Предыдущий месяц", next: "Следующий месяц", none: "Великого праздника нет", feasts: "Праздники этого месяца", note: "Практика поста различается. Спросите священника.", legend: "Постный день", feast: "Праздник" },
   kmr: { title: "Salnameya Kilîseyê", old: "Salnameya kevn", previous: "Meha berê", next: "Meha pêş", none: "Cejna mezin tune", feasts: "Cejnên vê mehê", note: "Rêbaza rojîyê cuda ye. Ji keşîşê xwe bipirse.", legend: "Roja rojîyê", feast: "Cejn" },

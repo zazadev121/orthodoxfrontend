@@ -1,3 +1,4 @@
+import { PrayerHero, PrayerHub, RuleToggle } from "./prayer-experience.jsx";
 import { localize } from "./localize.js";
 import { RussianPrayerBook } from "./russian-prayer-book.jsx";
 import { JourneyWelcome, journeyWords } from "./journey.jsx";
@@ -766,14 +767,13 @@ function Prayers({ t, language }) {
         .toLocaleLowerCase()
         .includes(search.toLocaleLowerCase()),
   );
+  const own = items
+    .map((p) => ({ id: p.id, title: p[`title_${language}`] || p.title_kmr, text: p[`text_${language}`], when: /morning/i.test(p.title_en || "") ? "morning" : /evening|sleep|night/i.test(p.title_en || "") ? "evening" : "" }))
+    .filter((p) => p.title && p.text);
   return (
-    <div className="page">
-      <PageHead icon={Heart} title={t.prayersTitle} intro={t.prayersIntro} />
-      <p className="public-prayers-note">{t.prayersPublic}</p>
-      <aside className="notice prayer-translation-note">
-        <ShieldCheck size={20} />
-        <p>{t.prayerTranslationNote}</p>
-      </aside>
+    <div className="page prayers-page">
+      <PrayerHero title={t.prayersTitle} language={language} />
+      <PrayerHub language={language} prayers={own} />
       <div className="filters">
         <label className="search">
           <Search size={19} />
@@ -826,6 +826,7 @@ function Prayers({ t, language }) {
                   t.missingEnglish ||
                   copy.en.missingEnglish}
               </p>
+              {p[`text_${language}`] && <RuleToggle id={p.id} language={language} />}
               <a
                 className="text-link"
                 href={p.source_url}
@@ -839,6 +840,11 @@ function Prayers({ t, language }) {
           ))}
         </div>
       )}
+      <p className="public-prayers-note">{t.prayersPublic}</p>
+      <aside className="notice prayer-translation-note">
+        <ShieldCheck size={20} />
+        <p>{t.prayerTranslationNote}</p>
+      </aside>
     </div>
   );
 }
