@@ -31,8 +31,13 @@ export function BookCover({ title, author, tone = "wine", language, image }) {
 
 export function BooksPage({ language }) {
   const w = booksWords[language] || booksWords.en;
-  const [shelf, setShelf] = useState(() => (books.some((book) => book.language === language) ? language : "kmr"));
-  const [topic, setTopic] = useState("");
+  // A subject tapped on Discover arrives as #books?topic=…; open a shelf that has it.
+  const [asked] = useState(() => new URLSearchParams(window.location.hash.split("?")[1]).get("topic") || "");
+  const [shelf, setShelf] = useState(() => {
+    const has = (id) => books.some((book) => book.language === id && (!asked || book.topics.includes(asked)));
+    return [language, "kmr", "ckb"].find(has) || "kmr";
+  });
+  const [topic, setTopic] = useState(asked);
   const [reading, setReading] = useState(null);
   const onShelf = books.filter((book) => book.language === shelf);
   const shown = onShelf.filter((book) => !topic || book.topics.includes(topic));

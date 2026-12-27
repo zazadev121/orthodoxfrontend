@@ -46,6 +46,7 @@ import { initialReaderFont, readerFontFor } from "./reader-fonts.js";
 import { DailyVerse, BibleReader } from "./scripture.jsx";
 import { OrthodoxHome, OrthodoxStudy } from "./orthodox-home.jsx";
 import { Saints, SaintProfile } from "./saints.jsx";
+import CalendarPage from "./calendar-page.jsx";
 import "./style.css";
 import "./reader-fonts.css";
 import "./heritage.css";
@@ -379,6 +380,8 @@ function App() {
           <OrthodoxHome t={t} language={language} journey={journey} onEditJourney={()=>setJourneyOpen(true)} />
         ) : page === "books" ? (
           <BooksPage language={language} />
+        ) : page === "calendar" ? (
+          <CalendarPage language={language} />
         ) : page === "discover" ? (
           <DiscoverPage language={language} />
         ) : page === "reading" ? (

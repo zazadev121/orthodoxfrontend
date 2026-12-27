@@ -73,3 +73,10 @@ html[lang=en] .today-home :is(.today-next h2,.today-prayer summary span,.today-s
  #root .bottom-navigation a svg { flex:none; width:21px; height:21px; }
  #root .bottom-navigation a span { display:block; width:100%; min-width:0; max-width:100%; font-size:clamp(9px,2.45vw,12px) !important; line-height:1.25 !important; white-space:normal; overflow-wrap:anywhere; text-align:center; letter-spacing:0; unicode-bidi:isolate; }
 }
+
+/* The day's saint: the icon fills one side of the card and fades into it. */
+#root a.today-saint-card { position: relative; overflow: hidden; isolation: isolate; min-height: 210px; }
+#root .today-saint-card .today-saint-art { display: block; background: none; position: absolute; z-index: -1; inset-block: 0; inset-inline-end: 0; inset-inline-start: auto; width: 50%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; -webkit-mask-image: linear-gradient(90deg,transparent,#000 55%); mask-image: linear-gradient(90deg,transparent,#000 55%); }
+[dir="rtl"] #root .today-saint-card .today-saint-art, #root [dir="rtl"] .today-saint-card .today-saint-art { -webkit-mask-image: linear-gradient(270deg,transparent,#000 55%); mask-image: linear-gradient(270deg,transparent,#000 55%); }
+#root .today-saint-card .today-saint-art img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 50% 14%; border: 0; border-radius: 0; }
+#root .today-saint-card .today-saint-copy { width: 62%; min-width: 0; }

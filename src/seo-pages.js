@@ -11,6 +11,7 @@ export const pages = {
   history: ["Eastern Orthodox Church History", "Explore the history and heritage of Eastern Orthodox Christianity."],
   about: ["About Eastern Orthodoxy in Kurdistan", "Learn about the Eastern Orthodoxy in Kurdistan educational project and its resources."],
   reading: ["Eastern Orthodox Reading Library", "Discover Eastern Orthodox Christian reading resources and writings."],
+  calendar: ["Eastern Orthodox Church Calendar", "Feasts and fasts of the Eastern Orthodox Church year on the old calendar."],
   books: ["Eastern Orthodox Christian Books", "Read and download Eastern Orthodox Christian books."],
   sources: ["Eastern Orthodox Christian Sources", "Explore source references for Eastern Orthodox Christian learning."]
 };
