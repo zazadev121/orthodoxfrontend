@@ -9,6 +9,7 @@
 .book-actions a, .book-actions button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 14px; border: 1px solid var(--gold); text-decoration: none; font-weight: 600; font-size: .92rem; }
 .book-actions a:active, .book-actions button:active { transform: scale(.96); }
 .book-actions .book-read { background: var(--gold); color: var(--on-gold, #211706); }
+.book-actions .book-listen { background: #5c1a24; color: #f6e2ae; font-family: inherit; cursor: pointer; }
 .book-actions .book-download { color: var(--text); border-color: var(--line); background: var(--surface); }
 .book-download bdi { font-size: .72rem; font-weight: 400; color: var(--muted); }
 

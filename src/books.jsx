@@ -1,9 +1,10 @@
 import { localize } from "./localize.js";
 import React, { useState } from "react";
-import { BookOpen, Download } from "lucide-react";
+import { BookOpen, Download, Headphones } from "lucide-react";
 import { books, coverTones, shelves } from "./books-data.js";
 import { topics } from "./book-topics.js";
 import { BookReader } from "./book-reader.jsx";
+import { AudioReader, audioWords } from "./audio-reader.jsx";
 import "./books.css";
 
 export const booksWords = {
@@ -39,6 +40,8 @@ export function BooksPage({ language }) {
   });
   const [topic, setTopic] = useState(asked);
   const [reading, setReading] = useState(null);
+  const [listening, setListening] = useState(null);
+  const listen = (audioWords[language] || audioWords.en).listen;
   const onShelf = books.filter((book) => book.language === shelf);
   const shown = onShelf.filter((book) => !topic || book.topics.includes(topic));
   return (
@@ -87,6 +90,7 @@ export function BooksPage({ language }) {
               <h2 dir="auto" lang={book.language}>{book.title}</h2>
               <p dir="auto" lang={book.language}>{book.author}{book.translator && <small>{book.translator}</small>}</p>
               <div className="book-actions">
+                {book.audio && <button type="button" className="book-listen" onClick={() => setListening(book)}><Headphones size={18} />{listen}</button>}
                 <button type="button" className="book-read" onClick={() => setReading(book)}><BookOpen size={18} />{w.read}</button>
                 <a className="book-download" href={book.file} download={`${book.id}.pdf`}>
                   <Download size={18} />{w.download}{book.size && <bdi>{book.size}</bdi>}
@@ -97,6 +101,7 @@ export function BooksPage({ language }) {
         </ul>
       )}
       {reading && <BookReader book={reading} words={w} onClose={() => setReading(null)} />}
+      {listening && <AudioReader book={listening} language={language} onClose={() => setListening(null)} />}
     </section>
   );
 }
