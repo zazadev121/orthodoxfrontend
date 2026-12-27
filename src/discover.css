@@ -193,4 +193,4 @@ html[data-page="discover"] #root .discover-card p { line-height: 1.5; }
 }
 /* A card alone in its group takes the full width. */
 .discover-group > .discover-categories > .discover-card:only-child { grid-column: 1 / -1; }
-.discover-group:last-of-type:not(:first-of-type) { margin-top: 14px; }
+.discover-group:last-of-type:not(:first-of-type) { margin-top: 34px; }
