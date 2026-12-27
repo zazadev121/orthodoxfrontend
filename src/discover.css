@@ -191,3 +191,6 @@ html[data-page="discover"] #root .discover-card p { line-height: 1.5; }
   #root .discover-card p { font-size: .86rem; }
   #root .discover-subjects { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+/* A card alone in its group takes the full width. */
+.discover-group > .discover-categories > .discover-card:only-child { grid-column: 1 / -1; }
+.discover-group:last-of-type:not(:first-of-type) { margin-top: 14px; }

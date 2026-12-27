@@ -217,6 +217,35 @@ for (const [language, words] of Object.entries(extraWords)) {
   // Russian comes from a shared table, so copy it before adding to it.
   discoverTranslations[language] = { ...discoverTranslations[language], ...words };
 }
+for (const [language, words] of Object.entries({
+  "en": {
+    "groupRead": "Read",
+    "groupLearn": "Learn the faith",
+    "groupLife": "Life of the Church"
+  },
+  "ckb": {
+    "groupRead": "خوێندنەوە",
+    "groupLearn": "فێربوونی باوەڕ",
+    "groupLife": "ژیانی کڵێسا"
+  },
+  "ka": {
+    "groupRead": "საკითხავი",
+    "groupLearn": "შეისწავლეთ რწმენა",
+    "groupLife": "ეკლესიის ცხოვრება"
+  },
+  "ru": {
+    "groupRead": "Чтение",
+    "groupLearn": "Изучение веры",
+    "groupLife": "Жизнь Церкви"
+  },
+  "kmr": {
+    "groupRead": "Xwendin",
+    "groupLearn": "Bawerîyê hîn bibe",
+    "groupLife": "Jîyana Kilîseyê"
+  }
+})) {
+  discoverTranslations[language] = { ...discoverTranslations[language], ...words };
+}
 localize(discoverTranslations);
 
 export function discoverWords(language) {
@@ -239,6 +268,15 @@ export const discoverCategories = [
   { id: "reading", href: "#reading", image: "/icons/ephrem.webp", aliases: "reading writings literature خوێندنەوە საკითხავი" },
   { id: "history", href: "#history", image: icon("george-greatmartyr"), aliases: "orthodox history heritage church مێژوو ისტორია" },
   { id: "sources", href: "#sources", image: icon("mark"), aliases: "sources references سەرچاوە წყაროები" },
+];
+
+// The cards in the order they are shown, under plain headings.
+const discoverGroups = [
+  { ids: ["start"] },
+  { title: "groupRead", ids: ["bible", "books", "reading", "fathers"] },
+  { title: "groupLearn", ids: ["theology", "councils", "history"] },
+  { title: "groupLife", ids: ["saints", "calendar", "prayers"] },
+  { ids: ["sources"] },
 ];
 
 const subjectIcons = {
@@ -277,17 +315,24 @@ export function DiscoverPage({ language, hideHeading = false }) {
         <Search size={22} aria-hidden="true" />
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={w.search} aria-label={w.search} autoComplete="off" />
       </label>
-      <div className="discover-categories">
-        {matches.map((card, index) => (
-          <a className={`discover-card discover-card-${card.id}`} key={card.id} href={card.href}>
-            <img src={cms.text(`discover.images.${card.id}`, language, card.image)} alt="" aria-hidden="true" loading={index < 3 ? "eager" : "lazy"} decoding="async" />
-            <div className="discover-card-content">
-              <h2>{w[card.id]}{counts[card.id] > 0 && <bdi className="discover-count">{counts[card.id]}</bdi>}</h2>
-              <p>{w[`${card.id}Description`]}</p>
-            </div>
-          </a>
-        ))}
-      </div>
+      {discoverGroups.map((group) => {
+        const cards = group.ids.map((id) => matches.find((card) => card.id === id)).filter(Boolean);
+        if (!cards.length) return null;
+        return <section className="discover-group" key={group.ids[0]}>
+          {group.title && <div className="discover-rail-head"><h2>{w[group.title]}</h2></div>}
+          <div className="discover-categories">
+            {cards.map((card) => (
+              <a className={`discover-card discover-card-${card.id}`} key={card.id} href={card.href}>
+                <img src={cms.text(`discover.images.${card.id}`, language, card.image)} alt="" aria-hidden="true" loading={card.id === "start" || card.id === "bible" ? "eager" : "lazy"} decoding="async" />
+                <div className="discover-card-content">
+                  <h2>{w[card.id]}{counts[card.id] > 0 && <bdi className="discover-count">{counts[card.id]}</bdi>}</h2>
+                  <p>{w[`${card.id}Description`]}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>;
+      })}
       {!matches.length && <p className="discover-empty" role="status">{w.empty}</p>}
 
       {!key && <>
