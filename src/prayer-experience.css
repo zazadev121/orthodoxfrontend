@@ -37,3 +37,10 @@
 #root .prayers-page .prayer-list .prayer { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); margin-bottom: 12px; padding-inline: 16px; }
 @media (min-width:700px) { .prayer-hero { min-height: 520px; } .prayer-now { grid-template-columns: 1fr 1fr; align-items: start; } }
 #root .prayers-page .prayer-list .prayer > .text-link { display: flex; width: fit-content; max-width: 100%; margin-block-start: 8px; }
+.prayer-book { display: grid; gap: 12px; }
+.prayer-now-card.is-meals { background: var(--surface); }
+.prayer-sequence { padding: 0 20px 20px; }
+.prayer-sequence article { padding-block: 18px; border-top: 1px solid var(--line); }
+#root .prayer-sequence h3 { font-size: 1rem; line-height: 1.6; margin: 0 0 8px; color: var(--gold); }
+.prayer-sequence article p { color: var(--text); font-size: 1.12rem; line-height: 2; white-space: pre-line; margin: 0 0 8px; }
+.prayer-sequence small { display: block; color: var(--muted); line-height: 1.7; }
