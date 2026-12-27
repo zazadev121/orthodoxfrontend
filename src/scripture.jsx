@@ -1,4 +1,6 @@
 import { localize } from "./localize.js";
+import { forgetPlace, keepPlace, readPlace } from "./resume-place.js";
+import { WelcomeBack } from "./welcome-back.jsx";
 import { formatDay } from "./local-date.js";
 import { swipeDirection } from "./bible-gestures.js";
 import {copyVerseText,verseCopyWords} from "./verse-copy.js";
@@ -206,10 +208,18 @@ localize(highlightWords);
 function readHighlights() {
   try { const saved=JSON.parse(localStorage.getItem(highlightStorageKey)||"{}"); return saved && typeof saved==="object" && !Array.isArray(saved)?saved:{}; } catch { return {}; }
 }
+const positionKey = language => ["ka","ru"].includes(language) ? `scripture-position:${language}` : "scripture-position";
 export function BibleReader({ t, language }) {
   const cms = useEditorial(),
     w = useEditorialWords(language);
   const [reading, setReading] = useState(() => readingFromLocation(language));
+  // Read before this visit writes anything: is the reader opening where the last one ended?
+  const [keptHere] = useState(() => {
+    try {
+      const kept = JSON.parse(localStorage.getItem(positionKey(language)));
+      return !!kept && kept.translation === reading.translation && kept.book === reading.book && kept.chapter === reading.chapter && (kept.verse > 1 || readPlace()?.type === "bible");
+    } catch { return false; }
+  });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -317,16 +327,37 @@ export function BibleReader({ t, language }) {
   }, [reading.translation, reading.book, reading.chapter, attempt]);
   useEffect(() => {
     if (!loading && reading.verse && result) {
-      const timer = setTimeout(
-        () =>
-          document
-            .getElementById(`scripture-verse-${reading.verse}`)
-            ?.scrollIntoView({ block: "center" }),
-        0,
-      );
-      return () => clearTimeout(timer);
+      let live = true;
+      const show = () => live && document.getElementById(`scripture-verse-${reading.verse}`)?.scrollIntoView({ block: "center" });
+      const timer = setTimeout(show, 0);
+      // Kurdish and Georgian fonts arrive late and move the verses; settle on the verse again.
+      document.fonts?.ready.then(() => requestAnimationFrame(show));
+      return () => { live = false; clearTimeout(timer); };
     }
   }, [loading, reading.verse, result]);
+  useEffect(() => () => forgetPlace("bible"), []);
+  useEffect(() => { keepPlace({ type: "bible", reading }); }, [reading]);
+  // The verse in the middle of the screen is the place, without the reader having to tap it.
+  useEffect(() => {
+    if (loading || !result) return;
+    let timer;
+    const note = () => {
+      const middle = window.innerHeight / 2;
+      let verse;
+      for (const node of document.querySelectorAll('[id^="scripture-verse-"]')) {
+        if (node.getBoundingClientRect().top > middle) break;
+        verse = Number(node.id.slice("scripture-verse-".length));
+      }
+      const { verse: _, ...chapter } = reading;
+      const spot = window.scrollY > 40 && verse > 1 ? { ...chapter, verse } : chapter;
+      try { localStorage.setItem(positionKey(language), JSON.stringify(spot)); } catch {}
+      keepPlace({ type: "bible", reading: spot });
+      history.replaceState(history.state, "", readingHref(spot));
+    };
+    const later = () => { clearTimeout(timer); timer = setTimeout(note, 250); };
+    window.addEventListener("scroll", later, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener("scroll", later); };
+  }, [loading, result, reading, language]);
   function navigate(next) {
     const safe = normalizeReading(next, language);
     setReading(safe);
@@ -369,6 +400,7 @@ export function BibleReader({ t, language }) {
     );
   return (
     <div className="page bible-reader-page video-reader">
+      <WelcomeBack language={language} returning={keptHere && !loading && !error} onStart={() => window.scrollTo(0, 0)} />
       <div className="video-reader-top">
         <a href="#home" className="video-round-button" aria-label={t.home||"Home"}><ArrowLeft size={19}/></a>
         <div className="video-reader-menu"><button type="button" className="video-round-button" aria-label={videoWords[3]} aria-expanded={readerMenu} onClick={()=>setReaderMenu(v=>!v)}>···</button>

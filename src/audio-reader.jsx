@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronsLeft, ChevronsRight, LocateFixed, Moon, Pause, Play, RotateCcw, RotateCw, Settings2, X } from "lucide-react";
 import { localize } from "./localize.js";
+import { forgetPlace, keepPlace } from "./resume-place.js";
+import { WelcomeBack } from "./welcome-back.jsx";
 import "./audio-reader.css";
 
 export const audioWords = {
@@ -80,10 +82,12 @@ export function AudioReader({ book, language, onClose }) {
     return low;
   }, [sentences, time, prefs.offset]);
 
+  useEffect(() => { keepPlace({ type: "audio", book: book.id }); }, [book.id]);
+
   // The phone's back button closes the book instead of leaving the Books page.
   useEffect(() => {
     if (!window.history.state?.book) window.history.pushState({ book: book.id }, "");
-    const back = () => close.current();
+    const back = () => { forgetPlace("audio"); close.current(); };
     const key = (event) => {
       setCalm(false);
       if (event.key === "Escape") window.history.back();
@@ -263,6 +267,8 @@ export function AudioReader({ book, language, onClose }) {
           <button type="button" aria-label={w.next} onClick={() => step(1)}><ChevronsRight size={22} /></button>
         </div>
       </div>
+      <WelcomeBack language={language} listening returning={!!text && resumeAt.current > 10}
+        onResume={() => { setFollow(true); if (audio.current?.paused) toggle(); }} onStart={() => seek(0)} />
     </div>,
     document.body,
   );

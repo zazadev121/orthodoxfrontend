@@ -5,6 +5,7 @@ import { books, coverTones, shelves } from "./books-data.js";
 import { topics } from "./book-topics.js";
 import { BookReader } from "./book-reader.jsx";
 import { AudioReader, audioWords } from "./audio-reader.jsx";
+import { readPlace } from "./resume-place.js";
 import "./books.css";
 
 export const booksWords = {
@@ -34,13 +35,20 @@ export function BooksPage({ language }) {
   const w = booksWords[language] || booksWords.en;
   // A subject tapped on Discover arrives as #books?topic=…; open a shelf that has it.
   const [asked] = useState(() => new URLSearchParams(window.location.hash.split("?")[1]).get("topic") || "");
+  // A book left open when the site was closed opens again.
+  const [left] = useState(() => {
+    const place = readPlace();
+    const book = place && books.find((item) => item.id === place.book);
+    return book ? { type: place.type, book } : null;
+  });
   const [shelf, setShelf] = useState(() => {
+    if (left) return left.book.language;
     const has = (id) => books.some((book) => book.language === id && (!asked || book.topics.includes(asked)));
     return [language, "kmr", "ckb"].find(has) || "kmr";
   });
   const [topic, setTopic] = useState(asked);
-  const [reading, setReading] = useState(null);
-  const [listening, setListening] = useState(null);
+  const [reading, setReading] = useState(left?.type === "book" ? left.book : null);
+  const [listening, setListening] = useState(left?.type === "audio" && left.book.audio ? left.book : null);
   const listen = (audioWords[language] || audioWords.en).listen;
   const onShelf = books.filter((book) => book.language === shelf);
   const shown = onShelf.filter((book) => !topic || book.topics.includes(topic));
@@ -100,7 +108,7 @@ export function BooksPage({ language }) {
           ))}
         </ul>
       )}
-      {reading && <BookReader book={reading} words={w} onClose={() => setReading(null)} />}
+      {reading && <BookReader book={reading} language={language} words={w} onClose={() => setReading(null)} />}
       {listening && <AudioReader book={listening} language={language} onClose={() => setListening(null)} />}
     </section>
   );

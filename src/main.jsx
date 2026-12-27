@@ -9,6 +9,8 @@ import { DiscoverPage, ReadingLibrary, HistoryLibrary, discoverWords } from "./d
 import { localizedError, metadataFor } from "./editorial.js";
 import React, { useEffect, useState } from "react";
 import { publicHref, routeFromLocation, seoTitle } from "./seo-pages.js";
+import { resumeOnOpen } from "./resume-place.js";
+import { readingHref } from "./scripture.js";
 import { createRoot } from "react-dom/client";
 import { changePage } from "./page-transition.js";
 import {
@@ -1155,6 +1157,7 @@ function Admin({ t, language, account }) {
     </div>
   );
 }
+resumeOnOpen(location, history, readingHref);
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <EditorialProvider>

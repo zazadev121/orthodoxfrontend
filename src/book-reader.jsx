@@ -1,10 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Download, X, ZoomIn, ZoomOut } from "lucide-react";
+import { forgetPlace, keepPlace } from "./resume-place.js";
+import { WelcomeBack } from "./welcome-back.jsx";
 
 // Pages are shown as pictures (public/books/pages) because many phone browsers cannot display a PDF.
-export function BookReader({ book, words, onClose }) {
-  const [page, setPage] = useState(1);
+// The page in the middle of the screen and how far down it the reader is.
+function savedSpot(id) {
+  try { const spot = JSON.parse(localStorage.getItem(`book-place:${id}`)); return Number.isFinite(spot?.page) && Number.isFinite(spot?.part) ? spot : null; } catch { return null; }
+}
+
+export function BookReader({ book, language, words, onClose }) {
+  const [saved] = useState(() => savedSpot(book.id));
+  const [page, setPage] = useState(saved?.page || 1);
   const [zoom, setZoom] = useState(1);
   const scroller = useRef(null);
   const close = useRef(onClose);
@@ -13,7 +21,7 @@ export function BookReader({ book, words, onClose }) {
   // The phone's back button closes the book instead of leaving the Books page.
   useEffect(() => {
     if (!window.history.state?.book) window.history.pushState({ book: book.id }, "");
-    const back = () => close.current();
+    const back = () => { forgetPlace("book"); close.current(); };
     const key = (event) => { if (event.key === "Escape") window.history.back(); };
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -27,6 +35,14 @@ export function BookReader({ book, words, onClose }) {
     };
   }, [book.id]);
 
+  // Back to the kept spot. The pictures carry their size, so the pages are already their full height.
+  useEffect(() => {
+    keepPlace({ type: "book", book: book.id });
+    const box = scroller.current;
+    const image = saved && box.querySelectorAll("img")[saved.page - 1];
+    if (image) box.scrollTop += image.getBoundingClientRect().top + saved.part * image.getBoundingClientRect().height - (box.getBoundingClientRect().top + box.clientHeight / 2);
+  }, [book.id]);
+
   const onScroll = () => {
     const box = scroller.current;
     const middle = box.getBoundingClientRect().top + box.clientHeight / 2;
@@ -34,6 +50,12 @@ export function BookReader({ book, words, onClose }) {
     let current = 1;
     images.forEach((image, index) => { if (image.getBoundingClientRect().top <= middle) current = index + 1; });
     setPage(current);
+    const shown = images[current - 1].getBoundingClientRect();
+    const part = Math.min(Math.max((middle - shown.top) / (shown.height || 1), 0), 1);
+    try {
+      if (box.scrollTop < 40) localStorage.removeItem(`book-place:${book.id}`);
+      else localStorage.setItem(`book-place:${book.id}`, JSON.stringify({ page: current, part }));
+    } catch { /* storage may be blocked */ }
   };
 
   const [width, height] = book.pageSize;
@@ -55,6 +77,7 @@ export function BookReader({ book, words, onClose }) {
             width={width} height={height} loading={index < 2 ? "eager" : "lazy"} style={{ "--zoom": zoom }} />
         ))}
       </div>
+      <WelcomeBack language={language} returning={!!saved} onStart={() => scroller.current.scrollTo(0, 0)} />
     </div>,
     document.body,
   );

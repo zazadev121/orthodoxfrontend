@@ -1,0 +1,9 @@
+.welcome-back { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end; justify-content: center; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); background: #0008; }
+.welcome-back > div { width: min(100%, 390px); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 20px 16px; border-radius: 22px; border: 1px solid #d4af61; background: #241912; color: #f3e6c8; text-align: center; box-shadow: 0 24px 60px #0009; }
+.welcome-back img { border-radius: 50%; padding: 5px; background: #f4e8cc; }
+.welcome-back p { margin: 4px 0 8px; font-size: 1.12rem; line-height: 1.9; }
+.welcome-back button { width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid #d4af6166; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.welcome-back .welcome-resume { background: #e8bd5a; border-color: #e8bd5a; color: #211706; font-weight: 700; }
+.welcome-back button:focus-visible { outline: 2px solid #f3e6c8; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .welcome-back > div { animation: welcome-rise .35s ease both; } }
+@keyframes welcome-rise { from { opacity: 0; transform: translateY(24px); } }
