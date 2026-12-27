@@ -1,4 +1,4 @@
-import { localize, translated } from "./localize.js";
+import { localize } from "./localize.js";
 import { saints } from "./saints-data.js";
 import { books } from "./books-data.js";
 import { topics } from "./book-topics.js";
@@ -248,8 +248,13 @@ const subjectIcons = {
 };
 const railFathers = ["chrysostom", "basil", "gregory-theologian", "athanasius", "gregory-nyssa", "ephrem", "maximus", "isaac"];
 const georgianCouncils = ["ნიკეა I", "კონსტანტინოპოლი I", "ეფესო", "ქალკედონი", "კონსტანტინოპოლი II", "კონსტანტინოპოლი III", "ნიკეა II"];
+const localCouncils = {
+  ka: georgianCouncils,
+  ru: ["Никея I", "Константинополь I", "Эфес", "Халкидон", "Константинополь II", "Константинополь III", "Никея II"],
+  kmr: ["Nîkea I", "Konstantînopolîs I", "Efesos", "Kalkêdon", "Konstantînopolîs II", "Konstantînopolîs III", "Nîkea II"],
+};
 const councilName = (council, index, language) =>
-  language === "ckb" ? council.name[1] : language === "ka" ? georgianCouncils[index] : language === "en" ? council.name[0] : translated(council.name[0], language);
+  language === "ckb" ? council.name[1] : localCouncils[language]?.[index] || council.name[0];
 
 function RailHeading({ title, href, more }) {
   return <div className="discover-rail-head"><h2>{title}</h2>{href && <a href={href}>{more}</a>}</div>;
