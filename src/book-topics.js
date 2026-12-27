@@ -2,7 +2,7 @@
 export const topics = [
   { id: "god", en: "God", ckb: "خودا", ka: "ღმერთი", ru: "Бог", kmr: "Xwedê" },
   { id: "trinity", en: "The Holy Trinity", ckb: "سێیانەی پیرۆز", ka: "წმინდა სამება", ru: "Святая Троица", kmr: "Sisêtîya Pîroz" },
-  { id: "christ", en: "The Lord Jesus Christ", ckb: "یەسوعی مەسیح", ka: "უფალი იესო ქრისტე", ru: "Господь Иисус Христос", kmr: "Xudan Yêsûa Mesîh" },
+  { id: "christ", en: "The Lord Jesus Christ", ckb: "یەسوای مەسیح", ka: "უფალი იესო ქრისტე", ru: "Господь Иисус Христос", kmr: "Xudan Yêsûa Mesîh" },
   { id: "history", en: "Church history", ckb: "مێژووی کڵێسا", ka: "ეკლესიის ისტორია", ru: "История Церкви", kmr: "Dîroka Kilîseyê" },
   { id: "orthodoxy", en: "What Eastern Orthodoxy is", ckb: "ئۆرتۆدۆکسی ڕۆم چییە", ka: "რა არის მართლმადიდებლობა", ru: "Что такое Православие", kmr: "Rum Ortodoksî çi ye" },
   { id: "spiritual", en: "Spiritual life", ckb: "ژیانی ڕۆحی", ka: "სულიერი ცხოვრება", ru: "Духовная жизнь", kmr: "Jiyana ruhanî" },
