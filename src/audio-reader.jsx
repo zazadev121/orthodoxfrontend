@@ -26,7 +26,7 @@ const colours = {
   paper: ["#8a5a00", "#a3231f", "#1f6b3a", "#14568f", "#a84a00", "#00685f"],
   day: ["#8a5a00", "#b3211d", "#1b7340", "#0b5cad", "#b25000", "#00736a"],
 };
-const speeds = [0.75, 0.9, 1, 1.15, 1.3, 1.5];
+const speeds = [0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
 const defaults = { theme: "night", colour: 0, style: "ink", size: 21, spacing: 2, speed: 1, offset: 0 };
 
 const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
