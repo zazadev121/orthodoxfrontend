@@ -1,5 +1,6 @@
 import { PrayerHero, PrayerHub, RuleToggle } from "./prayer-experience.jsx";
-import nicaea from "./nicaea-content.json";
+import { CouncilsPage } from "./councils-page.jsx";
+import { councilTerms } from "./council-fix.js";
 import { synaxarion } from "./synaxarion-label.js";
 import { formatDay } from "./local-date.js";
 import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
@@ -570,10 +571,6 @@ export function AuthorProfile({ language, route }) {
     </article>
   );
 }
-const ordinals = {
-  "council-325": "یەکەم", "council-381": "دووەم", "council-431": "سێیەم", "council-451": "چوارەم",
-  "council-553": "پێنجەم", "council-680-681": "شەشەم", "council-787": "حەوتەم",
-};
 export function DoctrineLibrary({ language, category = "doctrine" }) {
   const cms = useEditorial(),
     w = useEditorialWords(language),
@@ -585,19 +582,25 @@ export function DoctrineLibrary({ language, category = "doctrine" }) {
         .toLocaleLowerCase()
         .includes(search.toLocaleLowerCase()),
   );
+  if (category === "council")
+    return (
+      <CouncilsPage
+        language={language}
+        title={cms.text("home.councils", language, w.doctrineTitle)}
+        intro={cms.text("home.councilSub", language, "")}
+        items={items}
+        search={search}
+        onSearch={setSearch}
+        words={w}
+      />
+    );
   return (
     <div className="page heritage-page">
       <header className="heritage-heading">
         <h1>
-          {category === "council"
-            ? cms.text("home.councils", language, w.doctrineTitle)
-            : w.doctrineTitle}
+          {w.doctrineTitle}
         </h1>
-        <p>
-          {category === "council"
-            ? cms.text("home.councilSub", language, "")
-            : w.doctrineIntro}
-        </p>
+        <p>{w.doctrineIntro}</p>
       </header>
       <label className="search editorial-search">
         <Search size={18} />
@@ -609,30 +612,7 @@ export function DoctrineLibrary({ language, category = "doctrine" }) {
           onChange={(e) => setSearch(e.target.value)}
         />
       </label>
-      {category === "council" ? (
-        <div className="council-timeline">
-          {items.map((d) => (
-            <article className="council-entry" key={d.id}>
-              <span className="council-year" dir="ltr">
-                {d.council_year}
-                {language === "ckb" && ordinals[d.slug] && <span className="council-ordinal" dir="rtl">{ordinals[d.slug]}</span>}
-              </span>
-              <div>
-                {d.slug === "council-325" && <img className="council-thumb" src={nicaea.hero.src} alt={nicaea.hero.caption} loading="lazy" />}
-                <h2>{language === "ckb" && d.slug === "council-325" ? "ئەنجومەنی نیقیای یەکەم" : textFor(d, "title", language) || w.missingTranslation}</h2>
-                <p className="editorial-verbatim">
-                  {textFor(d, "subtitle", language)}
-                </p>
-                <a className="text-link" href={`#article?id=${d.slug}`}>
-                  {w.read}
-                  <ArrowUpRight size={16} />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div className="lessons-grid">
+      <div className="lessons-grid">
           {items.map((d) => (
             <a
               className="lesson-card doctrine-card"
@@ -659,7 +639,6 @@ export function DoctrineLibrary({ language, category = "doctrine" }) {
             </a>
           ))}
         </div>
-      )}
       {!items.length && <p>{w.empty}</p>}
     </div>
   );
@@ -671,7 +650,7 @@ export function EditorialArticle({ language, route, writing = false }) {
   const resource = useEditorialResource(
       `/${writing ? "writings" : "doctrines"}/${encodeURIComponent(id)}`,
     ),
-    item = resource.data?.item;
+    item = councilTerms(resource.data?.item);
   if (!item)
     return (
       <div className="page">

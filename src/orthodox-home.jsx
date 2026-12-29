@@ -32,7 +32,7 @@ export const councils = [
     name: ["Nicaea I", "نیقیەی یەکەم"],
     teaching: [
       "The Son is truly God, of one essence with the Father.",
-      "کوڕ بەڕاستی خودایە و هاوجەوهەری باوکە.",
+      "کوڕ بەڕاستی خودایە و هاوکڕۆکی باوکە.",
     ],
   },
   {
@@ -40,7 +40,7 @@ export const councils = [
     name: ["Constantinople I", "قسطنطینیەی یەکەم"],
     teaching: [
       "Confessed the Holy Spirit's divinity; completed the Creed.",
-      "خوایەتیی ڕۆحی پیرۆزی ڕاگەیاند؛ باوەڕنامەکەی تەواو کرد.",
+      "خوایەتیی ڕەوانی پیرۆزی ڕاگەیاند؛ باوەڕنامەکەی تەواو کرد.",
     ],
   },
   {
