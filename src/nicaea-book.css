@@ -1,0 +1,29 @@
+.nicaea-book { max-width: 760px; margin-inline: auto; text-align: start; }
+.nicaea-book .nb-head { text-align: center; }
+#root .nicaea-book h1 { font-size: 2rem; margin-block: 18px 6px; }
+.nb-note { color: var(--muted); font-size: .9rem; }
+.nicaea-book figure { margin: 0; text-align: center; }
+.nicaea-book img { display: block; margin-inline: auto; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.nb-head img { width: 100%; max-height: 520px; object-fit: contain; }
+.nicaea-book figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+.nicaea-book figcaption a { display: block; font-size: .7rem; color: var(--muted); }
+.nb-figures { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-block: 14px 22px; }
+.nb-figures figure { width: min(230px, 46%); }
+.nb-figures figure:only-child { width: min(300px, 80%); }
+.nb-figures img { max-height: 330px; object-fit: contain; }
+.nb-contents { margin-block: 34px; padding: 18px 20px; border: 1px solid var(--line); border-top: 3px solid #9d1c22; background: var(--surface); }
+#root .nb-contents h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.nb-contents summary { cursor: pointer; padding: 9px 0; font-weight: 700; }
+.nb-contents button { display: block; width: 100%; text-align: start; padding: 7px 16px; border: 0; background: none; color: inherit; }
+#root .nb-part-name { margin-block: 56px 10px; padding-bottom: 10px; border-bottom: 2px solid #9d1c22; font-size: 1.5rem; }
+.nicaea-book section { scroll-margin-top: 90px; }
+#root .nicaea-book h3 { color: #c2343a; font-size: 1.25rem; margin-block: 34px 14px; }
+.nicaea-book p, .nicaea-book li { font-size: 1.05rem; line-height: 2.1; }
+.nicaea-book blockquote { margin: 18px 0; padding: 6px 18px; border-inline-start: 3px solid var(--gold); font-size: 1.08rem; line-height: 2.1; }
+.nb-term { color: #c2343a; font-weight: 700; }
+.nb-key { background: color-mix(in srgb, #c9a24b 28%, transparent); color: inherit; border-radius: 3px; padding-inline: 2px; box-decoration-break: clone; }
+.nb-creed { margin-block: 22px; padding: 8px 22px; border: 1px solid var(--gold); outline: 1px solid var(--line); outline-offset: 5px; background: var(--surface); }
+.nb-canons { padding-inline-start: 26px; list-style: arabic-indic; }
+.nb-canons li { margin-bottom: 10px; }
+.council-entry .council-thumb { width: 100%; max-height: 260px; object-fit: cover; border-radius: 4px; margin-bottom: 14px; }
+.council-ordinal { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); }

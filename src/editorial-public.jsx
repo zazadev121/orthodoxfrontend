@@ -1,4 +1,5 @@
 import { PrayerHero, PrayerHub, RuleToggle } from "./prayer-experience.jsx";
+import nicaea from "./nicaea-content.json";
 import { synaxarion } from "./synaxarion-label.js";
 import { formatDay } from "./local-date.js";
 import {isDamascus,withDamascusLife,damascusTitle,damascusSources} from "./damascus-life.js";
@@ -569,6 +570,10 @@ export function AuthorProfile({ language, route }) {
     </article>
   );
 }
+const ordinals = {
+  "council-325": "یەکەم", "council-381": "دووەم", "council-431": "سێیەم", "council-451": "چوارەم",
+  "council-553": "پێنجەم", "council-680-681": "شەشەم", "council-787": "حەوتەم",
+};
 export function DoctrineLibrary({ language, category = "doctrine" }) {
   const cms = useEditorial(),
     w = useEditorialWords(language),
@@ -610,9 +615,11 @@ export function DoctrineLibrary({ language, category = "doctrine" }) {
             <article className="council-entry" key={d.id}>
               <span className="council-year" dir="ltr">
                 {d.council_year}
+                {language === "ckb" && ordinals[d.slug] && <span className="council-ordinal" dir="rtl">{ordinals[d.slug]}</span>}
               </span>
               <div>
-                <h2>{textFor(d, "title", language) || w.missingTranslation}</h2>
+                {d.slug === "council-325" && <img className="council-thumb" src={nicaea.hero.src} alt={nicaea.hero.caption} loading="lazy" />}
+                <h2>{language === "ckb" && d.slug === "council-325" ? "ئەنجومەنی نیقیای یەکەم" : textFor(d, "title", language) || w.missingTranslation}</h2>
                 <p className="editorial-verbatim">
                   {textFor(d, "subtitle", language)}
                 </p>

@@ -1,4 +1,5 @@
 import { PrayerHero, PrayerHub, RuleToggle } from "./prayer-experience.jsx";
+import { NicaeaBook } from "./nicaea-book.jsx";
 import { localize } from "./localize.js";
 import { RussianPrayerBook } from "./russian-prayer-book.jsx";
 import { JourneyWelcome, journeyWords } from "./journey.jsx";
@@ -403,6 +404,8 @@ function App() {
           ) : (
             <SaintProfile language={language} route={route} />
           )
+        ) : page === "article" && new URLSearchParams(route.split("?")[1]).get("id") === "council-325" ? (
+          <NicaeaBook language={language} />
         ) : page === "article" || page === "writing" ? (
           <EditorialArticle
             language={language}

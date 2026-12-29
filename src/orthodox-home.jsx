@@ -557,6 +557,7 @@ export function OrthodoxStudy({ language, page, route }) {
                 <div>
                   <h2>{localized(c.name, language)}</h2>
                   <p>{localized(c.teaching, language)}</p>
+                  {c.year === "325" && <a className="text-link" href="#article?id=council-325">ئەنجومەنی نیقیا ↗</a>}
                   <a
                     href={c.source || councilSource}
                     target="_blank"
