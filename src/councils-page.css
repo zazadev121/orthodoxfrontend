@@ -28,3 +28,4 @@
 #root .cn-first .cn-arch { width: min(100%, 520px); }
 #root .cn-empty { text-align: center; }
 #root .cn :is(button, a, input):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 440px) { #root .cn-index { grid-template-columns: repeat(4, 1fr); } }
