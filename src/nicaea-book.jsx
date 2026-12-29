@@ -24,7 +24,9 @@ const rich = (text) => text.split("**").map((piece, i) =>
 function Figure({ image, eager }) {
   return (
     <figure>
-      <img src={image.src} alt={image.caption} loading={eager ? "eager" : "lazy"} />
+      <span className="nb-frame" style={{ "--art": `url("${image.src}")` }}>
+        <img src={image.src} alt={image.caption} loading={eager ? "eager" : "lazy"} />
+      </span>
       <figcaption>
         {image.caption}
         <a href={image.source} target="_blank" rel="noreferrer" dir="ltr">Wikimedia Commons, {image.license}</a>
