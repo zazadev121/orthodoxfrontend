@@ -49,9 +49,18 @@ function Blocks({ section }) {
   }
   const from = blocks.findIndex((b) => b.startsWith("«باوەڕمان"));
   const to = from < 0 ? -1 : blocks.findIndex((b, i) => i >= from && b.endsWith("»"));
-  const paragraph = (b, i) => b.startsWith("«") && b.length < 400
-    ? <blockquote key={i}>{rich(b)}</blockquote>
-    : <p key={i}>{rich(b)}</p>;
+  // A bold question or camp name that opens a block becomes its own small heading; numbered examples become cards.
+  const paragraph = (b, i) => {
+    const lead = b.match(/^\*\*([^*]{4,70})\*\*\s*([\s\S]*)$/);
+    if (lead && (lead[1].endsWith("؟") || lead[1].startsWith("بەرەی"))) return (
+      <React.Fragment key={i}>
+        <h4>{lead[1]}</h4>
+        {lead[2] && <p>{rich(lead[2])}</p>}
+      </React.Fragment>
+    );
+    if (b.startsWith("«") && b.length < 400) return <blockquote key={i}>{rich(b)}</blockquote>;
+    return <p className={/^[١٢٣٤] /.test(b) ? "nb-example" : undefined} key={i}>{rich(b)}</p>;
+  };
   if (title !== "باوەڕنامە" || from < 0 || to < 0) return blocks.map(paragraph);
   return (
     <>
@@ -66,6 +75,7 @@ export function NicaeaBook({ language }) {
   const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   return (
     <article className="page heritage-page nicaea-book" dir="rtl" lang="ckb">
+      <div className="nb-progress" aria-hidden="true" />
       <a className="text-link" href="/councils/">← ئەنجومەنەکان</a>
       <header className="nb-head">
         <h1>ئەنجومەنی نیقیا</h1>

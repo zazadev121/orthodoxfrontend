@@ -56,3 +56,11 @@
 #root .nicaea-book .nb-head .nb-frame { width: min(440px, 92%); margin-inline: auto; }
 #root .nicaea-book figcaption { margin-top: 14px; }
 #root .nicaea-book figcaption a, #root .nicaea-book figcaption a * { font-size: .54rem; line-height: 1.5; opacity: .7; overflow-wrap: anywhere; }
+
+/* Easier scanning through long text. */
+#root .nicaea-book h4 { font-family: "Reader Kufi", var(--reading-font) !important; font-size: 1.02rem; line-height: 1.9; margin: 26px 0 8px; padding: 8px 16px; border-radius: 14px; border: 1px solid #e6bd5666; background: var(--surface); color: var(--gold); }
+#root .nicaea-book .nb-example, #root .nicaea-book .nb-canons li { padding: 10px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+#root .nicaea-book .nb-key { background: color-mix(in srgb, #e6bd56 30%, transparent); border-bottom: 2px solid #e6bd56; }
+.nb-progress { position: fixed; inset-inline: 0; top: 0; height: 4px; z-index: 50; background: linear-gradient(90deg, #e6bd56, #c2343a); transform-origin: right; transform: scaleX(0); pointer-events: none; }
+@supports (animation-timeline: scroll()) { .nb-progress { animation: nb-read linear both; animation-timeline: scroll(root); } }
+@keyframes nb-read { to { transform: scaleX(1); } }
