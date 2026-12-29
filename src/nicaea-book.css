@@ -64,3 +64,7 @@
 .nb-progress { position: fixed; inset-inline: 0; top: 0; height: 4px; z-index: 50; background: linear-gradient(90deg, #e6bd56, #c2343a); transform-origin: right; transform: scaleX(0); pointer-events: none; }
 @supports (animation-timeline: scroll()) { .nb-progress { animation: nb-read linear both; animation-timeline: scroll(root); } }
 @keyframes nb-read { to { transform: scaleX(1); } }
+
+/* English edition reads left to right. */
+.nicaea-book[dir="ltr"] .nb-progress { transform-origin: left; }
+.nicaea-book[dir="ltr"] .nb-canons { list-style: decimal; }
