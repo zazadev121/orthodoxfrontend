@@ -8,12 +8,13 @@ import React, {
   useState,
 } from "react";
 import { api } from "./api.js";
+import { readContent, writeContent } from "./content-cache.js";
 import { validLanguageText } from "./localized-saint-names.js";
 import { mergeWords } from "./editorial.js";
 import { baseEditorialWords } from "./editorial-words.js";
 const Context = createContext(null);
 export function EditorialProvider({ children }) {
-  const [catalog, setCatalog] = useState({
+  const [catalog, setCatalog] = useState(() => readContent("/cms/catalog") || {
     ready: null,
     authors: [],
     doctrines: [],
@@ -29,14 +30,17 @@ export function EditorialProvider({ children }) {
       const next = await api("/cms/catalog");
       if (id === request.current) {
         setCatalog(next);
+        writeContent("/cms/catalog", next?.ready ? next : null);
         setError(null);
         setVersion((v) => v + 1);
       }
       return next;
     } catch (e) {
       if (id === request.current) {
-        if (e.message === "HTTP 404")
+        if (e.message === "HTTP 404") {
+          writeContent("/cms/catalog", null);
           setCatalog((old) => ({ ...old, ready: false }));
+        }
         else setError(e);
       }
       throw e;
@@ -104,30 +108,27 @@ export function notifyEditorialChange() {
 }
 export function useEditorialResource(path, { enabled = true } = {}) {
   const { version } = useEditorial();
-  const [state, setState] = useState({
-    path: null,
-    data: null,
-    error: null,
-    loading: true,
+  const [state, setState] = useState(() => {
+    const data = enabled ? readContent(path) : null;
+    return { path: data ? path : null, data, error: null, loading: !data };
   });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!enabled) return;
     let active = true;
     const controller = new AbortController();
-    setState((s) => ({
-      ...s,
-      path,
-      data: s.path === path ? s.data : null,
-      loading: !s.data || s.path !== path,
-      error: null,
-    }));
+    setState((s) => {
+      const data = s.path === path ? s.data : readContent(path);
+      return { path, data, loading: !data, error: null };
+    });
     api(path, { signal: controller.signal })
       .then((data) => {
+        writeContent(path, data);
         if (active) setState({ path, data, error: null, loading: false });
       })
       .catch((error) => {
-        if (active) setState((s) => ({ ...s, path, error, loading: false }));
+        if (error.status === 404) writeContent(path, null);
+        if (active) setState((s) => ({ ...s, path, error, loading: false, data: error.status === 404 ? null : s.data }));
       });
     return () => {
       active = false;
