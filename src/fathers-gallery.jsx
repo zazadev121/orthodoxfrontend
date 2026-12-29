@@ -7,8 +7,8 @@ import { CopyButton } from "./saints-experience.jsx";
 import "./fathers-gallery.css";
 
 const ui = {
-  ckb: { title: "وتەی باوکانی کڵێسا", intro: "پایەپیرۆزێک هەڵبژێرە بۆ خوێندنەوەی وتەکانی", back: "هەموو باوکان", born: "ساڵی تاکخران", read: "وتەکانی", source: "سەرچاوە", loading: "بارکردن…", retry: "دووبارە هەوڵ بدە", search: "گەڕان", topics: "هەموو بابەتەکان", none: "هیچ نەدۆزرایەوە" },
-  en: { title: "Sayings of the Church Fathers", intro: "Choose a saint to read his sayings", back: "All Fathers", born: "Born", read: "Sayings", source: "Source", loading: "Loading…", retry: "Try again", search: "Search", topics: "All topics", none: "Nothing found" },
+  ckb: { title: "وتەی باوکانی کڵێسا", intro: "پایەپیرۆزێک هەڵبژێرە بۆ خوێندنەوەی وتەکانی", back: "هەموو باوکان", born: "ساڵی تاکخران", read: "وتەکانی", key: "مانای ڕەنگەکان", source: "سەرچاوە", loading: "بارکردن…", retry: "دووبارە هەوڵ بدە", search: "گەڕان", topics: "هەموو بابەتەکان", none: "هیچ نەدۆزرایەوە" },
+  en: { title: "Sayings of the Church Fathers", intro: "Choose a saint to read his sayings", back: "All Fathers", born: "Born", read: "Sayings", key: "What the colours mean", source: "Source", loading: "Loading…", retry: "Try again", search: "Search", topics: "All topics", none: "Nothing found" },
 };
 
 const ChurchIcon = () => (
@@ -17,6 +17,15 @@ const ChurchIcon = () => (
 const StarIcon = () => (
   <svg className="ff-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1l2 8 8 3-8 3-2 8-2-8-8-3 8-3z" /></svg>
 );
+
+function ColorKey({ title, lang }) {
+  return (
+    <div className="ff-key">
+      <h2>{title}</h2>
+      <ul className="ff-legend">{legend.map((item) => <li key={item.kind} className={"ff-" + item.kind}>{item[lang]}</li>)}</ul>
+    </div>
+  );
+}
 
 function Portrait({ father }) {
   const [broken, setBroken] = useState(false);
@@ -72,7 +81,7 @@ export function FathersGallery({ language, route = "" }) {
         {father.info.rank && <p className="ff-rank"><ChurchIcon />{father.info.rank[lang]}</p>}
         {born(father) && <p className="ff-born"><StarIcon />{w.born}: {born(father)}</p>}
       </header>
-      <ul className="ff-legend">{legend.map((item) => <li key={item.kind} className={"ff-" + item.kind}>{item[lang]}</li>)}</ul>
+      <ColorKey title={w.key} lang={lang} />
       <ol className="ff-sayings">
         {father.quotes.map((q) => {
           const text = textFor(q, "text", language) || q.text_en;
@@ -95,6 +104,7 @@ export function FathersGallery({ language, route = "" }) {
   return (
     <section className="page ff-page">
       <header className="ff-title"><h1>{w.title}</h1><p>{w.intro}</p></header>
+      <ColorKey title={w.key} lang={lang} />
       <div className="ff-filters">
         <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={w.search} aria-label={w.search} />
         <select value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={w.topics}>

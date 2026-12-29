@@ -1,6 +1,6 @@
 .ff-page{--ff-gold:#e0b968;--ff-red:#ff7a70;--ff-green:#77d197;--ff-yellow:#ffdc5e;--ff-blue:#86c3ff;--ff-ink:#f5f2ea;box-sizing:border-box;text-align:center;color:var(--ff-ink);border-radius:18px;padding:24px 14px;background-color:#17110e;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px)}
-#root .ff-page,#root .ff-page p,#root .ff-page span,#root .ff-page li,#root .ff-page blockquote,#root .ff-page a,#root .ff-page input,#root .ff-page select,#root .ff-page button{font-family:"Reader Vazir",system-ui,sans-serif!important}
-#root .ff-page h1,#root .ff-page .ff-card strong,#root .ff-page .ff-button,#root .ff-page .ff-button b,#root .ff-page mark{font-family:"Reader Rudaw","Reader Vazir",system-ui,sans-serif!important}
+#root .ff-page,#root .ff-page p,#root .ff-page span,#root .ff-page li,#root .ff-page blockquote,#root .ff-page a,#root .ff-page input,#root .ff-page select,#root .ff-page button{font-family:"Reader Speda",system-ui,sans-serif!important}
+#root .ff-page h1,#root .ff-page .ff-card strong,#root .ff-page .ff-button,#root .ff-page .ff-button b,#root .ff-page mark{font-family:"Reader Speda",system-ui,sans-serif!important}
 .ff-page h1{color:var(--ff-ink);line-height:1.6;margin:8px 0}
 .ff-title p{color:var(--ff-gold);margin:0 0 20px}
 .ff-grid,.ff-sayings,.ff-legend{list-style:none;padding:0;margin:0}
@@ -53,3 +53,18 @@
 .ff-hero .ff-halo{width:196px;height:196px}
 .ff-hero .ff-face{width:150px;height:150px}
 #root .ff-saying footer{background:none;border:0;padding:0;margin:14px 0 0;min-height:0;color:inherit}
+/* follow the visitor's theme: no own page box, no pattern */
+#root .ff-page{--ff-gold:var(--gold,#e0b968);--ff-ink:var(--text,#f5f2ea);background:none;border-radius:0;padding-inline:4px}
+#root .ff-card,#root .ff-saying{background:var(--surface,#221a16);border-color:var(--line,#483b2c)}
+#root .ff-card:hover{border-color:var(--ff-gold)}
+:root[data-theme="ivory"] #root .ff-page,:root[data-theme="traditional"] #root .ff-page{--ff-red:#b3261e;--ff-green:#1d7a43;--ff-yellow:#8a6100;--ff-blue:#1c5f9e}
+/* a soft glow only, no rays */
+.ff-halo{width:112px;height:112px}
+.ff-halo::before{inset:0;background:radial-gradient(circle,rgba(255,255,255,.45) 46%,rgba(255,255,255,.14) 58%,transparent 71%);-webkit-mask:none;mask:none}
+.ff-face{box-shadow:0 0 10px 1px rgba(255,255,255,.22)}
+.ff-hero .ff-halo{width:180px;height:180px}
+.ff-key{margin:0 auto 18px;max-width:680px}
+.ff-key h2{font-size:.95rem;margin:0 0 8px;color:var(--ff-ink)}
+.ff-key .ff-legend{margin:0}
+.ff-halo::before{inset:-10px;background:radial-gradient(circle,rgba(255,255,255,.8) 40%,rgba(255,255,255,.32) 55%,transparent 71%)}
+.ff-face{box-shadow:0 0 18px 4px rgba(255,255,255,.42)}
