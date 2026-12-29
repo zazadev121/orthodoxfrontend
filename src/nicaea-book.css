@@ -29,18 +29,20 @@
 .council-ordinal { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); }
 
 /* Display type: headings, scripture and the Creed each have their own face; body text keeps the reader's chosen font. */
-#root .nicaea-book h1 { font-family: "Reader Rabar", var(--reading-font); font-size: 2.3rem; line-height: 1.6; }
-#root .nicaea-book .nb-head > p { color: var(--gold); font-family: "Reader Kufi", var(--reading-font); font-size: .95rem; margin-bottom: 22px; }
+#root .nicaea-book h1 { font-family: "Reader Rabar", var(--reading-font) !important; font-size: 2.3rem; line-height: 1.6; }
+#root .nicaea-book .nb-head > p { color: var(--gold); font-family: "Reader Kufi", var(--reading-font) !important; font-size: .95rem; margin-bottom: 22px; }
 .nb-head::before { content: ""; display: block; width: 46px; height: 46px; margin: 22px auto 0; background: url("/kurdistan-cross-transparent.svg") center / contain no-repeat; }
-#root .nicaea-book .nb-part-name { font-family: "Reader Rabar", var(--reading-font); text-align: center; border-bottom: 0; font-size: 1.7rem; line-height: 1.7; }
+#root .nicaea-book .nb-part-name { font-family: "Reader Rabar", var(--reading-font) !important; text-align: center; border-bottom: 0; font-size: 1.7rem; line-height: 1.7; }
 .nb-part-name::after { content: ""; display: block; width: 110px; height: 2px; margin: 12px auto 0; background: linear-gradient(90deg, transparent, #9d1c22 25%, #c9a24b 50%, #9d1c22 75%, transparent); }
-#root .nicaea-book h3 { font-family: "Reader Kufi", var(--reading-font); font-size: 1.15rem; line-height: 1.9; padding-inline-start: 14px; border-inline-start: 4px solid #9d1c22; }
-#root .nicaea-book blockquote { font-family: "Reader Naskh", var(--reading-font); font-size: 1.2rem; line-height: 2.2; padding: 14px 20px; background: color-mix(in srgb, #c9a24b 11%, transparent); border-inline-start: 4px solid var(--gold); border-radius: 6px; }
-#root .nicaea-book .nb-creed p { font-family: "Reader Naskh", var(--reading-font); font-size: 1.25rem; line-height: 2.3; text-align: center; }
-.nicaea-book .nb-term { font-family: "Reader Kufi", var(--reading-font); font-size: .94em; }
-.nicaea-book .nb-key { font-family: "Reader Naskh", var(--reading-font); font-size: 1.08em; font-weight: 700; background: color-mix(in srgb, #c9a24b 22%, transparent); }
+#root .nicaea-book h3 { font-family: "Reader Kufi", var(--reading-font) !important; font-size: 1.15rem; line-height: 1.9; padding-inline-start: 14px; border-inline-start: 4px solid #9d1c22; }
+#root .nicaea-book blockquote { font-family: "Reader Naskh", var(--reading-font) !important; font-size: 1.2rem; line-height: 2.2; padding: 14px 20px; background: color-mix(in srgb, #c9a24b 11%, transparent); border-inline-start: 4px solid var(--gold); border-radius: 6px; }
+#root .nicaea-book .nb-creed p { font-family: "Reader Naskh", var(--reading-font) !important; font-size: 1.25rem; line-height: 2.3; text-align: center; }
+#root .nicaea-book .nb-term { font-family: "Reader Kufi", var(--reading-font) !important; font-size: .94em; }
+#root .nicaea-book .nb-key { font-family: "Reader Naskh", var(--reading-font) !important; font-size: 1.08em; font-weight: 700; background: color-mix(in srgb, #c9a24b 22%, transparent); }
 .nicaea-book strong { color: #c2343a; }
-.nb-contents h2, .nb-contents summary { font-family: "Reader Kufi", var(--reading-font); }
+#root .nb-contents h2, #root .nb-contents summary { font-family: "Reader Kufi", var(--reading-font) !important; }
 .nb-contents summary { font-size: .95rem; }
 .nb-contents details + details { border-top: 1px solid var(--line); }
 .nicaea-book p > strong:first-child:last-child { color: inherit; font-weight: 600; }
+/* The site sets the reading font on every element, so the children of these blocks need their face repeated. */
+#root .nicaea-book blockquote *, #root .nicaea-book .nb-creed p * { font-family: "Reader Naskh", var(--reading-font) !important; }
