@@ -1,4 +1,5 @@
 import { PrayerHero, PrayerHub, RuleToggle } from "./prayer-experience.jsx";
+import { FathersGallery } from "./fathers-gallery.jsx";
 import { NicaeaBook } from "./nicaea-book.jsx";
 import { localize } from "./localize.js";
 import { RussianPrayerBook } from "./russian-prayer-book.jsx";
@@ -430,7 +431,7 @@ function App() {
           <BibleReader key={language} t={t} language={language} />
         ) : page === "fathers" ? (
           cms.ready ? (
-            <QuoteFeed language={language} />
+            <FathersGallery language={language} route={route} />
           ) : (
             <Fathers t={t} language={language} />
           )
