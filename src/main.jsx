@@ -407,7 +407,7 @@ function App() {
           )
         ) : page === "article" && new URLSearchParams(route.split("?")[1]).get("id") === "council-325" ? (
           <NicaeaBook language={language} />
-        ) : page === "article" && new URLSearchParams(route.split("?")[1]).get("id") === "holy-trinity" ? (
+        ) : page === "article" && new URLSearchParams(route.split("?")[1]).get("id") === "trinity-study" ? (
           <TrinityPage language={language} />
         ) : page === "article" || page === "writing" ? (
           <EditorialArticle

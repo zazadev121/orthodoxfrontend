@@ -614,8 +614,8 @@ export function DoctrineLibrary({ language, category = "doctrine" }) {
       </label>
       <div className="lessons-grid">
           {!search && (
-            <a className="lesson-card doctrine-card" href="#article?id=holy-trinity">
-              <h2>{language === "en" ? "The Holy Trinity" : "سێیەکێتیی پیرۆز"}</h2>
+            <a className="lesson-card doctrine-card" href="#article?id=trinity-study">
+              <h2>{language === "en" ? "The Holy Trinity: full study" : "سێیەکێتیی پیرۆز: توێژینەوەی تەواو"}</h2>
               <p>{language === "en" ? "Who God is, what the Church confesses, and Part One: God is one" : "خودا کێیە و کڵێسا چی دانی پێدا دەنێت و بەشی یەکەم خودا یەکە"}</p>
             </a>
           )}
