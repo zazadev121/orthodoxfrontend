@@ -1,31 +1,26 @@
-/* A fixed lacquer, vermilion and gold palette: the councils keep the look of an icon wall under every site theme. */
-#root .cn { --ink: #150a0b; --lacquer: #2a1013; --red: #a3232b; --gold: #d9b15c; --vellum: #f4e8cf; --ash: #c3ae92;
-  background: radial-gradient(120% 40% at 50% 0, #4a151b 0, var(--ink) 70%); color: var(--vellum); padding: 34px 18px 150px; }
-#root .cn-head, #root .cn-list { max-width: 620px; margin-inline: auto; }
+/* Picture cards in the manner of the Discover page: one reading font, text on the start side, a round icon with a soft glow. */
+#root .cn { padding: 30px 16px 140px; color: var(--text); }
+#root .cn-head, #root .cn-list, #root .cn-credits { max-width: 640px; margin-inline: auto; }
 #root .cn-head { text-align: center; }
-#root .cn-head h1 { font-family: "Reader Rabar", var(--reading-font) !important; font-size: clamp(1.9rem, 8vw, 3rem); line-height: 1.5; margin: 14px 0 6px; color: var(--vellum); }
-#root .cn-head p { color: var(--ash); margin: 0 auto; max-width: 34ch; }
-#root .cn-index { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 26px 0 14px; }
-#root .cn-index button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 12px 0 8px; border: 1px solid #d9b15c59; border-radius: 40px 40px 6px 6px; background: var(--lacquer); color: var(--vellum); cursor: pointer; }
-#root .cn-index b { font: 700 .72rem/1.6 "Reader Kufi", var(--reading-font) !important; color: var(--gold); white-space: nowrap; }
-#root .cn-index span { font-size: .72rem; white-space: nowrap; color: var(--ash); }
-#root .cn-index button:first-child { background: var(--red); }
-#root .cn-index button:first-child :is(b, span) { color: #fff3d6; }
-#root .cn-search { width: 100%; box-sizing: border-box; padding: 12px 18px; border-radius: 30px; border: 1px solid #d9b15c40; background: #0d0606; color: var(--vellum); font-size: 1rem; }
-#root .cn-search::placeholder { color: var(--ash); }
-#root .cn-list { list-style: none; padding: 0; margin-top: 46px; position: relative; }
-#root .cn-list::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 50%; width: 1px; background: linear-gradient(transparent, var(--gold) 4%, var(--gold) 96%, transparent); opacity: .5; }
-#root .cn-item { position: relative; margin: 0 0 62px; text-align: center; scroll-margin-top: 90px; }
-#root .cn-medal { position: relative; z-index: 2; display: inline-grid; place-items: center; min-width: 92px; padding: 6px 16px; margin-bottom: 14px; border: 1px solid var(--gold); border-radius: 30px; background: var(--ink); color: var(--gold); font-family: "Reader Kufi", var(--reading-font) !important; font-weight: 700; }
-#root .cn-arch { position: relative; margin: 0 auto; width: min(100%, 430px); aspect-ratio: 4 / 5; padding: 7px; box-sizing: border-box; border-radius: 999px 999px 8px 8px; background: linear-gradient(160deg, #f2d48a, #8c6425 45%, #e7c372); box-shadow: 0 22px 50px #000a; }
-#root .cn-arch img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 999px 999px 4px 4px; border: 3px solid var(--ink); box-sizing: border-box; background: var(--lacquer); }
-#root .cn-plate { position: relative; width: min(92%, 400px); margin: -38px auto 0; padding: 18px 18px 16px; box-sizing: border-box; background: var(--vellum); color: #2a1210; border-radius: 6px; box-shadow: 0 14px 34px #0009; border-bottom: 5px solid var(--red); }
-#root .cn-year { font-size: .85rem; font-weight: 700; color: var(--red); }
-#root .cn-plate h2 { font-family: "Reader Rabar", var(--reading-font) !important; font-size: 1.45rem; line-height: 1.7; margin: 2px 0 4px; color: #2a1210; }
-#root .cn-plate p { font-family: "Reader Naskh", var(--reading-font) !important; margin: 0 0 14px; line-height: 1.9; color: #4a2b25; }
-#root .cn-read { display: inline-block; padding: 8px 30px; border-radius: 30px; background: var(--red); color: #fff3d6; text-decoration: none; }
-#root .cn-credit { display: block; margin-top: 10px; font-size: .66rem; color: #7a625a; text-decoration: none; }
-#root .cn-first .cn-arch { width: min(100%, 520px); }
+#root .cn-head h1 { font-size: clamp(1.6rem, 6.5vw, 2.3rem); line-height: 1.6; margin: 10px 0 4px; }
+#root .cn-head p { color: var(--muted); margin: 0; }
+#root .cn-index { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 20px 0 12px; }
+#root .cn-index button { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 7px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); cursor: pointer; }
+#root .cn-index b { font-size: .74rem; white-space: nowrap; color: var(--gold); }
+#root .cn-index span { font-size: .68rem; white-space: nowrap; color: var(--muted); }
+#root .cn-search { width: 100%; box-sizing: border-box; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1rem; }
+#root .cn-list { list-style: none; padding: 0; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+#root .cn-item { scroll-margin-top: 90px; }
+#root .cn-card { display: flex; align-items: center; gap: 14px; padding: 20px 18px; border-radius: 26px; border: 1px solid #8e837033; background: #1d1a15; color: #fff; text-decoration: none; box-shadow: 0 10px 26px #0006; }
+#root .cn-card:hover { border-color: #8e8370; }
+#root .cn-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: start; }
+#root .cn-year { font-size: .8rem; color: #e6bd56; white-space: pre; }
+#root .cn-text strong { font-size: 1.3rem; line-height: 1.5; color: #fff; }
+#root .cn-about { font-size: .9rem; line-height: 1.8; color: #cfcbc4; }
+#root .cn-round { flex: 0 0 clamp(112px, 33vw, 176px); aspect-ratio: 1; border-radius: 50%; padding: 3px; background: #e6bd56; box-shadow: 0 0 18px 4px #f2cf7a80, 0 0 46px 14px #e6bd5638; margin-inline-end: 4px; }
+#root .cn-round img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 50%; }
+#root .cn-credits { margin-top: 24px; font-size: .75rem; color: var(--muted); }
+#root .cn-credits a { display: block; margin-top: 8px; color: var(--muted); overflow-wrap: anywhere; }
 #root .cn-empty { text-align: center; }
-#root .cn :is(button, a, input):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#root .cn :is(button, a, input, summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 440px) { #root .cn-index { grid-template-columns: repeat(4, 1fr); } }
