@@ -12,9 +12,17 @@ export function keepPlace(place) {
 export function forgetPlace(type) {
   try { if (readPlace()?.type === type) localStorage.removeItem(KEY); } catch { /* storage may be blocked */ }
 }
-// Opening the site at its front door goes straight back to the interrupted reading.
-export function resumeOnOpen(location, history, bibleHref) {
+function fromThisSite(referrer, origin) {
+  try { return new URL(referrer).origin === origin; } catch { return false; }
+}
+// Opening the site from outside goes straight back to the interrupted reading.
+// Asking for the home page from inside the site always shows the home page.
+export function resumeOnOpen(location, history, bibleHref, referrer = globalThis.document?.referrer) {
   if (location.pathname !== "/" || (location.hash && location.hash !== "#home")) return;
+  if (location.hash === "#home" || fromThisSite(referrer, location.origin)) {
+    try { localStorage.removeItem(KEY); } catch { /* storage may be blocked */ }
+    return;
+  }
   const place = readPlace();
   if (!place) return;
   const hash = place.type === "bible" ? (place.reading ? bibleHref(place.reading) : "") : "#books";
