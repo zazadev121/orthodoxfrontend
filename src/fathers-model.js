@@ -17,9 +17,9 @@ export const fatherInfo = {
 
 export function fatherKey(author, quote) {
   const slug = author?.slug || author?.id || "";
-  const name = (author?.name_en || quote.father || "").toLowerCase();
-  if (name.includes("climacus")) return "climacus";
-  if (name.includes("damascus")) return "damascus";
+  const name = [author?.name_en, author?.name_ckb, quote.father].join(" ").toLowerCase();
+  if (name.includes("climacus") || name.includes("کلیماکۆس")) return "climacus";
+  if (name.includes("damascus") || name.includes("دیمەشقی")) return "damascus";
   return slug || quote.father;
 }
 

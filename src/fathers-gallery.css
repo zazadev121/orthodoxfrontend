@@ -1,6 +1,6 @@
 .ff-page{--ff-gold:#e0b968;--ff-red:#ff7a70;--ff-green:#77d197;--ff-yellow:#ffdc5e;--ff-blue:#86c3ff;--ff-ink:#f5f2ea;box-sizing:border-box;text-align:center;color:var(--ff-ink);border-radius:18px;padding:24px 14px;background-color:#17110e;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px)}
-.ff-page,.ff-page p,.ff-page span,.ff-page li,.ff-page blockquote,.ff-page a,.ff-page input,.ff-page select,.ff-page button{font-family:"Reader Vazir",system-ui,sans-serif!important}
-.ff-page h1,.ff-page .ff-card strong,.ff-page .ff-button,.ff-page .ff-button b,.ff-page mark{font-family:"Reader Rudaw","Reader Vazir",system-ui,sans-serif!important}
+#root .ff-page,#root .ff-page p,#root .ff-page span,#root .ff-page li,#root .ff-page blockquote,#root .ff-page a,#root .ff-page input,#root .ff-page select,#root .ff-page button{font-family:"Reader Vazir",system-ui,sans-serif!important}
+#root .ff-page h1,#root .ff-page .ff-card strong,#root .ff-page .ff-button,#root .ff-page .ff-button b,#root .ff-page mark{font-family:"Reader Rudaw","Reader Vazir",system-ui,sans-serif!important}
 .ff-page h1{color:var(--ff-ink);line-height:1.6;margin:8px 0}
 .ff-title p{color:var(--ff-gold);margin:0 0 20px}
 .ff-grid,.ff-sayings,.ff-legend{list-style:none;padding:0;margin:0}
